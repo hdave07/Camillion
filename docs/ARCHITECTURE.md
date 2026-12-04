@@ -44,10 +44,10 @@ FALLBACK: bin/main.ml calls the same Bank → Engine → Matcher → Scoring dir
 
 **One answer, step by step:**
 1. At startup, the server reads `data/bank/*.json` and passes the parsed JSON to `Bank`, which validates it and reports malformed entries.
-2. The browser calls `GET /api/round`. The server asks `Engine` for the round's prompts (picked by seed) and returns them.
-3. The player types an answer. The browser sends the raw text to `POST /api/answer`.
-4. The server runs `Normalizer` and then `Matcher` against that prompt's answers and aliases. The match gives a `Tier`.
-5. `Scoring` turns the tier into balloons and miles. The server returns `{tier, balloons, miles}`.
+2. The browser calls `GET /api/round`. The server asks `Engine` for the round's prompts (picked by a date-based seed) and returns them.
+3. The player types an answer. The browser sends the raw text and the seconds taken to `POST /api/answer`.
+4. `Service` runs `Normalizer` and then `Matcher` against that prompt's answers and aliases. The match gives a `Tier`.
+5. `Scoring` applies the 25-second limit and turns the tier into miles. The server returns the answer, tier, balloons and miles.
 6. The browser animates the camel and shows the result screen.
 
 ---
@@ -82,7 +82,8 @@ Inside the library, modules refer to each other directly (`Tier`, `Bank`, …). 
 | Module | Owner | Responsibility | Used by | Tests |
 |---|---|---|---|---|
 | `Tier` | shared | The 6 tiers and their miles (see §5) | everyone | `test/test_tier.ml` |
-| `Api` | Teju / Meira | Endpoint request and response types and their JSON conversion | server, web | — (covered by the server) |
+| `Api` | Teju / Meira | Endpoint request and response types and their JSON conversion | server, web | `test/test_api.ml` |
+| `Service` | Teju / Meira | What the two endpoints do, without Dream: build a round from the bank, judge an answer | server | `test/test_service.ml` |
 | `Bank` | Roma / Harini | Bank types; validate the JSON and report malformed entries | server, bin, engine, matcher, scraper | `test/test_bank.ml` |
 | `Normalizer` | Teju / Meira | Case, accents, punctuation, plurals | matcher | `test/test_matcher.ml` |
 | `Matcher` | Teju / Meira | Normalized input plus aliases plus typo tolerance → matched answer or tier | server, bin | `test/test_matcher.ml` |
@@ -114,8 +115,12 @@ A timed-out answer adds 0 miles.
 
 | Route | Request | Response |
 |---|---|---|
-| `GET /api/round` | (later: seed / date) | `{ "prompts": [ { "id": ..., "text": ... }, ... ] }` |
-| `POST /api/answer` | `{ "prompt_id": ..., "text": "<raw player input>" }` | `{ "tier": ..., "balloons": ..., "miles": ... }`, or a "no match" response |
+| `GET /api/round` | Optional `?seed=<int>`; without it, today's date (e.g. `20261203`) is the seed | `{"prompts": [{"id": "wiki-africa", "text": "Name a country in Africa"}, ...]}` |
+| `POST /api/answer` | `{"prompt_id": ..., "text": "<raw player input>", "elapsed_seconds": <number>}` | `{"result": "match", "answer": "Chad", "tier": "updraft", "balloons": 3, "miles": 16}`, `{"result": "no_match"}`, or `{"result": "timed_out"}` |
+
+- `elapsed_seconds` is measured by the browser from when the prompt appeared. An answer at 25 seconds or later gets `timed_out`, even if it would have matched.
+- Tier names in responses are `sand`, `breeze`, `updraft`, `jet_stream`, `one_in_a_camillion`, `interstellar`.
+- Errors: HTTP 400 for bad JSON, a missing or mistyped field, or a negative or non-finite time; HTTP 404 for an unknown `prompt_id`. Both send `{"error": "<message>"}`.
 
 The server also serves `/` (`web/static/index.html`), `/static/**` (`web/static/`), and `/main.js` (`_build/default/web/main.bc.js`).
 
