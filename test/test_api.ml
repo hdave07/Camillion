@@ -64,22 +64,51 @@ let request_tests =
   [
     ( "valid request" >:: fun _ ->
       assert_equal
-        (Ok { Api.prompt_id = "disney"; text = "mulan" })
+        (Ok { Api.prompt_id = "disney"; text = "mulan"; elapsed_seconds = 7.5 })
         (Api.answer_request_of_json
-           (parse {|{"prompt_id":"disney","text":"mulan"}|})) );
+           (parse
+              {|{"prompt_id":"disney","text":"mulan","elapsed_seconds":7.5}|}))
+    );
+    ( "whole-number time accepted" >:: fun _ ->
+      assert_equal
+        (Ok { Api.prompt_id = "disney"; text = "mulan"; elapsed_seconds = 7. })
+        (Api.answer_request_of_json
+           (parse {|{"prompt_id":"disney","text":"mulan","elapsed_seconds":7}|}))
+    );
     ( "extra fields ignored" >:: fun _ ->
       assert_equal
-        (Ok { Api.prompt_id = "disney"; text = "mulan" })
+        (Ok { Api.prompt_id = "disney"; text = "mulan"; elapsed_seconds = 1.5 })
         (Api.answer_request_of_json
-           (parse {|{"text":"mulan","prompt_id":"disney","x":1}|})) );
+           (parse
+              {|{"text":"mulan","elapsed_seconds":1.5,"prompt_id":"disney","x":1}|}))
+    );
+    ( "request round-trips" >:: fun _ ->
+      let r =
+        { Api.prompt_id = "fruit"; text = "Kiwi"; elapsed_seconds = 24.9 }
+      in
+      assert_equal (Ok r)
+        (Api.answer_request_of_json (Api.answer_request_to_json r)) );
     ( "missing text" >:: fun _ ->
       assert_bool "should be Error"
-        (is_error (Api.answer_request_of_json (parse {|{"prompt_id":"a"}|}))) );
+        (is_error
+           (Api.answer_request_of_json
+              (parse {|{"prompt_id":"a","elapsed_seconds":1}|}))) );
+    ( "missing time" >:: fun _ ->
+      assert_bool "should be Error"
+        (is_error
+           (Api.answer_request_of_json (parse {|{"prompt_id":"a","text":"x"}|})))
+    );
+    ( "time is not a number" >:: fun _ ->
+      assert_bool "should be Error"
+        (is_error
+           (Api.answer_request_of_json
+              (parse {|{"prompt_id":"a","text":"x","elapsed_seconds":"7"}|})))
+    );
     ( "text is not a string" >:: fun _ ->
       assert_bool "should be Error"
         (is_error
-           (Api.answer_request_of_json (parse {|{"prompt_id":"a","text":5}|})))
-    );
+           (Api.answer_request_of_json
+              (parse {|{"prompt_id":"a","text":5,"elapsed_seconds":1}|}))) );
     ( "not an object" >:: fun _ ->
       assert_bool "should be Error"
         (is_error (Api.answer_request_of_json (parse {|["chad"]|}))) );
@@ -107,6 +136,19 @@ let response_tests =
     ( "no match round-trips" >:: fun _ ->
       assert_equal (Ok Api.No_match)
         (Api.answer_response_of_json (Api.answer_response_to_json Api.No_match))
+    );
+    ( "timed out JSON shape" >:: fun _ ->
+      assert_equal
+        ~printer:(fun s -> s)
+        {|{"result":"timed_out"}|}
+        (json_string (Api.answer_response_to_json Api.Timed_out)) );
+    ( "timed out round-trips" >:: fun _ ->
+      assert_equal (Ok Api.Timed_out)
+        (Api.answer_response_of_json
+           (Api.answer_response_to_json Api.Timed_out)) );
+    ( "unknown result rejected" >:: fun _ ->
+      assert_bool "should be Error"
+        (is_error (Api.answer_response_of_json (parse {|{"result":"maybe"}|})))
     );
     ( "unknown tier rejected" >:: fun _ ->
       assert_bool "should be Error"

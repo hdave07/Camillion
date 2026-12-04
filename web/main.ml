@@ -126,9 +126,10 @@ let load_round ?seed () =
                (fun (round : Api.round_response) -> round.prompts)
                (Api.round_response_of_json json))))
 
-let post_answer ~prompt_id ~text =
+let post_answer ~prompt_id ~text ~elapsed_seconds =
   let body =
-    Yojson.Safe.to_string (Api.answer_request_to_json { Api.prompt_id; text })
+    Yojson.Safe.to_string
+      (Api.answer_request_to_json { Api.prompt_id; text; elapsed_seconds })
   in
   let* response = request ~body "/api/answer" in
   Lwt.return
@@ -365,9 +366,9 @@ let outcome_html ~answer ~balloons = function
 
 (* Sends one answer, offering a retry if the server cannot be reached. The
    seconds already taken stay fixed, so a failed request costs no time. *)
-let rec check_answer (prompt : Api.prompt_view) text =
+let rec check_answer (prompt : Api.prompt_view) text ~elapsed_seconds =
   show_feedback {|<p class="status">Checking&hellip;</p>|};
-  let* result = post_answer ~prompt_id:prompt.id ~text in
+  let* result = post_answer ~prompt_id:prompt.id ~text ~elapsed_seconds in
   match result with
   | Ok response -> Lwt.return response
   | Error message ->
@@ -377,7 +378,7 @@ let rec check_answer (prompt : Api.prompt_view) text =
              <button id="retry" class="primary">Try again</button>|}
            (escape message));
       let* _ = Lwt_js_events.click (by_id "retry") in
-      check_answer prompt text
+      check_answer prompt text ~elapsed_seconds
 
 (* What happened on one prompt, kept for the stats on the results screen. *)
 type record = {
@@ -417,10 +418,12 @@ let rec play ~mode ~total ~max_miles ~balloons ~records round =
         match reply with
         | Out_of_time -> Lwt.return (Scoring.time_limit_seconds, None, "", 0)
         | Typed (text, elapsed) -> (
-            let* response = check_answer prompt text in
+            let* response = check_answer prompt text ~elapsed_seconds:elapsed in
             match response with
             | Api.Matched { answer; tier; balloons = gained; _ } ->
                 Lwt.return (elapsed, Some tier, answer, gained)
+            | Api.Timed_out ->
+                Lwt.return (Scoring.time_limit_seconds, None, "", 0)
             | Api.No_match ->
                 show_feedback
                   (Printf.sprintf

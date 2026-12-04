@@ -41,11 +41,12 @@ Then open **http://localhost:8080**. Upon opening, you will see a start screen, 
 With `make serve` running, in a second terminal:
 
 ```sh
-curl localhost:8080/api/round
-curl -X POST -d '{"prompt_id":"cornell","text":"the clock tower"}' localhost:8080/api/answer   # match: McGraw Tower
-curl -X POST -d '{"prompt_id":"disney","text":"zootropolis"}' localhost:8080/api/answer      # match: Zootopia (alternate name)
-curl -X POST -d '{"prompt_id":"fruit","text":"Strawbery"}' localhost:8080/api/answer         # match: Strawberry (typo)
-curl -X POST -d '{"prompt_id":"cornell","text":"Ocaml Building"}' localhost:8080/api/answer     # no_match
+curl localhost:8080/api/round                 # today's 3 prompts
+curl "localhost:8080/api/round?seed=42"       # the round for another seed
+curl -X POST -d '{"prompt_id":"wiki-elements","text":"aluminum","elapsed_seconds":4.2}' localhost:8080/api/answer   # match: Aluminium (typo/spelling)
+curl -X POST -d '{"prompt_id":"wiki-africa","text":"cote d ivoire","elapsed_seconds":6}' localhost:8080/api/answer    # match: Côte d'Ivoire (accents)
+curl -X POST -d '{"prompt_id":"wiki-beatles","text":"Hey Jude","elapsed_seconds":26}' localhost:8080/api/answer      # timed_out (past 25 s)
+curl -X POST -d '{"prompt_id":"wiki-europe","text":"Atlantis","elapsed_seconds":3}' localhost:8080/api/answer        # no_match
 ```
 
 ## To rebuild the question bank from Wikipedia (optional)
@@ -57,19 +58,18 @@ make scrape
 This downloads the Wikipedia list pages in `scraper/config.ml` (cached in
 `data/raw/` after the first run) and rewrites `data/bank/scraped.json`.
 
-## Current status (MS2)
+## Current status
 
-- The server plays three temporary demo prompts (fruit, Cornell buildings,
-  Disney movies) from `server/demo_round.ml`. It doesn't yet load
-  `data/bank/*.json` or use the round engine to pick prompts.
-- The scraper (`make scrape`) writes four real prompts from Wikipedia to
-  `data/bank/scraped.json`: chemical elements, African countries, European
-  countries and Beatles songs. Every answer has no aliases yet and the
-  placeholder tier `Sand`
-- The bank loader (`src/bank.ml`) checks bank JSON and reports malformed
-  entries instead of loading them. It accepts all of `scraped.json` (4 prompts,
-  0 errors), but the server doesn't call it yet.
-- Balloon counts are placeholders until they're added to the scoring module.
+- The server loads every `.json` file in `data/bank/` through the bank loader
+  at startup, printing any malformed entries, and refuses to start if no valid
+  prompts load. Run it from the repo root.
+- Each day's round is picked by the round engine with the date as its seed, so
+  everyone gets the same prompts that day.
+- `data/bank/scraped.json` holds four prompts from Wikipedia (chemical
+  elements, African countries, European countries, Beatles songs). Its answers
+  have no alternate names yet and all use the placeholder tier `Sand`.
+- Balloon counts are placeholders (1 for Sand up to 6 for Interstellar) until
+  they're added to the scoring module.
 - `make play` (the terminal version in `bin/`) is not implemented yet.
 
 The **[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)** file contains our the project layout,

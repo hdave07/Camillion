@@ -45,6 +45,22 @@ let normalizer_tests =
     norm_test "short word not stripped" "gas" "gas";
     norm_test "empty" "" "";
     norm_test "only punctuation" "?!..." "";
+    (* MS3 fixes from review: "-ie" words, dashes, special spaces, and Latin
+       letters beyond the basic accented set. *)
+    norm_test "final ie becomes y" "cookie" "cooky";
+    norm_test "plural of an ie word agrees" "Cookies" "cooky";
+    norm_test "movies agrees with movie" "movies" "movy";
+    norm_test "short ie word unchanged" "pie" "pie";
+    norm_test "plural of a short ie word" "pies" "pie";
+    norm_test "en dash becomes a space"
+      "Rock\xE2\x80\x93paper\xE2\x80\x93scissors" "rock paper scissor";
+    norm_test "em dash becomes a space" "Spider\xE2\x80\x94Man" "spider man";
+    norm_test "non-breaking space" "New\xC2\xA0York" "new york";
+    norm_test "S with caron" "\xC5\xA0koda" "skoda";
+    norm_test "Polish letters" "\xC5\x81\xC3\xB3d\xC5\xBA" "lodz";
+    norm_test "Czech letters" "Dvo\xC5\x99\xC3\xA1k" "dvorak";
+    norm_test "oe ligature" "\xC5\x92uvre" "oeuvre";
+    norm_test "multiplication sign is not a letter" "3\xC3\x974" "3 4";
   ]
 
 (* ---------- Edit distance and typo budget ---------- *)
@@ -108,6 +124,15 @@ let disney =
 
 (* Two answers one edit away from the same typo, to check that a tie is rejected
    and that an exact match still beats a close neighbor. *)
+let snacks = [ e "Cookie" [] Tier.Sand; e "Brownie" [] Tier.Breeze ]
+
+(* Names written the way Wikipedia writes them. *)
+let wiki =
+  [
+    e "Rock\xE2\x80\x93paper\xE2\x80\x93scissors" [] Tier.Sand;
+    e "\xC5\xA0koda" [] Tier.Breeze;
+  ]
+
 let lemon_melon = [ e "Lemon" [] Tier.Sand; e "Melon" [] Tier.Breeze ]
 
 let show = function
@@ -149,6 +174,11 @@ let accepted_tests =
     accepts "plural es" fruit "Peaches" "Peach";
     accepts "name the plural rule changes" cornell "Gates" "Gates Hall";
     accepts "exact beats a close neighbor" lemon_melon "Melon" "Melon";
+    accepts "plural of an ie word" snacks "cookies" "Cookie";
+    accepts "plural of brownie" snacks "Brownies" "Brownie";
+    accepts "dashes typed as spaces" wiki "rock paper scissors"
+      "Rock\xE2\x80\x93paper\xE2\x80\x93scissors";
+    accepts "accent typed without it" wiki "skoda" "\xC5\xA0koda";
     ( "returns the entry's tier" >:: fun _ ->
       match Matcher.match_answer disney "treasure planet" with
       | Some x -> assert_equal Tier.Interstellar x.Matcher.tier
