@@ -35,32 +35,72 @@ type source = {
 (** [source] is one prompt the scraper produces, and where its answers come
     from. *)
 
+(** [table_source id text page index column] is the source with [id], [text] and
+    [page] whose answers are in column [column] of wikitable [index] of [page]
+    (both counting from 0). *)
+let table_source (id : string) (text : string) (page : string) (index : int)
+    (column : int) : source =
+  { id; text; page; extractor = Table { index; column } }
+
 (** [sources] is every prompt the scraper builds, in output order. Requires: all
     [id]s are distinct. *)
 let sources : source list =
   [
-    {
-      id = "wiki-elements";
-      text = "Name a chemical element";
-      page = "List_of_chemical_elements";
-      extractor = Table { index = 0; column = 2 };
-    };
-    {
-      id = "wiki-africa";
-      text = "Name a country in Africa";
-      page = "List_of_sovereign_states_and_dependent_territories_in_Africa";
-      extractor = Table { index = 0; column = 2 };
-    };
-    {
-      id = "wiki-europe";
-      text = "Name a country in Europe";
-      page = "List_of_sovereign_states_and_dependent_territories_in_Europe";
-      extractor = Table { index = 0; column = 2 };
-    };
-    {
-      id = "wiki-beatles";
-      text = "Name a song recorded by the Beatles";
-      page = "List_of_songs_recorded_by_the_Beatles";
-      extractor = Table { index = 1; column = 0 };
-    };
+    table_source "wiki-elements" "Name a chemical element"
+      "List_of_chemical_elements" 0 2;
+    table_source "wiki-africa" "Name a country in Africa"
+      "List_of_sovereign_states_and_dependent_territories_in_Africa" 0 2;
+    table_source "wiki-europe" "Name a country in Europe"
+      "List_of_sovereign_states_and_dependent_territories_in_Europe" 0 2;
+    table_source "wiki-beatles" "Name a song recorded by the Beatles"
+      "List_of_songs_recorded_by_the_Beatles" 1 0;
+    table_source "wiki-asia" "Name a country in Asia"
+      "List_of_sovereign_states_and_dependent_territories_in_Asia" 0 2;
+    table_source "wiki-north-america" "Name a country in North America"
+      "List_of_sovereign_states_and_dependent_territories_in_North_America" 0 2;
+    table_source "wiki-south-america"
+      "Name a country or territory in South America"
+      "List_of_sovereign_states_and_dependent_territories_in_South_America" 3 0;
+    table_source "wiki-us-states" "Name a U.S. state"
+      "List_of_states_and_territories_of_the_United_States" 0 0;
+    table_source "wiki-us-capitals" "Name a U.S. state capital"
+      "List_of_states_and_territories_of_the_United_States" 0 2;
+    table_source "wiki-constellations" "Name a constellation"
+      "IAU_designated_constellations" 0 0;
+    table_source "wiki-pixar" "Name a Pixar film" "List_of_Pixar_films" 0 1;
+    table_source "wiki-bond" "Name a James Bond film" "List_of_James_Bond_films"
+      0 0;
+    table_source "wiki-presidents" "Name a U.S. president"
+      "List_of_presidents_of_the_United_States" 0 2;
+    table_source "wiki-ghibli" "Name a Studio Ghibli film"
+      "List_of_Studio_Ghibli_works" 0 1;
+    table_source "wiki-mountains" "Name one of the world's highest mountains"
+      "List_of_highest_mountains_on_Earth" 0 1;
+    table_source "wiki-rivers" "Name a river" "List_of_rivers_by_length" 1 1;
+    table_source "wiki-lakes" "Name a large lake" "List_of_lakes_by_area" 1 2;
+    table_source "wiki-national-parks" "Name a U.S. national park"
+      "List_of_national_parks_of_the_United_States" 0 0;
+    table_source "wiki-broadway" "Name a long-running Broadway show"
+      "List_of_the_longest-running_Broadway_shows" 0 2;
+    table_source "wiki-state-birds" "Name a U.S. state bird"
+      "List_of_U.S._state_birds" 0 1;
+    table_source "wiki-currencies" "Name a currency"
+      "List_of_circulating_currencies" 0 1;
+    table_source "wiki-cities" "Name one of the world's largest cities"
+      "List_of_largest_cities" 0 0;
+    table_source "wiki-moons" "Name a moon in the Solar System"
+      "List_of_natural_satellites" 4 0;
+    table_source "wiki-islands" "Name a large island" "List_of_largest_islands"
+      1 1;
+    table_source "wiki-taylor-swift" "Name a song recorded by Taylor Swift"
+      "List_of_songs_recorded_by_Taylor_Swift" 1 0;
+    table_source "wiki-nintendo" "Name a Nintendo video game franchise"
+      "List_of_Nintendo_video_game_franchises" 0 0;
+    table_source "wiki-state-flowers" "Name a U.S. state flower"
+      "List_of_U.S._state_flowers" 0 1;
+    table_source "wiki-pokemon" "Name a Pokémon" "List_of_Pok%C3%A9mon" 2 1;
+    table_source "wiki-nba-champions" "Name a team that has won an NBA title"
+      "List_of_NBA_champions" 2 0;
+    table_source "wiki-physicists" "Name a Nobel Prize-winning physicist"
+      "List_of_Nobel_laureates_in_Physics" 0 2;
   ]
