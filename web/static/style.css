@@ -1,81 +1,285 @@
-/* Camillion styles. Owner: Meira. */
+/* Camillion styles. Owner: Meira.
+
+   Look: a pixel-art desert that turns into space. The camel and balloons are
+   16x16 / 10x16 sprites in /static/img (SVG rects, so they stay sharp at any
+   size). Headings use Press Start 2P (SIL OFL, files in /static/fonts); body text
+   stays in the system font so long prompts are easy to read. */
+
+@font-face {
+  font-family: "Press Start 2P";
+  src: url("/static/fonts/PressStart2P-Regular.ttf") format("truetype");
+  font-display: swap;
+}
 
 :root {
-  --ink: #2b2118;
-  --paper: #fbf5e9;
-  --card: #fffdf7;
-  --line: #e6d8bd;
-  --accent: #2f7d6d;
-  --accent-dark: #22604f;
-  --miss: #c8472b;
+  --night: #1b1836;
+  --dusk: #2e2a5e;
+  --cream: #fff3d6;
+  --sand: #f6d9a0;
+  --ink: #2a1f3d;
+  --line: #3a2430;
+  --coral: #e0523c;
+  --coral-dark: #b23a28;
+  --gold: #f2b84b;
+  --teal: #2fb5a0;
+  --muted: #6b5a44;
+  --pixel: "Press Start 2P", "Courier New", monospace;
+  /* One sprite pixel on screen. The scene sizes everything in multiples of it. */
+  --u: 5px;
+  --scene-h: 440px;
+  --max-rise: 150px;
 }
 
 * {
   box-sizing: border-box;
 }
 
+html {
+  background: var(--dusk);
+}
+
 body {
   margin: 0;
-  background: var(--paper);
+  min-height: 100vh;
   color: var(--ink);
-  font-family: ui-rounded, "Avenir Next", "Segoe UI", system-ui, sans-serif;
-  line-height: 1.45;
+  background: linear-gradient(var(--night), var(--dusk) 60%, #5a3a62);
+  background-attachment: fixed;
+  font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+  font-size: 18px;
+  line-height: 1.5;
 }
 
 h1,
 h2,
 h3 {
   margin: 0;
-  line-height: 1.15;
+  line-height: 1.25;
+}
+
+h1 {
+  font-family: var(--pixel);
+  font-weight: normal;
+  letter-spacing: 1px;
+  overflow-wrap: anywhere;
+}
+
+.sprite,
+.balloon,
+.logo {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  display: block;
+}
+
+/* A cream box with a thick outline and a hard shadow, the building block of
+   every panel and card. */
+.pixbox,
+.card,
+.panel,
+.stat,
+.result {
+  border: 4px solid var(--line);
+  background: var(--cream);
 }
 
 .card,
 .game {
-  max-width: 720px;
+  max-width: 760px;
   margin: 0 auto;
-  padding: 24px 16px 48px;
+  padding: 24px 16px 56px;
 }
 
+/* ---- start screen ---- */
+
 .card {
-  margin-top: 12vh;
+  margin-top: 4vh;
+  padding: 0;
   text-align: center;
+  box-shadow: 8px 8px 0 rgba(0, 0, 0, 0.4);
+}
+
+.card > :not(.hero) {
+  margin-left: auto;
+  margin-right: auto;
+  max-width: calc(100% - 40px);
+}
+
+.hero {
+  position: relative;
+  height: 220px;
+  overflow: hidden;
+  border-bottom: 4px solid var(--line);
+  background: linear-gradient(#6eb4eb, #f7dcaa 78%);
+}
+
+/* The camel stands on the front dune, so the dunes are centred (the dune
+   tile's middle sits under the camel) and drawn before it. */
+.hero-camel {
+  position: absolute;
+  left: 50%;
+  bottom: 26px;
+  width: calc(16 * 4px);
+  margin-left: calc(-8 * 4px);
+  animation: bob 2.4s steps(4) infinite;
+}
+
+.hero .cloud {
+  position: absolute;
+  width: calc(14 * 6px);
+}
+
+.hero .cloud-a {
+  top: 26px;
+  left: 6%;
+}
+
+.hero .cloud-b {
+  top: 70px;
+  right: 8%;
+  width: calc(14 * 8px);
+}
+
+.hero .dunes {
+  bottom: 0;
+  height: 112px;
+  background-position: center bottom;
 }
 
 .card h1 {
-  font-size: 2.6rem;
+  margin-top: 22px;
+  font-size: 2rem;
+  color: var(--coral);
+  text-shadow: 3px 3px 0 var(--line);
 }
 
 .lede {
-  margin: 16px auto 28px;
-  max-width: 34ch;
+  margin: 14px auto 20px;
+  max-width: 36ch;
   font-size: 1.1rem;
 }
 
-.game header {
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 0 auto 22px;
+  padding: 0;
+  list-style: none;
+}
+
+.chip {
   display: flex;
   align-items: baseline;
+  gap: 8px;
+  padding: 4px 10px;
+  border: 3px solid var(--line);
+  border-left-width: 10px;
+  background: #fff;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.chip b {
+  font-family: var(--pixel);
+  font-size: 0.6rem;
+  font-weight: normal;
+  color: var(--muted);
+}
+
+.card #start {
+  margin-bottom: 8px;
+}
+
+.card .status {
+  min-height: 1.5em;
+  margin-bottom: 20px;
+}
+
+.seed-row {
+  margin: 22px auto 6px;
+}
+
+.seed-row label {
+  display: block;
+  margin-bottom: 8px;
+  font-family: var(--pixel);
+  font-size: 0.6rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.seed-controls {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+#seed-input {
+  flex: 0 1 17em;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 4px solid var(--line);
+  border-radius: 0;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+}
+
+#seed-input:focus {
+  outline: none;
+  border-color: var(--coral);
+}
+
+.hint {
+  max-width: 44ch;
+  margin: 10px auto 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* ---- game header ---- */
+
+.game header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
   justify-content: space-between;
-  margin-bottom: 14px;
+  gap: 8px 16px;
+  margin-bottom: 16px;
 }
 
 .game header h1 {
-  font-size: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.1rem;
+  color: var(--cream);
+  text-shadow: 3px 3px 0 #000;
+}
+
+.logo {
+  width: calc(16 * 2px);
 }
 
 #progress {
   margin: 0;
-  font-weight: 600;
-  color: #6b5a44;
+  padding: 6px 12px;
+  border: 3px solid var(--line);
+  background: var(--gold);
+  font-family: var(--pixel);
+  font-size: 0.6rem;
+  line-height: 1.6;
 }
 
 /* ---- scene ---- */
 
 #scene {
   position: relative;
-  height: 360px;
+  height: var(--scene-h);
   overflow: hidden;
-  border-radius: 20px;
-  border: 1px solid var(--line);
+  border: 4px solid var(--line);
+  box-shadow: 8px 8px 0 rgba(0, 0, 0, 0.4);
   background-color: rgb(247, 220, 170);
   transition: background-color 1.4s ease;
 }
@@ -85,14 +289,48 @@ h3 {
   inset: 0;
   opacity: 0;
   transition: opacity 1.4s ease;
-  background-image: radial-gradient(1.5px 1.5px at 12% 18%, #fff, transparent),
-    radial-gradient(1.5px 1.5px at 30% 60%, #fff, transparent),
-    radial-gradient(1px 1px at 48% 25%, #fff, transparent),
-    radial-gradient(1.5px 1.5px at 66% 48%, #fff, transparent),
-    radial-gradient(1px 1px at 82% 14%, #fff, transparent),
-    radial-gradient(1.5px 1.5px at 90% 70%, #fff, transparent),
-    radial-gradient(1px 1px at 20% 82%, #fff, transparent),
-    radial-gradient(1px 1px at 74% 86%, #fff, transparent);
+}
+
+#stars::before,
+#stars::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 4px;
+  background: #fff;
+  animation: twinkle 2.4s steps(2) infinite;
+}
+
+#stars::before {
+  box-shadow: 40px 30px #fff, 120px 90px #ffe49a, 200px 20px #fff,
+    260px 150px #fff, 300px 60px #ffe49a, 70px 190px #fff, 150px 240px #fff,
+    230px 300px #ffe49a, 20px 290px #fff, 290px 250px #fff;
+}
+
+#stars::after {
+  animation-delay: -1.2s;
+  box-shadow: 360px 40px #fff, 420px 110px #ffe49a, 480px 30px #fff,
+    540px 170px #fff, 600px 70px #ffe49a, 660px 130px #fff, 400px 230px #fff,
+    470px 300px #ffe49a, 580px 260px #fff, 680px 210px #fff;
+}
+
+#stars .moon,
+#stars .planet {
+  position: absolute;
+}
+
+#stars .moon {
+  top: 28px;
+  left: 7%;
+  width: calc(11 * 5px);
+}
+
+#stars .planet {
+  top: 150px;
+  right: 9%;
+  width: calc(12 * 5px);
 }
 
 #clouds {
@@ -103,127 +341,254 @@ h3 {
 
 .cloud {
   position: absolute;
-  width: 110px;
-  height: 34px;
-  border-radius: 40px;
-  background: rgba(255, 255, 255, 0.7);
-  filter: blur(1px);
+  image-rendering: pixelated;
+  opacity: 0.9;
 }
 
-.cloud-a {
+#clouds .cloud-a {
   top: 70px;
-  left: 8%;
+  left: 6%;
+  width: calc(14 * 8px);
+  animation: drift 7s steps(14) infinite alternate;
 }
 
-.cloud-b {
-  top: 150px;
-  right: 10%;
-  width: 150px;
+#clouds .cloud-b {
+  top: 170px;
+  right: 6%;
+  width: calc(14 * 10px);
+  animation: drift 9s steps(18) infinite alternate-reverse;
 }
 
+/* The camel is drawn in front of the dunes (z-index) and stands on the front
+   one: the dune tile is centred, so its front crest is always under the camel. */
 #camel-group {
   position: absolute;
-  left: 50%;
-  bottom: 46px;
-  width: 240px;
-  margin-left: -120px;
-  text-align: center;
-  transition: transform 1.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+  z-index: 2;
+  left: 0;
+  right: 0;
+  bottom: 24px;
+  width: calc(40 * var(--u));
+  margin: 0 auto;
+  transform: translateY(calc(var(--rise, 0) * var(--max-rise) * -1));
+  transition: transform 1.6s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
+#vehicle {
+  position: relative;
+}
+
+#bob {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: bob 2.4s steps(4) infinite;
+}
+
+/* The balloons are tied together just above the camel's hump. */
 #balloons {
-  min-height: 32px;
-  font-size: 26px;
-  line-height: 1;
-  letter-spacing: -3px;
-  overflow-wrap: anywhere;
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: center;
+  width: calc(36 * var(--u));
+  min-height: calc(var(--u) * 3);
+  padding-bottom: calc(var(--u) * 3);
+}
+
+#balloons::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 3px;
+  height: calc(var(--u) * 3);
+  margin-left: -1px;
+  background: var(--line);
+}
+
+#balloons:empty::after {
+  display: none;
+}
+
+.balloon {
+  width: calc(var(--u) * 6);
+  margin-bottom: calc(var(--u) * -1.5);
+}
+
+.balloon:nth-child(even) {
+  margin-top: calc(var(--u) * 1.5);
+}
+
+.balloon.pop {
+  animation: pop 0.6s steps(6) both;
+}
+
+#balloons .more {
+  align-self: center;
+  margin-left: 6px;
+  padding: 2px 6px;
+  border: 3px solid var(--line);
+  background: var(--gold);
+  font-family: var(--pixel);
+  font-size: 0.55rem;
 }
 
 #camel {
-  font-size: 64px;
-  line-height: 1;
+  display: block;
+  width: calc(16 * var(--u));
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
 }
 
-.dunes {
-  transition: opacity 1.4s ease, transform 1.4s ease;
+/* A thin dark outline, so the sand-coloured camel stands out against the sand
+   dunes and the desert sky. */
+#camel,
+.hero-camel {
+  filter: drop-shadow(2px 0 0 var(--line)) drop-shadow(-2px 0 0 var(--line))
+    drop-shadow(0 2px 0 var(--line)) drop-shadow(0 -2px 0 var(--line));
+}
+
+#flame {
+  display: none;
   position: absolute;
-  left: -10%;
-  right: -10%;
-  bottom: -40px;
-  height: 100px;
-  background: radial-gradient(
-      ellipse 45% 60% at 25% 100%,
-      #e3b469 98%,
-      transparent
-    ),
-    radial-gradient(ellipse 50% 70% at 70% 100%, #d39e55 98%, transparent);
+  /* The rocket is centred and 20 sprite pixels wide; the flame sits just off
+     its tail. */
+  left: calc(50% - 14 * var(--u));
+  top: calc(16.5 * var(--u));
+  width: calc(4 * var(--u));
+  image-rendering: pixelated;
+  transform-origin: right center;
+  animation: flicker 0.25s steps(2) infinite;
+}
+
+/* Stage 2: the balloons merge into one hot-air balloon with a basket. */
+.stage-hotair #balloons {
+  display: none;
+}
+
+.stage-hotair #camel {
+  width: calc(26 * var(--u) * 0.8);
+}
+
+.stage-hotair #vehicle {
+  animation: stage-in-a 0.8s steps(8);
+}
+
+/* Stage 3: the camel rides a rocket. */
+.stage-rocket #balloons {
+  display: none;
+}
+
+.stage-rocket #camel {
+  width: calc(20 * var(--u));
+}
+
+.stage-rocket #flame {
+  display: block;
+}
+
+.stage-rocket #vehicle {
+  animation: stage-in-b 0.8s steps(8);
+}
+
+#dunes,
+.dunes {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 112px;
+  background-image: url("/static/img/dunes.svg");
+  background-repeat: repeat-x;
+  background-position: center bottom;
+  background-size: 384px 112px;
+  image-rendering: pixelated;
+  transition: opacity 1.4s ease, transform 1.4s ease;
 }
 
 #readout {
   position: absolute;
+  z-index: 3;
   top: 12px;
-  right: 14px;
-  padding: 4px 12px;
-  border-radius: 999px;
-  background: rgba(255, 253, 247, 0.85);
-  font-weight: 700;
+  right: 12px;
+  max-width: calc(100% - 24px);
+  padding: 8px 12px;
+  border: 3px solid var(--line);
+  background: var(--cream);
+  font-family: var(--pixel);
+  font-size: 0.65rem;
+  line-height: 1.5;
 }
 
 /* ---- prompt panel ---- */
 
 .panel {
-  margin-top: 16px;
+  margin-top: 24px;
   padding: 20px;
-  border: 1px solid var(--line);
-  border-radius: 20px;
-  background: var(--card);
+  box-shadow: 8px 8px 0 rgba(0, 0, 0, 0.4);
 }
 
 #prompt {
-  font-size: 1.5rem;
+  font-size: 1.7rem;
+  line-height: 1.25;
 }
 
 .timer {
-  height: 10px;
+  position: relative;
+  height: 22px;
   margin-top: 16px;
   overflow: hidden;
-  border-radius: 999px;
-  background: #efe5cf;
+  border: 4px solid var(--line);
+  background: #efe0bc;
+}
+
+/* Cuts the bar into pixel-style segments. */
+.timer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0 12px,
+    #efe0bc 12px 16px
+  );
 }
 
 #timer-bar {
   width: 100%;
   height: 100%;
-  border-radius: 999px;
-  background: var(--accent);
+  background: var(--teal);
 }
 
 #timer-text {
-  margin: 6px 0 12px;
+  margin: 8px 0 14px;
   text-align: right;
+  font-family: var(--pixel);
+  font-size: 0.7rem;
   font-variant-numeric: tabular-nums;
-  color: #6b5a44;
 }
 
 #answer-form {
   display: flex;
-  gap: 10px;
+  gap: 12px;
 }
 
 #answer {
   flex: 1;
   min-width: 0;
   padding: 12px 14px;
-  border: 2px solid var(--line);
-  border-radius: 12px;
-  font: inherit;
-  font-size: 1.1rem;
+  border: 4px solid var(--line);
+  border-radius: 0;
   background: #fff;
+  color: var(--ink);
+  font: inherit;
+  font-size: 1.2rem;
 }
 
 #answer:focus {
   outline: none;
-  border-color: var(--accent);
+  border-color: var(--coral);
 }
 
 button {
@@ -231,17 +596,40 @@ button {
   cursor: pointer;
 }
 
-.primary {
-  padding: 12px 20px;
-  border: 0;
-  border-radius: 12px;
-  background: var(--accent);
+.primary,
+.secondary {
+  padding: 14px 20px;
+  border: 4px solid var(--line);
+  border-radius: 0;
+  box-shadow: 0 6px 0 var(--line);
   color: #fff;
-  font-weight: 700;
+  font-family: var(--pixel);
+  font-size: 0.75rem;
+  line-height: 1.4;
+  transition: transform 0.05s steps(1);
+}
+
+.primary {
+  background: var(--coral);
+}
+
+.secondary {
+  background: var(--cream);
+  color: var(--ink);
 }
 
 .primary:hover:not(:disabled) {
-  background: var(--accent-dark);
+  background: var(--coral-dark);
+}
+
+.secondary:hover:not(:disabled) {
+  background: var(--sand);
+}
+
+.primary:active:not(:disabled),
+.secondary:active:not(:disabled) {
+  transform: translateY(4px);
+  box-shadow: 0 2px 0 var(--line);
 }
 
 .primary:disabled,
@@ -252,33 +640,34 @@ button {
 
 button:focus-visible,
 input:focus-visible {
-  outline: 3px solid #f2b84b;
-  outline-offset: 2px;
+  outline: 4px solid var(--gold);
+  outline-offset: 3px;
 }
 
 #feedback {
-  margin-top: 14px;
+  margin-top: 16px;
 }
 
 #feedback .primary {
-  margin-top: 4px;
+  margin-top: 6px;
+  margin-bottom: 6px;
 }
 
 .status {
   margin: 0;
-  color: #6b5a44;
+  color: var(--muted);
 }
 
 .result {
-  margin: 0 0 12px;
+  margin: 0 0 14px;
   padding: 10px 14px;
-  border-left: 6px solid var(--line);
-  border-radius: 8px;
-  background: #f7efdc;
+  border-left-width: 12px;
+  background: #fff;
+  animation: pop-in 0.4s steps(4);
 }
 
 .result.miss {
-  border-left-color: var(--miss);
+  border-left-color: var(--coral);
 }
 
 .tier-sand {
@@ -305,27 +694,269 @@ input:focus-visible {
   border-left-color: #d9a400;
 }
 
+/* ---- results, share and stats ---- */
+
+.results h2 {
+  font-family: var(--pixel);
+  font-weight: normal;
+  font-size: 1.1rem;
+  color: var(--coral);
+  text-shadow: 2px 2px 0 var(--line);
+}
+
+.results .big {
+  margin: 10px 0 18px;
+  font-family: var(--pixel);
+  font-size: 1.5rem;
+  line-height: 1.4;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin: 0 0 18px;
+}
+
+.stat {
+  padding: 10px 12px;
+  background: #fff;
+}
+
+.stat dt {
+  margin: 0 0 6px;
+  font-family: var(--pixel);
+  font-size: 0.55rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.stat dd {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
 #share {
-  display: inline-block;
-  margin: 10px 0 14px;
-  padding: 12px 16px;
-  border-radius: 12px;
-  background: #f7efdc;
+  display: block;
+  margin: 8px 0 12px;
+  padding: 14px 16px;
+  border: 4px dashed var(--line);
+  background: #fff;
   font: inherit;
-  font-size: 1.2rem;
+  font-size: 1.3rem;
   white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 8px;
+}
+
+#copy-note {
+  min-height: 1.5em;
+  margin: 12px 0 0;
+  color: var(--muted);
+}
+
+/* ---- motion ---- */
+
+@keyframes bob {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes drift {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(40px);
+  }
+}
+
+@keyframes twinkle {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0.35;
+  }
+}
+
+@keyframes pop {
+  from {
+    transform: translateY(40px) scale(0.2);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes pop-in {
+  from {
+    transform: translateY(10px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes stage-in-a {
+  from {
+    transform: scale(0.3);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes stage-in-b {
+  from {
+    transform: translateX(-60px) scale(0.3);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes flicker {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(1.5);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   #camel-group,
   #scene,
-  #stars {
+  #stars,
+  #clouds,
+  #dunes {
     transition: none;
+  }
+
+  #bob,
+  #vehicle,
+  #flame,
+  .cloud,
+  .balloon.pop,
+  .result,
+  .hero-camel,
+  #stars::before,
+  #stars::after {
+    animation: none;
   }
 }
 
-@media (max-width: 480px) {
+/* ---- phone width ---- */
+
+@media (max-width: 560px) {
+  :root {
+    --u: 4px;
+    --scene-h: 360px;
+    --max-rise: 105px;
+  }
+
+  body {
+    font-size: 17px;
+  }
+
+  .card,
+  .game {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+
+  .card {
+    padding: 0;
+    margin-top: 0;
+  }
+
+  .card h1 {
+    font-size: 1.35rem;
+  }
+
+  .hero {
+    height: 190px;
+  }
+
+
+  .game header h1 {
+    font-size: 0.9rem;
+  }
+
+  #camel-group {
+    bottom: 18px;
+  }
+
+  #dunes {
+    height: 84px;
+    background-size: 288px 84px;
+  }
+
+  #readout {
+    font-size: 0.5rem;
+    padding: 6px 8px;
+  }
+
+  #stars .moon {
+    width: calc(11 * 3px);
+  }
+
+  #stars .planet {
+    top: 120px;
+    width: calc(12 * 3px);
+  }
+
+  .panel {
+    padding: 14px;
+  }
+
+  #prompt {
+    font-size: 1.35rem;
+  }
+
   #answer-form {
     flex-direction: column;
+  }
+
+  .stats {
+    grid-template-columns: 1fr;
+  }
+
+  .seed-controls {
+    flex-direction: column;
+  }
+
+  #seed-input {
+    flex: none;
+  }
+
+  .results .big {
+    font-size: 1.1rem;
+  }
+
+  .actions .primary,
+  .actions .secondary {
+    flex: 1 1 100%;
   }
 }

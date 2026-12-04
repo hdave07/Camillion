@@ -26,6 +26,21 @@ let normalizer_tests =
     norm_test "several accents" "Crème Brûlée" "creme brulee";
     norm_test "uppercase accent" "ÉCLAIR" "eclair";
     norm_test "ampersand" "Lilo & Stitch" "lilo and stitch";
+    norm_test "plus signs" "C++" "c plus plus";
+    norm_test "sharp sign" "C#" "c sharp";
+    norm_test "sharp after another letter" "F#" "f sharp";
+    norm_test "plain letter is untouched" "C" "c";
+    norm_test "percent sign" "100%" "100 percent";
+    norm_test "at sign" "Cats @ Home" "cats at home";
+    norm_test "dollar sign" "US$" "us dollar";
+    norm_test "ampersand without spaces" "AT&T" "at and t";
+    norm_test "euro sign" "\xE2\x82\xAC" "euro";
+    norm_test "pound sign" "\xC2\xA3" "pound";
+    norm_test "yen sign" "\xC2\xA5" "yen";
+    norm_test "degree sign" "50\xC2\xB0" "50 degree";
+    norm_test "degrees written out agrees" "50 degrees" "50 degree";
+    norm_test "trademark sign is dropped" "Kleenex\xE2\x84\xA2" "kleenex";
+    norm_test "other symbols are spaces" "AC/DC" "ac dc";
     norm_test "apostrophe removed" "Emperor's New Groove" "emperors new groove";
     norm_test "curly apostrophe removed" "Emperor\xE2\x80\x99s New Groove"
       "emperors new groove";
@@ -45,6 +60,22 @@ let normalizer_tests =
     norm_test "short word not stripped" "gas" "gas";
     norm_test "empty" "" "";
     norm_test "only punctuation" "?!..." "";
+    (* MS3 fixes from review: "-ie" words, dashes, special spaces, and Latin
+       letters beyond the basic accented set. *)
+    norm_test "final ie becomes y" "cookie" "cooky";
+    norm_test "plural of an ie word agrees" "Cookies" "cooky";
+    norm_test "movies agrees with movie" "movies" "movy";
+    norm_test "short ie word unchanged" "pie" "pie";
+    norm_test "plural of a short ie word" "pies" "pie";
+    norm_test "en dash becomes a space"
+      "Rock\xE2\x80\x93paper\xE2\x80\x93scissors" "rock paper scissor";
+    norm_test "em dash becomes a space" "Spider\xE2\x80\x94Man" "spider man";
+    norm_test "non-breaking space" "New\xC2\xA0York" "new york";
+    norm_test "S with caron" "\xC5\xA0koda" "skoda";
+    norm_test "Polish letters" "\xC5\x81\xC3\xB3d\xC5\xBA" "lodz";
+    norm_test "Czech letters" "Dvo\xC5\x99\xC3\xA1k" "dvorak";
+    norm_test "oe ligature" "\xC5\x92uvre" "oeuvre";
+    norm_test "multiplication sign is not a letter" "3\xC3\x974" "3 4";
   ]
 
 (* ---------- Edit distance and typo budget ---------- *)
@@ -108,7 +139,25 @@ let disney =
 
 (* Two answers one edit away from the same typo, to check that a tie is rejected
    and that an exact match still beats a close neighbor. *)
+let snacks = [ e "Cookie" [] Tier.Sand; e "Brownie" [] Tier.Breeze ]
+
+(* Names written the way Wikipedia writes them. *)
+let wiki =
+  [
+    e "Rock\xE2\x80\x93paper\xE2\x80\x93scissors" [] Tier.Sand;
+    e "\xC5\xA0koda" [] Tier.Breeze;
+  ]
+
 let lemon_melon = [ e "Lemon" [] Tier.Sand; e "Melon" [] Tier.Breeze ]
+
+(* Names that differ only in a symbol: the normalizer must keep them apart. *)
+let languages =
+  [
+    e "C" [] Tier.Sand;
+    e "C++" [] Tier.Breeze;
+    e "C#" [] Tier.Updraft;
+    e "Objective-C" [] Tier.JetStream;
+  ]
 
 let show = function
   | None -> "None"
@@ -149,6 +198,18 @@ let accepted_tests =
     accepts "plural es" fruit "Peaches" "Peach";
     accepts "name the plural rule changes" cornell "Gates" "Gates Hall";
     accepts "exact beats a close neighbor" lemon_melon "Melon" "Melon";
+    accepts "plural of an ie word" snacks "cookies" "Cookie";
+    accepts "plural of brownie" snacks "Brownies" "Brownie";
+    accepts "dashes typed as spaces" wiki "rock paper scissors"
+      "Rock\xE2\x80\x93paper\xE2\x80\x93scissors";
+    accepts "accent typed without it" wiki "skoda" "\xC5\xA0koda";
+    accepts "C stays C" languages "C" "C";
+    accepts "C++ is not C" languages "C++" "C++";
+    accepts "C++ spelled out" languages "c plus plus" "C++";
+    accepts "C# is not C" languages "C#" "C#";
+    accepts "C# spelled out" languages "C Sharp" "C#";
+    accepts "hyphenated name" languages "objective c" "Objective-C";
+    rejects "half a symbol is not enough" languages "c+";
     ( "returns the entry's tier" >:: fun _ ->
       match Matcher.match_answer disney "treasure planet" with
       | Some x -> assert_equal Tier.Interstellar x.Matcher.tier
