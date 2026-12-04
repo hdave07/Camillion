@@ -282,7 +282,7 @@ let scene_html =
 let lift_max_miles = Scoring.miles_for_tier Tier.Interstellar
 
 (* The backdrop and the camel's height for a lift-off worth [miles]. *)
-let update_backdrop ~miles =
+let update_backdrop ?shown ~miles () =
   let fraction = Present.altitude_fraction ~max_miles:lift_max_miles miles in
   let level = Present.scene_level miles in
   set_style "scene" ("background:" ^ Present.sky_colour level);
@@ -299,7 +299,9 @@ let update_backdrop ~miles =
     (Printf.sprintf "opacity:%.2f;transform:translateY(%dpx)" ground
        (int_of_float ((1. -. ground) *. 120.)));
   set_text "readout"
-    (Printf.sprintf "%d miles \u{00B7} %s" miles (Present.zone_name miles))
+    (Printf.sprintf "%d miles \u{00B7} %s"
+       (Option.value shown ~default:miles)
+       (Present.zone_name miles))
 
 (* What the camel rides: the vehicle for [miles] and [balloons] balloons. *)
 let update_vehicle ~miles ~balloons =
@@ -315,7 +317,7 @@ let update_vehicle ~miles ~balloons =
 
 (* A lift-off worth [miles] miles and [balloons] balloons. *)
 let update_scene ~miles ~balloons =
-  update_backdrop ~miles;
+  update_backdrop ~miles ();
   update_vehicle ~miles ~balloons
 
 (* Between prompts the camel comes back down to the sand: the sky and the
@@ -327,7 +329,7 @@ let update_scene ~miles ~balloons =
 let landing : unit Lwt.t ref = ref Lwt.return_unit
 
 let descend () =
-  update_backdrop ~miles:0;
+  update_backdrop ~miles:0 ();
   landing :=
     (let* () = Lwt_js.sleep 1.7 in
      update_vehicle ~miles:0 ~balloons:0;
@@ -642,7 +644,7 @@ let results_html ~seed ~altitude ~outcomes ~records =
       <p id="copy-note" class="status" aria-live="polite"></p>
     </div>|}
     altitude
-    (escape (Present.zone_name altitude))
+    (escape (Present.round_zone_name ~prompts:(List.length records) altitude))
     (stats_html records)
     (escape (share_text ~seed ~altitude outcomes))
     seed
@@ -750,7 +752,11 @@ and play_round ~seed prompts =
      left it: the sky, height and balloons for the total altitude, up to the
      rocket in the starry sky for a round that ends in space. *)
   let* () = !landing in
-  update_scene ~miles:altitude
+  update_backdrop
+    ~miles:(Present.round_scene_miles ~prompts:total altitude)
+    ~shown:altitude ();
+  update_vehicle
+    ~miles:(Present.round_scene_miles ~prompts:total altitude)
     ~balloons:(List.fold_left (fun n r -> n + r.gained) 0 records);
   set_text "progress" "Round complete";
   set_html "panel" (results_html ~seed ~altitude ~outcomes ~records);
