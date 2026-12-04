@@ -144,6 +144,29 @@ let test_no_answers_is_error _ =
   let result = Parse.extract (Config.Table { index = 0; column = 0 }) html in
   assert_bool "no links in column 0" (is_error result)
 
+(** [has_duplicates xs] is [true] iff some element appears twice in [xs]. *)
+let rec has_duplicates (xs : string list) : bool =
+  match xs with
+  | [] -> false
+  | x :: rest -> List.mem x rest || has_duplicates rest
+
+(** [ids] is the id of every source in [Config.sources]. *)
+let ids = List.map (fun (s : Config.source) -> s.id) Config.sources
+
+let test_ids_distinct _ =
+  assert_bool "two sources share an id" (not (has_duplicates ids))
+
+let test_ids_start_with_wiki _ =
+  List.iter
+    (fun id ->
+      assert_bool
+        (id ^ " does not start with \"wiki-\"")
+        (String.length id > 5 && String.sub id 0 5 = "wiki-"))
+    ids
+
+let test_at_least_30_sources _ =
+  assert_bool "fewer than 30 sources" (List.length Config.sources >= 30)
+
 let suite =
   "parse"
   >::: [
@@ -157,4 +180,7 @@ let suite =
          "index picks the right wikitable" >:: test_index_picks_wikitable;
          "missing table is an error" >:: test_missing_table_is_error;
          "no answers is an error" >:: test_no_answers_is_error;
+         "config ids are distinct" >:: test_ids_distinct;
+         "config ids start with wiki-" >:: test_ids_start_with_wiki;
+         "config has 30+ sources" >:: test_at_least_30_sources;
        ]

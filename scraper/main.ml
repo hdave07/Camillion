@@ -48,6 +48,20 @@ let prompt_json (source : Config.source) (answers : (string * string list) list)
       ("answers", `List (List.map answer_json answers));
     ]
 
+(** [drop_same_names answers] is [answers] without each candidate whose name,
+    after {!Camillion.Normalizer.normalize}, equals an earlier candidate's (e.g.
+    "Nidoran♂" and "Nidoran♀" are both "nidoran"), since a player could not tell
+    them apart. The first one is kept and the order is preserved. *)
+let drop_same_names (answers : Parse.candidate list) : Parse.candidate list =
+  let rec go seen rest =
+    match rest with
+    | [] -> []
+    | (c : Parse.candidate) :: tail ->
+        let key = Camillion.Normalizer.normalize c.name in
+        if List.mem key seen then go seen tail else c :: go (key :: seen) tail
+  in
+  go [] answers
+
 (** [alias_candidates info c] is the possible aliases for candidate [c]: the
     title of the article its link leads to, then that article's redirects. *)
 let alias_candidates (info : Wiki_api.redirect_info) (c : Parse.candidate) :
@@ -97,7 +111,7 @@ let scrape_source (source : Config.source) : Yojson.Basic.t option Lwt.t =
           print_endline (source.id ^ ": skipped, " ^ msg);
           Lwt.return None
       | Ok answers ->
-          let%lwt answers = with_aliases source answers in
+          let%lwt answers = with_aliases source (drop_same_names answers) in
           Printf.printf "%s: %d answers, %d aliases\n" source.id
             (List.length answers) (alias_count answers);
           Lwt.return (Some (prompt_json source answers)))
