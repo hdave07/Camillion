@@ -7,8 +7,9 @@
    extracts its answers with [Parse], and writes all prompts to
    data/bank/scraped.json in the Bank format.
 
-   MS2: every answer gets no aliases and the placeholder tier. Aliases from
-   redirects and tiers from page views come in MS3. *)
+   MS3: each answer's aliases come from its Wikipedia redirects (Wiki_api),
+   filtered by Alias. Every answer still gets the placeholder tier until tiers
+   are computed from page views. *)
 
 open Scraper
 
@@ -25,20 +26,21 @@ let page_url (page : string) : string = "https://en.wikipedia.org/wiki/" ^ page
 
 (*Build the JSON values*)
 
-(** [answer_json c] is the bank JSON for candidate [c]: its name as the
-    canonical answer, no aliases, and [placeholder_tier]. *)
-let answer_json (c : Parse.candidate) : Yojson.Basic.t =
+(** [answer_json (name, aliases)] is the bank JSON for the answer [name] with
+    [aliases], and [placeholder_tier]. *)
+let answer_json ((name, aliases) : string * string list) : Yojson.Basic.t =
   `Assoc
     [
-      ("canonical", `String c.name);
-      ("aliases", `List []);
+      ("canonical", `String name);
+      ("aliases", `List (List.map (fun a -> `String a) aliases));
       ("tier", `String placeholder_tier);
     ]
 
 (** [prompt_json source answers] is the bank JSON for the prompt described by
-    [source], with [answers] as its accepted answers. *)
-let prompt_json (source : Config.source) (answers : Parse.candidate list) :
-    Yojson.Basic.t =
+    [source], with [answers] (pairs of a name and its aliases) as its accepted
+    answers. *)
+let prompt_json (source : Config.source) (answers : (string * string list) list)
+    : Yojson.Basic.t =
   `Assoc
     [
       ("id", `String source.id);
@@ -46,10 +48,43 @@ let prompt_json (source : Config.source) (answers : Parse.candidate list) :
       ("answers", `List (List.map answer_json answers));
     ]
 
+(** [alias_candidates info c] is the possible aliases for candidate [c]: the
+    title of the article its link leads to, then that article's redirects. *)
+let alias_candidates (info : Wiki_api.redirect_info) (c : Parse.candidate) :
+    string list =
+  let title = Wiki_api.real_title info c.wiki_title in
+  title :: Wiki_api.redirects_of info title
+
+(** [with_aliases source answers] is a promise of [answers] paired with their
+    aliases, from Wikipedia redirects filtered by [Alias]. If the redirects
+    cannot be fetched, it prints a warning and every answer gets no aliases, so
+    the prompt is still written. *)
+let with_aliases (source : Config.source) (answers : Parse.candidate list) :
+    (string * string list) list Lwt.t =
+  let titles = List.map (fun (c : Parse.candidate) -> c.wiki_title) answers in
+  match%lwt Wiki_api.fetch_all_redirects titles with
+  | Error msg ->
+      print_endline (source.id ^ ": no aliases, " ^ msg);
+      Lwt.return (List.map (fun (c : Parse.candidate) -> (c.name, [])) answers)
+  | Ok info ->
+      let pairs =
+        List.map
+          (fun (c : Parse.candidate) ->
+            (c.name, Alias.aliases_for c.name (alias_candidates info c)))
+          answers
+      in
+      Lwt.return (Alias.remove_conflicts pairs)
+
+(** [alias_count answers] is the total number of aliases in [answers]. *)
+let alias_count (answers : (string * string list) list) : int =
+  List.fold_left
+    (fun total (_, aliases) -> total + List.length aliases)
+    0 answers
+
 (** [scrape_source source] is a promise of [Some json], the bank JSON for
-    [source], built from its fetched and parsed list page. If the page cannot be
-    fetched or parsed, it prints why and is [None], so that one broken source
-    does not stop the others. *)
+    [source], built from its fetched and parsed list page, with aliases. If the
+    page cannot be fetched or parsed, it prints why and is [None], so that one
+    broken source does not stop the others. *)
 let scrape_source (source : Config.source) : Yojson.Basic.t option Lwt.t =
   (*wait for page*)
   match%lwt Fetch.fetch (page_url source.page) with
@@ -62,7 +97,9 @@ let scrape_source (source : Config.source) : Yojson.Basic.t option Lwt.t =
           print_endline (source.id ^ ": skipped, " ^ msg);
           Lwt.return None
       | Ok answers ->
-          Printf.printf "%s: %d answers\n" source.id (List.length answers);
+          let%lwt answers = with_aliases source answers in
+          Printf.printf "%s: %d answers, %d aliases\n" source.id
+            (List.length answers) (alias_count answers);
           Lwt.return (Some (prompt_json source answers)))
 
 (** [main ()] is a promise that scrapes every source in [Config.sources], one at

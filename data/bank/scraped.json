@@ -3,263 +3,1605 @@
     "id": "wiki-elements",
     "text": "Name a chemical element",
     "answers": [
-      { "canonical": "Hydrogen", "aliases": [], "tier": "Sand" },
-      { "canonical": "Helium", "aliases": [], "tier": "Sand" },
-      { "canonical": "Lithium", "aliases": [], "tier": "Sand" },
-      { "canonical": "Beryllium", "aliases": [], "tier": "Sand" },
-      { "canonical": "Boron", "aliases": [], "tier": "Sand" },
-      { "canonical": "Carbon", "aliases": [], "tier": "Sand" },
-      { "canonical": "Nitrogen", "aliases": [], "tier": "Sand" },
-      { "canonical": "Oxygen", "aliases": [], "tier": "Sand" },
-      { "canonical": "Fluorine", "aliases": [], "tier": "Sand" },
-      { "canonical": "Neon", "aliases": [], "tier": "Sand" },
-      { "canonical": "Sodium", "aliases": [], "tier": "Sand" },
-      { "canonical": "Magnesium", "aliases": [], "tier": "Sand" },
-      { "canonical": "Aluminium", "aliases": [], "tier": "Sand" },
-      { "canonical": "Silicon", "aliases": [], "tier": "Sand" },
-      { "canonical": "Phosphorus", "aliases": [], "tier": "Sand" },
-      { "canonical": "Sulfur", "aliases": [], "tier": "Sand" },
-      { "canonical": "Chlorine", "aliases": [], "tier": "Sand" },
+      {
+        "canonical": "Hydrogen",
+        "aliases": [
+          "Compressed Gaseous Hydrogen", "Hydrogen molecule",
+          "Gaseous hydrogen", "Diprotium", "Dihydro"
+        ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Helium",
+        "aliases": [ "Helium gas", "Cleveite gas" ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Lithium",
+        "aliases": [
+          "Uthium", "Lithium metal", "Lithium atom", "Lithium element"
+        ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Beryllium",
+        "aliases": [ "Beryllium bonds", "Beryllium minerals" ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Boron",
+        "aliases": [ "Boron chemistry", "Fool's carbon", "Boration" ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Carbon",
+        "aliases": [ "Carbonous", "Carbon atom", "Carbonic" ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Nitrogen",
+        "aliases": [
+          "Azote", "Nitrogen gas", "Dinitrogen", "Nitrum", "Noxious air",
+          "Burnt air", "Phlogisticated air", "Nitrogenous", "Mephitic air",
+          "Azotic air", "Industrial nitrogen", "Nitrogen atom",
+          "Organic nitrogen", "Diatomic Nitrogen"
+        ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Oxygen",
+        "aliases": [
+          "Diatomic Oxygen", "Vital air", "Active oxygen", "Pure oxygen",
+          "Oxygen gas", "Oxygen atom", "Oxygen ion", "Nitroaereus"
+        ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Fluorine",
+        "aliases": [
+          "Fluoro", "Hydrocarbons, fluorinated", "Quartz Fluorine Tube",
+          "Fluorine gas", "Ftor", "Fluorine chemistry", "Difluorine",
+          "Floreen", "Properties of fluorine", "F-F"
+        ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Neon",
+        "aliases": [ "Solar neon", "Liquid neon", "Metargon" ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Sodium",
+        "aliases": [
+          "Sodanum", "Monosodium", "Liquid sodium", "Sodium ion",
+          "Sodium mirror", "Natrium", "Metallic sodium", "Sodium metal",
+          "Tetrasodium", "Sodic"
+        ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Magnesium",
+        "aliases": [ "Magnesium ribbon", "Magnesium salts" ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Aluminium",
+        "aliases": [
+          "Super Purity Aluminium", "Aluminium substratum", "Alumino",
+          "Alumen projection", "Cast aluminium", "Aluminum salt"
+        ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Silicon",
+        "aliases": [
+          "Zillifone", "Silisium", "Silicis", "Silicon's ranking",
+          "Metallurgical-grade silicon", "Semiconducting silicon"
+        ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Phosphorus",
+        "aliases": [
+          "Phospho", "Fosforus", "Phosferous", "Fifteenth element"
+        ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Sulfur",
+        "aliases": [
+          "Sulfuric", "Sulpher", "Sulfur-bearing", "Sulfur/sulphur",
+          "Sulphurous", "Sulphuric", "Liquid sulphur", "Sulfur atom",
+          "Native sulfur", "Beta-sulphur", "Purified sulfur",
+          "Precipitated sulfur", "Colloidal sulfur", "Sublimed sulfur"
+        ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Chlorine",
+        "aliases": [
+          "Cl", "Chlorine manufacturing process", "Chlorine gas",
+          "Bertholite", "Hydrocarbons, chlorinated",
+          "Dephlogisticated marine acid", "Chlor", "Oxymuriatic gas",
+          "Oxymuriatic acid", "Dichlorine", "Chlorine atom", "Klorine",
+          "Chloreen", "Cl-Cl", "Chloro group"
+        ],
+        "tier": "Sand"
+      },
       { "canonical": "Argon", "aliases": [], "tier": "Sand" },
-      { "canonical": "Potassium", "aliases": [], "tier": "Sand" },
-      { "canonical": "Calcium", "aliases": [], "tier": "Sand" },
+      {
+        "canonical": "Potassium",
+        "aliases": [
+          "Kalium", "Potassium Metabolism", "Potassium ion",
+          "Potassium metal", "Potassium applications", "Potassium uses",
+          "Potas", "Potass."
+        ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Calcium",
+        "aliases": [ "Calcium ions" ],
+        "tier": "Sand"
+      },
       { "canonical": "Scandium", "aliases": [], "tier": "Sand" },
-      { "canonical": "Titanium", "aliases": [], "tier": "Sand" },
+      {
+        "canonical": "Titanium",
+        "aliases": [
+          "Titanium ore", "Menachite", "Titaniferous", "Titanium Processing",
+          "Titanium metallurgy", "Titanium bolts"
+        ],
+        "tier": "Sand"
+      },
       { "canonical": "Vanadium", "aliases": [], "tier": "Sand" },
-      { "canonical": "Chromium", "aliases": [], "tier": "Sand" },
-      { "canonical": "Manganese", "aliases": [], "tier": "Sand" },
-      { "canonical": "Iron", "aliases": [], "tier": "Sand" },
-      { "canonical": "Cobalt", "aliases": [], "tier": "Sand" },
-      { "canonical": "Nickel", "aliases": [], "tier": "Sand" },
-      { "canonical": "Copper", "aliases": [], "tier": "Sand" },
-      { "canonical": "Zinc", "aliases": [], "tier": "Sand" },
-      { "canonical": "Gallium", "aliases": [], "tier": "Sand" },
-      { "canonical": "Germanium", "aliases": [], "tier": "Sand" },
-      { "canonical": "Arsenic", "aliases": [], "tier": "Sand" },
-      { "canonical": "Selenium", "aliases": [], "tier": "Sand" },
-      { "canonical": "Bromine", "aliases": [], "tier": "Sand" },
-      { "canonical": "Krypton", "aliases": [], "tier": "Sand" },
-      { "canonical": "Rubidium", "aliases": [], "tier": "Sand" },
+      {
+        "canonical": "Chromium",
+        "aliases": [
+          "Dichromium", "Chromium compound", "Kromium",
+          "Properties of chromium"
+        ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Manganese",
+        "aliases": [
+          "Manganese ore", "Manganum", "Manganese compound",
+          "Compounds of manganese"
+        ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Iron",
+        "aliases": [ "Ferric compounds", "Symbol of iron", "Iron metal" ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Cobalt",
+        "aliases": [ "Cobaltic", "Cobaltous" ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Nickel",
+        "aliases": [
+          "Nickelic", "Nickelous", "Nickel metallurgy",
+          "Nickel mining in BC", "Kupfernickel"
+        ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Copper",
+        "aliases": [
+          "Cuprum", "Copper sheet metal", "Copper sheet", "Copper band",
+          "Copper history", "Cupreous", "Utah state mineral", "Red metal"
+        ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Zinc",
+        "aliases": [
+          "Zinc alloys", "Zinc tiles", "SHG zinc", "Super high grade zinc",
+          "Special high grade zinc", "Mossy zinc", "Zinc ions",
+          "Powdered zinc", "Zinc citrate", "Wilzin"
+        ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Gallium",
+        "aliases": [ "Gallium salt", "Properties of gallium" ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Germanium",
+        "aliases": [
+          "Ekasilicon", "Basic parameters of germanium", "Germanium whisker",
+          "Ge diodes"
+        ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Arsenic",
+        "aliases": [ "Arsenic mining", "Arsenic gas" ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Selenium",
+        "aliases": [
+          "Selenous", "Seleniferous", "Optical properties of selenium",
+          "Selenium Physical Properties"
+        ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Bromine",
+        "aliases": [
+          "Bromine vapor", "Hydrocarbons, brominated", "Reactive bromine",
+          "Bromine gas", "Bromine uses", "Dibromine", "Bromeen", "Br-Br"
+        ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Krypton",
+        "aliases": [ "Krypton gas" ],
+        "tier": "Sand"
+      },
+      { "canonical": "Rubidium", "aliases": [ "Nipigin" ], "tier": "Sand" },
       { "canonical": "Strontium", "aliases": [], "tier": "Sand" },
-      { "canonical": "Yttrium", "aliases": [], "tier": "Sand" },
-      { "canonical": "Zirconium", "aliases": [], "tier": "Sand" },
-      { "canonical": "Niobium", "aliases": [], "tier": "Sand" },
-      { "canonical": "Molybdenum", "aliases": [], "tier": "Sand" },
-      { "canonical": "Technetium", "aliases": [], "tier": "Sand" },
-      { "canonical": "Ruthenium", "aliases": [], "tier": "Sand" },
-      { "canonical": "Rhodium", "aliases": [], "tier": "Sand" },
-      { "canonical": "Palladium", "aliases": [], "tier": "Sand" },
-      { "canonical": "Silver", "aliases": [], "tier": "Sand" },
-      { "canonical": "Cadmium", "aliases": [], "tier": "Sand" },
+      { "canonical": "Yttrium", "aliases": [ "Itrium" ], "tier": "Sand" },
+      {
+        "canonical": "Zirconium",
+        "aliases": [ "Zirconium salts" ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Niobium",
+        "aliases": [ "Columbium", "Niobic", "Niobous" ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Molybdenum",
+        "aliases": [ "Molybdic", "Molybdous", "Molybendium" ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Technetium",
+        "aliases": [ "Danubium" ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Ruthenium",
+        "aliases": [ "Ruthenate" ],
+        "tier": "Sand"
+      },
+      { "canonical": "Rhodium", "aliases": [ "Rhodic" ], "tier": "Sand" },
+      {
+        "canonical": "Palladium",
+        "aliases": [ "Palladium processing" ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Silver",
+        "aliases": [ "Argentum", "Silver metallurgy", "Argyrum" ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Cadmium",
+        "aliases": [ "Cadmium cutoff" ],
+        "tier": "Sand"
+      },
       { "canonical": "Indium", "aliases": [], "tier": "Sand" },
-      { "canonical": "Tin", "aliases": [], "tier": "Sand" },
-      { "canonical": "Antimony", "aliases": [], "tier": "Sand" },
+      {
+        "canonical": "Tin",
+        "aliases": [
+          "Stannous ion", "Tin compound", "Stannum", "Kassiteros"
+        ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Antimony",
+        "aliases": [
+          "Stibnium", "Antimonic", "Antimonious", "Chalybeated regulus"
+        ],
+        "tier": "Sand"
+      },
       { "canonical": "Tellurium", "aliases": [], "tier": "Sand" },
-      { "canonical": "Iodine", "aliases": [], "tier": "Sand" },
-      { "canonical": "Xenon", "aliases": [], "tier": "Sand" },
-      { "canonical": "Caesium", "aliases": [], "tier": "Sand" },
-      { "canonical": "Barium", "aliases": [], "tier": "Sand" },
+      {
+        "canonical": "Iodine",
+        "aliases": [
+          "Hydrocarbons, iodinated", "Iodinated", "Prolamine iodine",
+          "Iodine antenatal infection", "Diiodine", "Iodine gas"
+        ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Xenon",
+        "aliases": [ "Xenon anesthesia", "Xenon gas" ],
+        "tier": "Sand"
+      },
+      { "canonical": "Caesium", "aliases": [ "Ceisum" ], "tier": "Sand" },
+      {
+        "canonical": "Barium",
+        "aliases": [ "Barium compound" ],
+        "tier": "Sand"
+      },
       { "canonical": "Lanthanum", "aliases": [], "tier": "Sand" },
-      { "canonical": "Cerium", "aliases": [], "tier": "Sand" },
-      { "canonical": "Praseodymium", "aliases": [], "tier": "Sand" },
-      { "canonical": "Neodymium", "aliases": [], "tier": "Sand" },
+      { "canonical": "Cerium", "aliases": [ "Cerous" ], "tier": "Sand" },
+      {
+        "canonical": "Praseodymium",
+        "aliases": [ "Properties of praseodymium" ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Neodymium",
+        "aliases": [ "Neodym", "Tyrium", "Neodyne" ],
+        "tier": "Sand"
+      },
       { "canonical": "Promethium", "aliases": [], "tier": "Sand" },
-      { "canonical": "Samarium", "aliases": [], "tier": "Sand" },
+      {
+        "canonical": "Samarium",
+        "aliases": [ "Odinium", "Properties of samarium" ],
+        "tier": "Sand"
+      },
       { "canonical": "Europium", "aliases": [], "tier": "Sand" },
       { "canonical": "Gadolinium", "aliases": [], "tier": "Sand" },
-      { "canonical": "Terbium", "aliases": [], "tier": "Sand" },
+      { "canonical": "Terbium", "aliases": [ "Terbic" ], "tier": "Sand" },
       { "canonical": "Dysprosium", "aliases": [], "tier": "Sand" },
-      { "canonical": "Holmium", "aliases": [], "tier": "Sand" },
+      {
+        "canonical": "Holmium",
+        "aliases": [ "Holmic", "Philippium" ],
+        "tier": "Sand"
+      },
       { "canonical": "Erbium", "aliases": [], "tier": "Sand" },
       { "canonical": "Thulium", "aliases": [], "tier": "Sand" },
-      { "canonical": "Ytterbium", "aliases": [], "tier": "Sand" },
-      { "canonical": "Lutetium", "aliases": [], "tier": "Sand" },
-      { "canonical": "Hafnium", "aliases": [], "tier": "Sand" },
-      { "canonical": "Tantalum", "aliases": [], "tier": "Sand" },
-      { "canonical": "Tungsten", "aliases": [], "tier": "Sand" },
-      { "canonical": "Rhenium", "aliases": [], "tier": "Sand" },
-      { "canonical": "Osmium", "aliases": [], "tier": "Sand" },
-      { "canonical": "Iridium", "aliases": [], "tier": "Sand" },
-      { "canonical": "Platinum", "aliases": [], "tier": "Sand" },
-      { "canonical": "Gold", "aliases": [], "tier": "Sand" },
-      { "canonical": "Mercury", "aliases": [], "tier": "Sand" },
+      {
+        "canonical": "Ytterbium",
+        "aliases": [ "Neoytterbium", "Spectrium" ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Lutetium",
+        "aliases": [ "Cassiopeum" ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Hafnium",
+        "aliases": [ "Jargonium", "Norwegium", "Norium" ],
+        "tier": "Sand"
+      },
+      { "canonical": "Tantalum", "aliases": [ "Tantalic" ], "tier": "Sand" },
+      {
+        "canonical": "Tungsten",
+        "aliases": [
+          "Wolframium", "Tungstenic", "Native tungsten", "Volfram"
+        ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Rhenium",
+        "aliases": [ "Dvi-manganese" ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Osmium",
+        "aliases": [ "Osmic", "Osmous", "Compounds of osmium" ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Iridium",
+        "aliases": [ "Iridic", "Iridious" ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Platinum",
+        "aliases": [
+          "Platinic", "Platinous", "Native platinum", "Platinum ingot",
+          "Platinum compound"
+        ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Gold",
+        "aliases": [
+          "Aurric", "Aurous", "Use of gold", "Flour gold", "Lode gold",
+          "Gold making", "Auric compound", "Gold metal", "Gold Lot",
+          "Pocket gold"
+        ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Mercury",
+        "aliases": [
+          "Element mercury", "Mercury chemical element", "Hydrargyrum",
+          "Mercuric", "Mercurous", "Mercury metal", "Mercury/Element",
+          "Liquid mercury", "H.G.", "Mercurial chemistry",
+          "Density of mercury", "Native mercury", "H G", "Mercury compound",
+          "Metallic mercury", "Mercury Processing"
+        ],
+        "tier": "Sand"
+      },
       { "canonical": "Thallium", "aliases": [], "tier": "Sand" },
-      { "canonical": "Lead", "aliases": [], "tier": "Sand" },
-      { "canonical": "Bismuth", "aliases": [], "tier": "Sand" },
-      { "canonical": "Polonium", "aliases": [], "tier": "Sand" },
-      { "canonical": "Astatine", "aliases": [], "tier": "Sand" },
-      { "canonical": "Radon", "aliases": [], "tier": "Sand" },
-      { "canonical": "Francium", "aliases": [], "tier": "Sand" },
-      { "canonical": "Radium", "aliases": [], "tier": "Sand" },
-      { "canonical": "Actinium", "aliases": [], "tier": "Sand" },
-      { "canonical": "Thorium", "aliases": [], "tier": "Sand" },
-      { "canonical": "Protactinium", "aliases": [], "tier": "Sand" },
-      { "canonical": "Uranium", "aliases": [], "tier": "Sand" },
+      {
+        "canonical": "Lead",
+        "aliases": [
+          "Plumbum", "Lead's main use", "Lead ore", "Plumbic", "Plumbous",
+          "Pb", "Lead mines", "Properties of lead"
+        ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Bismuth",
+        "aliases": [ "Bismuthic", "Bismuthous", "Radium E" ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Polonium",
+        "aliases": [ "Radio-tellurium" ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Astatine",
+        "aliases": [
+          "Astat", "Eka-iodine", "Astitene", "Astateen", "Astatine gas"
+        ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Radon",
+        "aliases": [ "Radon poisoning" ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Francium",
+        "aliases": [ "Actinium K", "Alcalinium", "Eka-caesium", "Catium" ],
+        "tier": "Sand"
+      },
+      { "canonical": "Radium", "aliases": [ "Eka-barium" ], "tier": "Sand" },
+      {
+        "canonical": "Actinium",
+        "aliases": [
+          "Radioactinium", "Actinouranium series", "Actinouranium"
+        ],
+        "tier": "Sand"
+      },
+      { "canonical": "Thorium", "aliases": [ "Thoric" ], "tier": "Sand" },
+      {
+        "canonical": "Protactinium",
+        "aliases": [ "Uranium-X" ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Uranium",
+        "aliases": [ "Uranic", "Uranium metal", "Uranusium" ],
+        "tier": "Sand"
+      },
       { "canonical": "Neptunium", "aliases": [], "tier": "Sand" },
-      { "canonical": "Plutonium", "aliases": [], "tier": "Sand" },
-      { "canonical": "Americium", "aliases": [], "tier": "Sand" },
+      {
+        "canonical": "Plutonium",
+        "aliases": [ "Transporting plutonium", "Plutonium metallurgy" ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Americium",
+        "aliases": [ "Americium nuclear fuel" ],
+        "tier": "Sand"
+      },
       { "canonical": "Curium", "aliases": [], "tier": "Sand" },
       { "canonical": "Berkelium", "aliases": [], "tier": "Sand" },
       { "canonical": "Californium", "aliases": [], "tier": "Sand" },
-      { "canonical": "Einsteinium", "aliases": [], "tier": "Sand" },
-      { "canonical": "Fermium", "aliases": [], "tier": "Sand" },
+      {
+        "canonical": "Einsteinium",
+        "aliases": [ "Nilennennium" ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Fermium",
+        "aliases": [
+          "Chemistry Fm", "Centurium", "Unnilnilium", "Properties of fermium"
+        ],
+        "tier": "Sand"
+      },
       { "canonical": "Mendelevium", "aliases": [], "tier": "Sand" },
-      { "canonical": "Nobelium", "aliases": [], "tier": "Sand" },
-      { "canonical": "Lawrencium", "aliases": [], "tier": "Sand" },
-      { "canonical": "Rutherfordium", "aliases": [], "tier": "Sand" },
-      { "canonical": "Dubnium", "aliases": [], "tier": "Sand" },
-      { "canonical": "Seaborgium", "aliases": [], "tier": "Sand" },
-      { "canonical": "Bohrium", "aliases": [], "tier": "Sand" },
-      { "canonical": "Hassium", "aliases": [], "tier": "Sand" },
-      { "canonical": "Meitnerium", "aliases": [], "tier": "Sand" },
-      { "canonical": "Darmstadtium", "aliases": [], "tier": "Sand" },
-      { "canonical": "Roentgenium", "aliases": [], "tier": "Sand" },
-      { "canonical": "Copernicium", "aliases": [], "tier": "Sand" },
-      { "canonical": "Nihonium", "aliases": [], "tier": "Sand" },
-      { "canonical": "Flerovium", "aliases": [], "tier": "Sand" },
-      { "canonical": "Moscovium", "aliases": [], "tier": "Sand" },
-      { "canonical": "Livermorium", "aliases": [], "tier": "Sand" },
-      { "canonical": "Tennessine", "aliases": [], "tier": "Sand" },
-      { "canonical": "Oganesson", "aliases": [], "tier": "Sand" }
+      {
+        "canonical": "Nobelium",
+        "aliases": [ "Eka-ytterbium" ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Lawrencium",
+        "aliases": [ "Eka-lutetium" ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Rutherfordium",
+        "aliases": [ "Kurchatovium", "Unnilquadium", "Unq", "Eka-Hafnium" ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Dubnium",
+        "aliases": [ "Eka-Tantalum", "Dubnadium" ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Seaborgium",
+        "aliases": [ "Unnilhexium", "Eka-Tungsten", "Eka-Wolfram" ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Bohrium",
+        "aliases": [ "Eka-Rhenium" ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Hassium",
+        "aliases": [ "Unniloctium", "Eka-osmium" ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Meitnerium",
+        "aliases": [ "Eka-Iridium" ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Darmstadtium",
+        "aliases": [
+          "Ununnilium", "Eka-Platinum", "Becquerelium", "Policium"
+        ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Roentgenium",
+        "aliases": [ "Eka-Gold", "Rogentium" ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Copernicium",
+        "aliases": [ "Eka-mercury", "Copernicium gas" ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Nihonium",
+        "aliases": [ "Uut", "Rikenium", "Nishinanium", "Yukawanium" ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Flerovium",
+        "aliases": [ "Uuq", "Eka-Lead", "Ununquadrium", "Flerovium gas" ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Moscovium",
+        "aliases": [ "Eka-Bismuth", "Langevinium", "Ununpentium" ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Livermorium",
+        "aliases": [ "Uuh", "Eka-Polonium", "Ununhexium" ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Tennessine",
+        "aliases": [
+          "Uus", "Eka-Astatine", "Ununseptine", "Hydrogen tennesside"
+        ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Oganesson",
+        "aliases": [
+          "Uuo", "Eka-radon", "Ununocton", "Ununoctium", "Oganessium",
+          "Eka-emanation", "Oganesson gas"
+        ],
+        "tier": "Sand"
+      }
     ]
   },
   {
     "id": "wiki-africa",
     "text": "Name a country in Africa",
     "answers": [
-      { "canonical": "Algeria", "aliases": [], "tier": "Sand" },
-      { "canonical": "Angola", "aliases": [], "tier": "Sand" },
-      { "canonical": "Benin", "aliases": [], "tier": "Sand" },
-      { "canonical": "Botswana", "aliases": [], "tier": "Sand" },
-      { "canonical": "Burkina Faso", "aliases": [], "tier": "Sand" },
-      { "canonical": "Burundi", "aliases": [], "tier": "Sand" },
-      { "canonical": "Cabo Verde", "aliases": [], "tier": "Sand" },
-      { "canonical": "Cameroon", "aliases": [], "tier": "Sand" },
+      {
+        "canonical": "Algeria",
+        "aliases": [
+          "Algerian State", "Al-Jumhuriyah al-Jaza'iriyah",
+          "People's Democratic Algerian Republic",
+          "Algerian Peoples Democratic Republic", "Algery",
+          "Algeria country", "People's Republic of Algeria",
+          "République démocratique populaire d'Algérie"
+        ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Angola",
+        "aliases": [
+          "Republic of Angola", "State of Angola", "República de Angola",
+          "Repubilika ya Ngola", "Angolan Republic"
+        ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Benin",
+        "aliases": [
+          "Beninese", "Republic of Bénin", "Benin Republic",
+          "République du Bénin", "Benin Peoples Rep"
+        ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Botswana",
+        "aliases": [
+          "Republic of Botswana", "Country BWA", "Khama's Country",
+          "Lefatshe la Botswana"
+        ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Burkina Faso",
+        "aliases": [
+          "Burkina", "Faso", "Republic of Burkina Faso",
+          "Land of upright men"
+        ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Burundi",
+        "aliases": [
+          "Republic of Burundi", "Republika y'Uburundi",
+          "République du Burundi"
+        ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Cabo Verde",
+        "aliases": [
+          "Republic of Cape Verde", "Cape Verde Islands",
+          "Cape Verde Archipelago", "Cape de Verd Islands",
+          "Simbols of Cape Verde", "República de Cabo Verde", "Kabu verdi",
+          "Kap Verde", "Cape Verdian", "Cape de Verde",
+          "Cape de Verde Isles", "Cape Verde Is.", "C.Vd.",
+          "Cabo Verde Republic of"
+        ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Cameroon",
+        "aliases": [
+          "Republic of Cameroon", "Republique du Cameroun",
+          "Africa in miniature", "Camerun", "Kameroen", "Le Cameroun",
+          "La République du Cameroun"
+        ],
+        "tier": "Sand"
+      },
       {
         "canonical": "Central African Republic",
-        "aliases": [],
+        "aliases": [
+          "CAR", "République Centrafricaine", "Centrafrique",
+          "Central African Rep.", "Ködörösêse tî Bêafrîka",
+          "Republic of Central Africa", "Rép. centrafricaine",
+          "Republic of Ubangi-Shari"
+        ],
         "tier": "Sand"
       },
-      { "canonical": "Chad", "aliases": [], "tier": "Sand" },
-      { "canonical": "Comoros", "aliases": [], "tier": "Sand" },
-      { "canonical": "Côte d’Ivoire", "aliases": [], "tier": "Sand" },
+      {
+        "canonical": "Chad",
+        "aliases": [
+          "Republic of Chad", "Tchad", "Tshād", "République du Tchad",
+          "Jumhūriyyat Tshād", "Chadian Republic", "Gumhuriyyat Tšad",
+          "Tšād", "Dead heart of Africa", "Chad Republic"
+        ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Comoros",
+        "aliases": [
+          "Union of Comoros", "Comoro Isles", "Union of the Comoros",
+          "Comoros Republic", "Juzur al-Qumur", "Union des Comores",
+          "Archipel des Comores", "Komoren", "Republic of the Comoros",
+          "Udzima wa Komori"
+        ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Côte d’Ivoire",
+        "aliases": [
+          "Ivory Coast", "Republic of Cote d'Ivoire",
+          "République de Côte d'Ivoire", "Republic of Ivory Coast",
+          "Le Cote d'Ivoire", "Coat d'Ivory", "Ivoirien"
+        ],
+        "tier": "Sand"
+      },
       {
         "canonical": "Democratic Republic of the Congo",
-        "aliases": [],
+        "aliases": [
+          "Democratic Republic of Congo", "Congo-Kinshasa",
+          "République Démocratique du Congo", "Congo Democratic Republic",
+          "Dr congo", "DRoC", "CKN", "Congo DR", "Ubanghi, Belgian",
+          "Belgian Ubanghi", "Congo, Democratic Republic of", "Drc",
+          "Democratic rep of Congo", "DRotC", "Big Congo", "Dem rep congo",
+          "DR of the Congo", "Congo, Dem. Rep.", "Rép. Dém. du Congo",
+          "Republíki ya Kongó Demokratíki", "Dem Rep of Congo",
+          "Congo-Zaire", "Democratic Congo", "DR of Congo",
+          "Congolese Democratic Republic", "Doctor Congo"
+        ],
         "tier": "Sand"
       },
-      { "canonical": "Republic of the Congo", "aliases": [], "tier": "Sand" },
-      { "canonical": "Djibouti", "aliases": [], "tier": "Sand" },
-      { "canonical": "Egypt", "aliases": [], "tier": "Sand" },
-      { "canonical": "Equatorial Guinea", "aliases": [], "tier": "Sand" },
-      { "canonical": "Eritrea", "aliases": [], "tier": "Sand" },
-      { "canonical": "Eswatini", "aliases": [], "tier": "Sand" },
-      { "canonical": "Ethiopia", "aliases": [], "tier": "Sand" },
-      { "canonical": "Gabon", "aliases": [], "tier": "Sand" },
-      { "canonical": "The Gambia", "aliases": [], "tier": "Sand" },
-      { "canonical": "Ghana", "aliases": [], "tier": "Sand" },
-      { "canonical": "Guinea", "aliases": [], "tier": "Sand" },
-      { "canonical": "Guinea-Bissau", "aliases": [], "tier": "Sand" },
-      { "canonical": "Kenya", "aliases": [], "tier": "Sand" },
-      { "canonical": "Lesotho", "aliases": [], "tier": "Sand" },
-      { "canonical": "Liberia", "aliases": [], "tier": "Sand" },
-      { "canonical": "Libya", "aliases": [], "tier": "Sand" },
-      { "canonical": "Madagascar", "aliases": [], "tier": "Sand" },
-      { "canonical": "Malawi", "aliases": [], "tier": "Sand" },
-      { "canonical": "Mali", "aliases": [], "tier": "Sand" },
-      { "canonical": "Mauritania", "aliases": [], "tier": "Sand" },
-      { "canonical": "Mauritius", "aliases": [], "tier": "Sand" },
-      { "canonical": "Morocco", "aliases": [], "tier": "Sand" },
-      { "canonical": "Mozambique", "aliases": [], "tier": "Sand" },
-      { "canonical": "Namibia", "aliases": [], "tier": "Sand" },
-      { "canonical": "Niger", "aliases": [], "tier": "Sand" },
-      { "canonical": "Nigeria", "aliases": [], "tier": "Sand" },
-      { "canonical": "Rwanda", "aliases": [], "tier": "Sand" },
+      {
+        "canonical": "Republic of the Congo",
+        "aliases": [
+          "Congo-Brazzaville", "Congo, Republic of the", "Congo-Brazza",
+          "Congo, Republic of", "Braza", "République du Congo",
+          "Republic of Congo Brazzaville", "Brazzaville Congo",
+          "Independent Congo Republic", "Little Congo", "Rep Congo",
+          "Rép. du Congo", "Congo, Rep.", "Republíki ya Kongó",
+          "Rep. of the Congo"
+        ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Djibouti",
+        "aliases": [
+          "Republic of Djibouti", "Jibuti", "Republic Djibouti", "Djabuti",
+          "Jabooty", "Yibouti", "Jumhūriyyat Jībūtī", "Jībūtī",
+          "Jumhuriyyat Jibuti", "Jabuuti", "République de Djibouti",
+          "Gabuutih Ummuuno", "Jamhuuriyadda Jabuuti"
+        ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Egypt",
+        "aliases": [
+          "EGY", "Republic of Egypt", "Arab Republic of Egypt", "Ejipt",
+          "Gift of the Nile", "Egyptian Republic",
+          "Jumhuriyat Misr al'Arabiyah", "Second Egyptian Republic",
+          "A.R. Egypt", "Egypt, Arab Rep.",
+          "Egypt State Information Service", "State of Egypt",
+          "Egyptian Arab Republic", "Sisi regime"
+        ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Equatorial Guinea",
+        "aliases": [
+          "Republic of Equatorial Guinea", "Guinea Ecuatorial",
+          "Equatoguinea", "Guinée équatoriale", "Eqguin", "Eq. Guinea",
+          "EqG", "República de Guinea Ecuatorial",
+          "République de Guinée équatoriale",
+          "República da Guiné Equatorial", "Guinea-Malabo",
+          "Guinea-Ciudad de la Paz"
+        ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Eritrea",
+        "aliases": [
+          "State of Eritrea", "Eruthraia", "Erythrea", "Eriteria", "Ertra",
+          "Tourism in Eritrea", "Iritriya", "Hagere Ertra",
+          "Dawlat Iritriyá", "North Korea of Africa", "Republic of Eritrea"
+        ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Eswatini",
+        "aliases": [
+          "Swazi Kingdom", "Kingdom of Swaziland", "People of Swaziland",
+          "Swasiland", "Umbuso waseSwatini", "Kingdom of eSwatini",
+          "Swaziland/eSwatini"
+        ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Ethiopia",
+        "aliases": [
+          "Ityop'ia", "Ethiopean", "FDRE", "Ityoppya", "Abissinia",
+          "Abysinna", "Federal Republic of Ethiopia", "F.D.R. Ethiopia",
+          "Etiophia", "Ye-Ityoppya", "Republic of Ethiopia", "Äthiopien",
+          "Eithopia"
+        ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Gabon",
+        "aliases": [
+          "Gabonese Republic", "République Gabonaise", "Republic of Gabon"
+        ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "The Gambia",
+        "aliases": [
+          "Republic of The Gambia", "Country GMB", "Gambia, The",
+          "Smiling Coast", "Islamic Republic of Gambia"
+        ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Ghana",
+        "aliases": [
+          "Republic of Ghana", "Republic Ghana", "State of Ghana",
+          "Fourth Republic of Ghana", "Ghana homeland", "Ghanaian Republic",
+          "The country Ghana", "Ghana, West Africa",
+          "Ghana independence history"
+        ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Guinea",
+        "aliases": [
+          "Republic of Guinea", "Guinea Conakry", "Old Guinea",
+          "République de Guinée"
+        ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Guinea-Bissau",
+        "aliases": [
+          "Republic of Guinea Bissau", "Bissau-Guinea",
+          "República da Guiné-Bissau", "Guinea of Cape Verde"
+        ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Kenya",
+        "aliases": [
+          "Republic of Kenya", "Kenya-Africa", "Jamhuri ya Kenya",
+          "North Kenya"
+        ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Lesotho",
+        "aliases": [
+          "Kingdom of Lesotho", "Lethoto", "'Muso oa Lesotho",
+          "The Mountain Kingdom"
+        ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Liberia",
+        "aliases": [ "LIBERIA, West Africa" ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Libya",
+        "aliases": [
+          "Libiyah", "Lībiyā", "Free Libya", "Republic of Libya",
+          "Libyan Republic", "Free Democratic Libya",
+          "Islamic Republic of Libya", "State of Libya"
+        ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Madagascar",
+        "aliases": [
+          "Republic of Madagascar", "Island of the moon",
+          "Repoblikan'i Madagasikara", "République de Madagascar",
+          "Fourth Republic of Madagascar"
+        ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Malawi",
+        "aliases": [
+          "Republic Malawi", "Malawi, Africa", "Dominion of Malawi",
+          "Dziko la Malaŵi"
+        ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Mali",
+        "aliases": [
+          "République du Mali", "Malian Republic", "Malinese",
+          "Mali ka Fasojamana", "Māli"
+        ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Mauritania",
+        "aliases": [
+          "Islamic Republic of Mauritania", "Muritaniyah", "Mūrītāniyā",
+          "Al-Jumhūriyyah al-Islāmiyyah al-Mūrītāniyyah",
+          "République islamique de Mauritanie", "Gànnaar", "Murutaane",
+          "Al-Jumhūrīyah al-Islāmīyah al-Mūrītānīyah",
+          "Republic of Mauritania", "Islamic State of Mauritania", "Mrt.",
+          "IR Mauritania", "Agawej"
+        ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Mauritius",
+        "aliases": [
+          "Republic of Mauritius", "Ile Maurice", "Mauritas",
+          "Island of Mauritius", "Crown Colony of Mauritius",
+          "Mauritius Island", "République de Maurice", "Do-Cerne",
+          "Dina Arobi", "State of Mauritius"
+        ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Morocco",
+        "aliases": [
+          "Morroco", "Kingdom of Morocco", "Maroc", "Kingdom of Fez",
+          "Marokko", "Al-Maġrib", "Al-Mamlaka al-Maġribiyya",
+          "Sultanate of Fez", "Moraco", "Moroccan Kingdom",
+          "Al-Mamlaka al-Maghrebia", "Sherifian Empire", "Royaume du Maroc",
+          "Al-Mamlakah al-Maġribiyah", "Lmaġrib", "Maghrib al-Aksa",
+          "Charifien Empire", "Sharifian Morocco", "Sharifian State",
+          "Moroco Kingdom", "Kingdom Morocco"
+        ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Mozambique",
+        "aliases": [
+          "Republic of Mozambique", "Mozambic", "Mozambique, Africa",
+          "República de Moçambique", "State of Mozambique", "Msumbiji"
+        ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Namibia",
+        "aliases": [
+          "Nambam", "Republiek van Namibië", "Republik Namibia",
+          "Namibiab Republiki dib", "Republiki Namibiab dib",
+          "Rephaboliki ya Namibia"
+        ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Niger",
+        "aliases": [
+          "Niger Republic", "Republique du Niger", "Republic of the Niger",
+          "Niiser", "Jamhuriyar Nijar"
+        ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Nigeria",
+        "aliases": [
+          "Federal Republic of Nigeria", "Naija",
+          "Ijoba-Apapo Orile-ede Naijiria", "Naìjírìà",
+          "Republik Nijeriya", "Nijeriya", "Republic nde Naigeria",
+          "Republik Federaal bu Niiseriya", "Niiseriya", "Nicheria", "Agoi",
+          "Chawaka", "Jamhuriyar Taraiyar Nijeriya", "Giant of Africa",
+          "Country of Western nigeria", "Abegistan"
+        ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Rwanda",
+        "aliases": [
+          "Rwandese Republic", "Ruando", "Pays des mille collines",
+          "Repubulika y'u Rwanda", "U Rwanda", "République du Rwanda"
+        ],
+        "tier": "Sand"
+      },
       {
         "canonical": "São Tomé and Príncipe",
-        "aliases": [],
+        "aliases": [
+          "Saint Thomas and Prince", "Sao Tome Principe", "General Fonseco",
+          "E of Saint Thomas", "Saint Thomas, Diocese of", "Santomean",
+          "St. Thomas and Prince", "S. Tomé e Príncipe", "ST&P",
+          "Chocolate Islands", "STaP"
+        ],
         "tier": "Sand"
       },
-      { "canonical": "Senegal", "aliases": [], "tier": "Sand" },
-      { "canonical": "Seychelles", "aliases": [], "tier": "Sand" },
-      { "canonical": "Sierra Leone", "aliases": [], "tier": "Sand" },
-      { "canonical": "Somalia", "aliases": [], "tier": "Sand" },
-      { "canonical": "South Africa", "aliases": [], "tier": "Sand" },
-      { "canonical": "South Sudan", "aliases": [], "tier": "Sand" },
-      { "canonical": "Sudan", "aliases": [], "tier": "Sand" },
-      { "canonical": "Tanzania", "aliases": [], "tier": "Sand" },
-      { "canonical": "Togo", "aliases": [], "tier": "Sand" },
-      { "canonical": "Tunisia", "aliases": [], "tier": "Sand" },
-      { "canonical": "Uganda", "aliases": [], "tier": "Sand" },
+      {
+        "canonical": "Senegal",
+        "aliases": [
+          "Republic of Senegal", "République du Sénégal",
+          "Réewum Senegaal", "Renndaandi Senegaali",
+          "Jumhūriyya al-Sinigāl", "Ndenndaandi Senegaal"
+        ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Seychelles",
+        "aliases": [
+          "Republic of Seychelles", "Seychelles Islands",
+          "Seychelles Archipelago", "Republic of the Seychelles",
+          "Sayshells", "République des Seychelles"
+        ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Sierra Leone",
+        "aliases": [
+          "Republic of Sierra Leone", "Salone", "Serra leoa",
+          "Sierra Leone Public Archives", "Sierra Leonian", "S. Leone"
+        ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Somalia",
+        "aliases": [
+          "Somalia, Africa", "Soomaaliya", "As-Sumal",
+          "The Independent Somali State", "Federal Republic of Somalia",
+          "Somali National Salvation Committee",
+          "Jamhuuriyadda Federaalka Soomaaliya"
+        ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "South Africa",
+        "aliases": [
+          "Zuid Africa", "Republic of South Africa", "Ningizimu Afrika",
+          "Azania/South Africa", "S. Africa", "Seth efrika",
+          "Republiek van Suid-Afrika", "Soufrica", "Rep. of SOUTH AFRICA",
+          "S Afr", "Repabliki ya Afrika-Borwa",
+          "IRiphabliki yeSuwela Afrika", "IRiphabhulikhi yeNingizimu Afrika",
+          "Riphabliki ra Afrika Dzonga", "Rephaboliki ya Aforika Borwa",
+          "Rephabuliki ya Afurika Tshipembe", "IRiphabliki yomZantsi Afrika",
+          "IRiphabhuliki yaseNingizimu Afrika", "Mzantsi Afrika",
+          "Republic South Africa"
+        ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "South Sudan",
+        "aliases": [
+          "Southern Sudanese", "Janūb as-Sūdān", "Janub as-Sudan",
+          "Republic of Southern Sudan", "Nilotic Republic", "Sudan, South",
+          "RoSS", "Jubanda"
+        ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Sudan",
+        "aliases": [
+          "Republic of Sudan", "Sudanese Republic", "Republic of the Sudan",
+          "As-Sūdān", "Sudan Foundation", "Sudan proper",
+          "Islamic Republic of Sudan", "Jumhūriyyat al-Sūdān"
+        ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Tanzania",
+        "aliases": [
+          "United Republic of Tanzania", "Republic of Tanzania",
+          "Tanzania, United Republic of", "Tanganyika and Zanzibar",
+          "U.R. Tanzania"
+        ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Togo",
+        "aliases": [ "République Togolaise" ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Tunisia",
+        "aliases": [
+          "Republic of Tunisia", "Tounisiyya", "Tunisian Republic", "Tounes",
+          "Al-Jumhūriyya at-Tūnisiyya", "Al-Jumhūrīyah at-Tūnisīyah"
+        ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Uganda",
+        "aliases": [
+          "Ugandese", "Ugandan nationalism", "Fourth Republic of Uganda",
+          "Ker Alur"
+        ],
+        "tier": "Sand"
+      },
       { "canonical": "Zambia", "aliases": [], "tier": "Sand" },
-      { "canonical": "Zimbabwe", "aliases": [], "tier": "Sand" }
+      {
+        "canonical": "Zimbabwe",
+        "aliases": [
+          "Republic of Zimbabwe", "Republic Zimbabwe", "Nyika yeZimbabwe",
+          "Madzimbabwe"
+        ],
+        "tier": "Sand"
+      }
     ]
   },
   {
     "id": "wiki-europe",
     "text": "Name a country in Europe",
     "answers": [
-      { "canonical": "Albania", "aliases": [], "tier": "Sand" },
-      { "canonical": "Andorra", "aliases": [], "tier": "Sand" },
-      { "canonical": "Armenia", "aliases": [], "tier": "Sand" },
-      { "canonical": "Austria", "aliases": [], "tier": "Sand" },
-      { "canonical": "Azerbaijan", "aliases": [], "tier": "Sand" },
-      { "canonical": "Belarus", "aliases": [], "tier": "Sand" },
-      { "canonical": "Belgium", "aliases": [], "tier": "Sand" },
       {
-        "canonical": "Bosnia and Herzegovina",
-        "aliases": [],
+        "canonical": "Albania",
+        "aliases": [
+          "Shqipëria", "Republic of Albania", "Republika e Shqipërisë",
+          "Albanian state", "Shqipni", "Albanian Republic", "Arnavutluk"
+        ],
         "tier": "Sand"
       },
-      { "canonical": "Bulgaria", "aliases": [], "tier": "Sand" },
-      { "canonical": "Croatia", "aliases": [], "tier": "Sand" },
-      { "canonical": "Cyprus", "aliases": [], "tier": "Sand" },
-      { "canonical": "Czechia", "aliases": [], "tier": "Sand" },
-      { "canonical": "Denmark", "aliases": [], "tier": "Sand" },
-      { "canonical": "Estonia", "aliases": [], "tier": "Sand" },
-      { "canonical": "Finland", "aliases": [], "tier": "Sand" },
-      { "canonical": "France", "aliases": [], "tier": "Sand" },
-      { "canonical": "Georgia", "aliases": [], "tier": "Sand" },
-      { "canonical": "Germany", "aliases": [], "tier": "Sand" },
-      { "canonical": "Greece", "aliases": [], "tier": "Sand" },
-      { "canonical": "Hungary", "aliases": [], "tier": "Sand" },
-      { "canonical": "Iceland", "aliases": [], "tier": "Sand" },
-      { "canonical": "Ireland", "aliases": [], "tier": "Sand" },
-      { "canonical": "Italy", "aliases": [], "tier": "Sand" },
-      { "canonical": "Kazakhstan", "aliases": [], "tier": "Sand" },
-      { "canonical": "Latvia", "aliases": [], "tier": "Sand" },
-      { "canonical": "Liechtenstein", "aliases": [], "tier": "Sand" },
-      { "canonical": "Lithuania", "aliases": [], "tier": "Sand" },
-      { "canonical": "Luxembourg", "aliases": [], "tier": "Sand" },
-      { "canonical": "Malta", "aliases": [], "tier": "Sand" },
-      { "canonical": "Moldova", "aliases": [], "tier": "Sand" },
-      { "canonical": "Monaco", "aliases": [], "tier": "Sand" },
-      { "canonical": "Montenegro", "aliases": [], "tier": "Sand" },
-      { "canonical": "Netherlands", "aliases": [], "tier": "Sand" },
-      { "canonical": "North Macedonia", "aliases": [], "tier": "Sand" },
-      { "canonical": "Norway", "aliases": [], "tier": "Sand" },
-      { "canonical": "Poland", "aliases": [], "tier": "Sand" },
-      { "canonical": "Portugal", "aliases": [], "tier": "Sand" },
-      { "canonical": "Romania", "aliases": [], "tier": "Sand" },
-      { "canonical": "Russia", "aliases": [], "tier": "Sand" },
-      { "canonical": "San Marino", "aliases": [], "tier": "Sand" },
-      { "canonical": "Serbia", "aliases": [], "tier": "Sand" },
-      { "canonical": "Slovakia", "aliases": [], "tier": "Sand" },
-      { "canonical": "Slovenia", "aliases": [], "tier": "Sand" },
-      { "canonical": "Spain", "aliases": [], "tier": "Sand" },
-      { "canonical": "Sweden", "aliases": [], "tier": "Sand" },
-      { "canonical": "Switzerland", "aliases": [], "tier": "Sand" },
-      { "canonical": "Turkey", "aliases": [], "tier": "Sand" },
-      { "canonical": "Ukraine", "aliases": [], "tier": "Sand" },
-      { "canonical": "United Kingdom", "aliases": [], "tier": "Sand" },
-      { "canonical": "Vatican City", "aliases": [], "tier": "Sand" }
+      {
+        "canonical": "Andorra",
+        "aliases": [
+          "Principality of Andorra", "Principat d'Andorra",
+          "Principauté d'Andorre", "Principado de Andorra",
+          "Valles de Andorra"
+        ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Armenia",
+        "aliases": [
+          "Republic of Armenia", "Hayastan", "Hyester", "Ermenistan",
+          "Armenien", "Zankezur", "Armenian Hayastan", "Hayastan Karastan",
+          "Armenian Republic", "Harminuia"
+        ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Austria",
+        "aliases": [
+          "Österreich", "Republic of Austria", "Republik Osterreich",
+          "Austrian Republic", "Österrike", "Ostria", "Easterrealm",
+          "Alpine Deutschen", "Eastreach", "Land Österreich"
+        ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Azerbaijan",
+        "aliases": [
+          "Azerbajdzhan", "Azerbaijani Republic", "Republic of Azerbaijan",
+          "North Azerbaijan", "Aserbajdsjan", "Modern Azerbaijan",
+          "Azerbaidschan", "Azarbaycan", "Azarbaycan Respublikasi",
+          "Adhirbayjan", "Adharbijan", "Azeri Republic",
+          "Caucasian Azerbaijan", "Northern Azerbaijan"
+        ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Belarus",
+        "aliases": [
+          "Belorussia", "Republic of Belarus", "Biełaruś",
+          "Respublika Belarus", "Byelarossia", "Gudija", "Baltarusija",
+          "Byelorus", "Belarutenia"
+        ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Belgium",
+        "aliases": [
+          "Belgium/Belgie", "Belgium/facts", "België", "Belgique",
+          "Kingdom of Belgium", "Cockpit of Europe", "Beldjike", "Beljum",
+          "Royaume de Belgique", "Koninkrijk België", "Königreich Belgien",
+          "Kingdom of the Belgians", "Bélgica"
+        ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Bosnia and Herzegovina",
+        "aliases": [
+          "Bosnia Herzegovina", "Bosnia", "Bosna i Hercegovina", "BiH",
+          "Herzeg-Bosnia Region", "Bosnia-Herzegovina state",
+          "Federal Republic of Bosnia", "Federative Republic of Bosnia",
+          "Federative Republic of BiH", "Federal Republic of BiH"
+        ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Bulgaria",
+        "aliases": [
+          "Bulgaristan", "Republic of Bulgaria", "Balgariya", "Bulgary",
+          "Burugaria"
+        ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Croatia",
+        "aliases": [
+          "Hrvatska", "Republic of Croatia", "Croatia/Hrvatska", "Kroatien",
+          "Republika Hrvatska", "Kroacia", "Croat Republic",
+          "Croatian Republic"
+        ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Cyprus",
+        "aliases": [
+          "Kypros", "Country CYP", "Republic of Cyprus", "Kibris",
+          "Kıbrıs", "Cyprus goods", "Southern Cyprus",
+          "Greek Republic of Cyprus", "Greek Cyprus", "Cypriot Republic",
+          "Kıbrıs Cumhuriyeti", "Southern and Northern Cyprus",
+          "South Cyprus", "South Cyprus Greek Administration",
+          "Cyprus Greek Administration", "GCASC"
+        ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Czechia",
+        "aliases": [
+          "Czech Republic", "Czech Republic/Communications", "Czech Rep.",
+          "Cesko", "Bohemia-Moravia", "Česká republika", "ČR",
+          "Ceska Republic", "République Tchèque", "Tcheque Republic",
+          "CZR", "Chez republic", "Cehia", "Tschechien", "Csehország",
+          "República Checa", "Tcheque Republique", "Republic of Czechia",
+          "Republic Czech", "Czechomoravia", "Czech Country", "Checkia"
+        ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Denmark",
+        "aliases": [
+          "Dänemark", "Danmork", "Denmark proper", "Mainland Denmark",
+          "Daneland", "Metropolitan Denmark", "Continental Denmark",
+          "Denmark.dk"
+        ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Estonia",
+        "aliases": [
+          "Eesti", "Republic of Estonia", "Eestimaa", "Igaunija", "Estija",
+          "Eesti Vabariik", "Estonian Republic"
+        ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Finland",
+        "aliases": [
+          "Republic of Finland", "Suomen tasavalta", "Republiken Finland",
+          "Finnishness", "Finn Land", "Northern Finland", "Finnish Republic",
+          "Fenno-", "Land of the Finns", "Land of Finns"
+        ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "France",
+        "aliases": [
+          "French Republic", "Frankreich", "Belle France",
+          "République française", "Republic of france", "La France",
+          "Franse Republiek", "Republica Francesa", "Französische Republik",
+          "Bro-C'hall", "Gallaoued", "Republik Frañs",
+          "Francaise Republique", "Republic France"
+        ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Georgia",
+        "aliases": [
+          "Republic of Georgia", "Sak'art'velo", "Dzala ertobashia",
+          "Georgian Republic", "Georgia, Asia", "Georgia country",
+          "Georgia, Caucasus", "Gorjistan", "Country of Georgia", "Virshan",
+          "Kartvelebistan", "Gheorghia", "Georgian Motto",
+          "Motto of Georgia", "Kartvelian Motto", "Georgia, West Asia",
+          "Georgia, Western Asia", "Caucasian Georgia", "Georgification",
+          "Sovereign state of Georgia", "Gurdschistan",
+          "The nation of Georgia", "Georgia the country",
+          "Georgia, Republic of", "Georgia Europe", "Sacharthuelo"
+        ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Germany",
+        "aliases": [
+          "Bundesrepublik Deutschland", "Federal Republic of Germany",
+          "FR Germany", "German Federal Republic", "BR Deutschland",
+          "Deutschland", "Republic of Germany", "Deutsches Bundesrepublik",
+          "The Land of Chocolate", "Federal Republic Germany", "Alemanja"
+        ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Greece",
+        "aliases": [
+          "Hellenic Republic", "Political history of Greece", "Yunani",
+          "Ellada", "Social issues in Greece", "Eládha", "Greek state",
+          "Greek Republic", "Yananistan", "Graecia", "Modern Greece",
+          "Republic of Greece", "Grcija", "Elliniki Dimokratía", "Grcka",
+          "Heláda"
+        ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Hungary",
+        "aliases": [
+          "Republic of Hungary", "Magyarorszag", "Ungarn",
+          "Magyar Köztársaság", "Hunguay"
+        ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Iceland",
+        "aliases": [
+          "Ísland", "Lýðveldið ísland", "Icelandic republic",
+          "Land of the Ice", "Land of Ice", "Land of the Icelanders",
+          "Land of Icelanders"
+        ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Ireland",
+        "aliases": [
+          "Ireland, Republic of", "Republic Ireland", "Rep. of Ireland",
+          "Éire Ireland", "Rep of ire", "Rep. Ireland", "Ireland/Éire",
+          "Twenty Six Counties", "Irish state", "HÉireann",
+          "State of Ireland", "Ireland country", "Rep Ire",
+          "Ireland Republic", "Gweriniaeth Iwerddon", "The Twenty Six"
+        ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Italy",
+        "aliases": [
+          "Italian Republic", "Italien", "Republic of Italy",
+          "Repubblica Italiana", "Italia", "Italy Republic", "Republic Italy"
+        ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Kazakhstan",
+        "aliases": [
+          "Qazaqstan", "Republic of Kazakhstan", "Kazakhia", "Kazakh Yeli",
+          "Qazaqstan Respublïkası", "Respublika Kazakhstan",
+          "Kazakh Republic"
+        ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Latvia",
+        "aliases": [
+          "Lettonia", "Lettland", "Latvijas Republika", "Republic of Latvia",
+          "Litavia", "Latvian Republic", "Latviyskaya Respublika", "Latveja",
+          "Second Latvian Republic"
+        ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Liechtenstein",
+        "aliases": [
+          "Principality of Liechtenstein",
+          "Imperial Principality of Liechtenstein", "Liecht",
+          "Protestantism in Liechtenstein", "Name of Liechtenstein",
+          "Fürstentum Liechtenstein", "Liechtensteinian", "Liachtaschta"
+        ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Lithuania",
+        "aliases": [
+          "Lietuva", "Republic of Lithuania", "Littaw",
+          "Second Republic of Lithuania", "State of Lithuania",
+          "Lietuvos Respublika", "Litwa", "Lithuanian republic"
+        ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Luxembourg",
+        "aliases": [
+          "Großherzogtum Luxemburg", "Lëtzebuerg",
+          "Grand Duchy of Luxembourg", "Country Luxembourg", "Lexenburg",
+          "State of Luxembourg", "Groussherzogtum Lëtzebuerg",
+          "Grand-Duché de Luxembourg", "Lützelburg", "East Luxembourg"
+        ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Malta",
+        "aliases": [
+          "Republic of Malta", "Repubblika ta'Malta", "Malta country"
+        ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Moldova",
+        "aliases": [
+          "Country MDA", "Moldova, Republic of", "Republic of Moldavia",
+          "Republica Moldova", "Modolva", "Moldaviya", "Central Bessarabia",
+          "Republica Română Moldova", "Romanian Republic of Moldova",
+          "Cisnistria"
+        ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Monaco",
+        "aliases": [
+          "Telecommunications in Monaco", "Monaco/Communications", "Munegu",
+          "Principality of Monaco", "Monocco", "Princedom of Monaco",
+          "Internet in Monaco", "Media in Monaco", "Capital of Monaco",
+          "Communications in Monaco", "Principauté de Monaco",
+          "Principatu de Múnegu", "Principat de Mónegue", "Mónegue",
+          "Principato di Monaco", "France-Monaco border",
+          "Monaco-France border", "Fort-Hercule", "Port of Monaco"
+        ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Montenegro",
+        "aliases": [
+          "Republika Crna Gora", "Mali I Zi", "Republic of Montinegro",
+          "Crna Gora", "Cernogoria"
+        ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Netherlands",
+        "aliases": [
+          "Metropolitan Netherlands", "Netherlands, The", "Pays-Bas",
+          "Nederlandse", "Mainland Netherlands", "Dutchia"
+        ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "North Macedonia",
+        "aliases": [
+          "FYROM", "TFYR of Macedonia", "TFYRM", "TFYR Macedonia",
+          "Republic Macedonia", "Republic of macedonia",
+          "F.Y. Republic of Macedonia", "Republic of Skopje",
+          "Macedonian republic", "Former Republic of Macedonia",
+          "Macedonia FYRO", "Republika Makedonija", "RoMacedonia",
+          "Macedonia, Republic of", "Makedonska Republika",
+          "Independent Republic of Macedonia", "Northern Macedonia",
+          "Republic of North Macedonia", "Severna Makedonija",
+          "Republic of Northern Macedonia", "RONM", "Macedonia-Skopje",
+          "Macedonia, North", "Republika Severna Makedonija",
+          "FYR North Macedonia", "FYROM Macedonia", "Voreia Makedonia",
+          "Slavic Macedonia", "North Macedonian Republic",
+          "North Macedonia, Republic of"
+        ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Norway",
+        "aliases": [
+          "Noreg", "Norwegian state", "Kingdom of Norway",
+          "Norwegian kingdom", "Kongeriket Norge", "Noregur", "Norwegia",
+          "Royal Kingdom of Norway", "Norwegian Realm",
+          "Coastline of Norway", "Norwegian coastline", "Norga", "Vuodna",
+          "Nøørje"
+        ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Poland",
+        "aliases": [
+          "Polish republic", "Republic of Poland", "Rzeczpospolita Polska",
+          "Polish state", "Polska", "Lenkija", "Polija", "Fourth Poland",
+          "Poleland", "Poland Republic", "Third Rzeczpospolita"
+        ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Portugal",
+        "aliases": [
+          "Portuguese Republic", "República Portuguesa",
+          "Republic of Portugal", "Pertual", "Porchugal", "Port."
+        ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Romania",
+        "aliases": [
+          "Country ROM", "Rumunia", "Romanian State", "Rumänien",
+          "North Danubian region", "Carpathian Danubian space",
+          "Republic of Romania"
+        ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Russia",
+        "aliases": [
+          "Russian Federation", "Rossiyskaya Federatsiya", "Venäjä",
+          "Russland", "Rossijskaja Federatsija", "The Country Russia",
+          "Federation of Russia", "Poccnr", "Russian federation republic",
+          "Rossijskaq Federaciq", "Rosja"
+        ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "San Marino",
+        "aliases": [
+          "Republic of San Marino", "Republic of S.Marino",
+          "Land of San Marino", "San Marino Republic",
+          "Repubblica di San Marino", "Ripóbblica d' San Marein"
+        ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Serbia",
+        "aliases": [
+          "Srvija", "Republic of Serbia", "Serbian state", "RS of Serbia",
+          "Republika Srbija", "Serbo", "Serbia, Yugoslavia",
+          "Serbia, republic of"
+        ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Slovakia",
+        "aliases": [
+          "Slovensko", "Slovakland", "Slovak Republic", "Republica Eslovaca",
+          "Slovenská republika", "Little Big Country",
+          "Second Slovak Republic", "Slovak Country"
+        ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Slovenia",
+        "aliases": [ "Republika Slovenija" ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Spain",
+        "aliases": [
+          "Kingdom of Spain", "Espanya", "Reino de España",
+          "Espainiako Erresuma", "Regne d'Espanha", "Kingdom of the Spains",
+          "Espańa", "Espainia", "Spanish Kingdom", "Espagna", "Spaniens",
+          "Reiaume d'Espanha"
+        ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Sweden",
+        "aliases": [
+          "Swedish realm", "Konungariket Sverige", "Sverige",
+          "Kingdom of Sweden", "Schweden", "Swedish origin",
+          "Mainland Sweden", "Ruotsi", "Swedish Kingdom", "Ruoŧŧa",
+          "Svierik"
+        ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Switzerland",
+        "aliases": [
+          "Suisse", "Swiss Confederation", "Schweiz", "Svizzera",
+          "Confoederatio Helvetica", "Confederaziun Svizra",
+          "Confederazione Svizzera", "Confédération Suisse",
+          "Schweizerische Eidgenossenschaft", "Confederation Helvetia",
+          "Confederation of Helvatia", "Suiza", "Switzerland information",
+          "Land of the Switzers", "Svizra", "Helvetic Confederation",
+          "Švýcarsko", "Swissland", "Die Schweiz", "Land of the Swiss",
+          "Confederation of Switzerland", "Schweizerisch"
+        ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Turkey",
+        "aliases": [
+          "Republic of Turkey", "Türkiye Cumhuriyeti", "Turkiye", "Turquie",
+          "Tuerkei", "Turkish State", "State of Turkey", "Dawla al-Turkiyya",
+          "Türkiye Devleti", "Turkey Country", "Türkiye Respublikası",
+          "Turkia", "Dawlat at-Turk", "State of the Turks",
+          "Dawlat al-Atrāk"
+        ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Ukraine",
+        "aliases": [
+          "Ukrayina", "Ukrania", "Ykpaiha", "Ukrainian territory", "Ucraina",
+          "Yukrain"
+        ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "United Kingdom",
+        "aliases": [
+          "U.K.", "British state", "TUKOGBANI", "UKGBNI", "Royaume-Uni",
+          "Great Britain and Ulster", "U-K", "Y Deyrnas Unedig",
+          "United Kingdom of Britain", "UKGBR", "British United Kingdom",
+          "United Kingdom of England", "Great Britain & N.I.",
+          "Unitit Kinrick", "GB & NI", "An Ríocht Aontaithe",
+          "An Rìoghachd Aonaichte"
+        ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Vatican City",
+        "aliases": [
+          "History of Vatican", "Vatikan", "Citta del vaticano",
+          "Vatican State", "Vatican City-State",
+          "Status Civitatis Vaticanae", "Capital of Vatican City",
+          "Catholic City", "State of Vatican City",
+          "Roman Catholicism in Rome", "State of Vatican",
+          "Civitatis Vaticanæ", "Capital of Vatican", "City of the Vatican",
+          "St. Joseph's Fountain", "Vaticanstate.va", "Civitas Vaticana",
+          "Cite du vatican"
+        ],
+        "tier": "Sand"
+      }
     ]
   },
   {
     "id": "wiki-beatles",
     "text": "Name a song recorded by the Beatles",
     "answers": [
-      { "canonical": "Across the Universe", "aliases": [], "tier": "Sand" },
+      {
+        "canonical": "Across the Universe",
+        "aliases": [ "Jai Guru Deva Om" ],
+        "tier": "Sand"
+      },
       { "canonical": "Act Naturally", "aliases": [], "tier": "Sand" },
       { "canonical": "All I've Got to Do", "aliases": [], "tier": "Sand" },
       { "canonical": "All My Loving", "aliases": [], "tier": "Sand" },
@@ -268,10 +1610,14 @@
       { "canonical": "And I Love Her", "aliases": [], "tier": "Sand" },
       {
         "canonical": "And Your Bird Can Sing",
-        "aliases": [],
+        "aliases": [ "You Don't Get Me" ],
         "tier": "Sand"
       },
-      { "canonical": "Anna (Go to Him)", "aliases": [], "tier": "Sand" },
+      {
+        "canonical": "Anna (Go to Him)",
+        "aliases": [ "Hmm hmm him", "Go with Him" ],
+        "tier": "Sand"
+      },
       { "canonical": "Another Girl", "aliases": [], "tier": "Sand" },
       { "canonical": "Any Time at All", "aliases": [], "tier": "Sand" },
       { "canonical": "Ask Me Why", "aliases": [], "tier": "Sand" },
@@ -286,17 +1632,25 @@
       { "canonical": "Bad Boy", "aliases": [], "tier": "Sand" },
       {
         "canonical": "The Ballad of John and Yoko",
-        "aliases": [],
+        "aliases": [ "BOJAY" ],
         "tier": "Sand"
       },
       { "canonical": "Because", "aliases": [], "tier": "Sand" },
       {
         "canonical": "Being for the Benefit of Mr. Kite!",
-        "aliases": [],
+        "aliases": [ "Mr. Kite", "Mister Kite" ],
         "tier": "Sand"
       },
-      { "canonical": "Birthday", "aliases": [], "tier": "Sand" },
-      { "canonical": "Blackbird", "aliases": [], "tier": "Sand" },
+      {
+        "canonical": "Birthday",
+        "aliases": [ "Birthday beatles" ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Blackbird",
+        "aliases": [ "Lon Dubh / Blackbird", "Blackbird beatles" ],
+        "tier": "Sand"
+      },
       { "canonical": "Blue Jay Way", "aliases": [], "tier": "Sand" },
       { "canonical": "Boys", "aliases": [], "tier": "Sand" },
       { "canonical": "Can't Buy Me Love", "aliases": [], "tier": "Sand" },
@@ -305,11 +1659,15 @@
       { "canonical": "Come Together", "aliases": [], "tier": "Sand" },
       {
         "canonical": "The Continuing Story of Bungalow Bill",
-        "aliases": [],
+        "aliases": [ "Bungalow Bill" ],
         "tier": "Sand"
       },
       { "canonical": "Cry Baby Cry", "aliases": [], "tier": "Sand" },
-      { "canonical": "A Day in the Life", "aliases": [], "tier": "Sand" },
+      {
+        "canonical": "A Day in the Life",
+        "aliases": [ "A day in life" ],
+        "tier": "Sand"
+      },
       { "canonical": "Day Tripper", "aliases": [], "tier": "Sand" },
       { "canonical": "Dear Prudence", "aliases": [], "tier": "Sand" },
       { "canonical": "Devil in Her Heart", "aliases": [], "tier": "Sand" },
@@ -321,18 +1679,26 @@
         "aliases": [],
         "tier": "Sand"
       },
-      { "canonical": "Doctor Robert", "aliases": [], "tier": "Sand" },
+      {
+        "canonical": "Doctor Robert",
+        "aliases": [ "Dr. Robert" ],
+        "tier": "Sand"
+      },
       { "canonical": "Don't Bother Me", "aliases": [], "tier": "Sand" },
       { "canonical": "Don't Let Me Down", "aliases": [], "tier": "Sand" },
       { "canonical": "Don't Pass Me By", "aliases": [], "tier": "Sand" },
       { "canonical": "Drive My Car", "aliases": [], "tier": "Sand" },
       { "canonical": "Eight Days a Week", "aliases": [], "tier": "Sand" },
-      { "canonical": "Eleanor Rigby", "aliases": [], "tier": "Sand" },
+      {
+        "canonical": "Eleanor Rigby",
+        "aliases": [ "All the lonely people" ],
+        "tier": "Sand"
+      },
       { "canonical": "The End", "aliases": [], "tier": "Sand" },
       { "canonical": "Every Little Thing", "aliases": [], "tier": "Sand" },
       {
         "canonical": "Everybody's Got Something to Hide Except Me and My Monkey",
-        "aliases": [],
+        "aliases": [ "EGSTHEMAMM" ],
         "tier": "Sand"
       },
       {
@@ -346,7 +1712,11 @@
       { "canonical": "For No One", "aliases": [], "tier": "Sand" },
       { "canonical": "For You Blue", "aliases": [], "tier": "Sand" },
       { "canonical": "From Me to You", "aliases": [], "tier": "Sand" },
-      { "canonical": "Get Back", "aliases": [], "tier": "Sand" },
+      {
+        "canonical": "Get Back",
+        "aliases": [ "Loretta Martin" ],
+        "tier": "Sand"
+      },
       { "canonical": "Getting Better", "aliases": [], "tier": "Sand" },
       { "canonical": "Girl", "aliases": [], "tier": "Sand" },
       { "canonical": "Glass Onion", "aliases": [], "tier": "Sand" },
@@ -357,10 +1727,14 @@
         "aliases": [],
         "tier": "Sand"
       },
-      { "canonical": "Good Night", "aliases": [], "tier": "Sand" },
+      {
+        "canonical": "Good Night",
+        "aliases": [ "Good night beatles" ],
+        "tier": "Sand"
+      },
       {
         "canonical": "Got to Get You into My Life",
-        "aliases": [],
+        "aliases": [ "GTGYIML" ],
         "tier": "Sand"
       },
       {
@@ -370,13 +1744,21 @@
       },
       { "canonical": "A Hard Day's Night", "aliases": [], "tier": "Sand" },
       { "canonical": "Hello, Goodbye", "aliases": [], "tier": "Sand" },
-      { "canonical": "Help!", "aliases": [], "tier": "Sand" },
+      {
+        "canonical": "Help!",
+        "aliases": [ "BEATLES-HELP!" ],
+        "tier": "Sand"
+      },
       { "canonical": "Helter Skelter", "aliases": [], "tier": "Sand" },
       { "canonical": "Her Majesty", "aliases": [], "tier": "Sand" },
-      { "canonical": "Here Comes the Sun", "aliases": [], "tier": "Sand" },
+      {
+        "canonical": "Here Comes the Sun",
+        "aliases": [ "Hcts" ],
+        "tier": "Sand"
+      },
       {
         "canonical": "Here, There and Everywhere",
-        "aliases": [],
+        "aliases": [ "Here there everywhere" ],
         "tier": "Sand"
       },
       { "canonical": "Hey Bulldog", "aliases": [], "tier": "Sand" },
@@ -384,7 +1766,14 @@
       { "canonical": "Hold Me Tight", "aliases": [], "tier": "Sand" },
       { "canonical": "Honey Don't", "aliases": [], "tier": "Sand" },
       { "canonical": "Honey Pie", "aliases": [], "tier": "Sand" },
-      { "canonical": "I Am the Walrus", "aliases": [], "tier": "Sand" },
+      {
+        "canonical": "I Am the Walrus",
+        "aliases": [
+          "Goo goo g'joob", "Crabalocker", "They are the eggmen",
+          "I am the eggman"
+        ],
+        "tier": "Sand"
+      },
       { "canonical": "I Call Your Name", "aliases": [], "tier": "Sand" },
       {
         "canonical": "I Don't Want to Spoil the Party",
@@ -396,7 +1785,7 @@
       { "canonical": "I Need You", "aliases": [], "tier": "Sand" },
       {
         "canonical": "I Saw Her Standing There",
-        "aliases": [],
+        "aliases": [ "She was just seventeen" ],
         "tier": "Sand"
       },
       {
@@ -407,19 +1796,23 @@
       { "canonical": "I Wanna Be Your Man", "aliases": [], "tier": "Sand" },
       {
         "canonical": "I Want to Hold Your Hand",
-        "aliases": [],
+        "aliases": [ "Komm, Gib Mir Deine", "Iwthyh" ],
         "tier": "Sand"
       },
       { "canonical": "I Want to Tell You", "aliases": [], "tier": "Sand" },
       {
         "canonical": "I Want You (She's So Heavy)",
-        "aliases": [],
+        "aliases": [ "I Want You Beatles" ],
         "tier": "Sand"
       },
       { "canonical": "I Will", "aliases": [], "tier": "Sand" },
       { "canonical": "If I Fell", "aliases": [], "tier": "Sand" },
       { "canonical": "If I Needed Someone", "aliases": [], "tier": "Sand" },
-      { "canonical": "I'll Be Back", "aliases": [], "tier": "Sand" },
+      {
+        "canonical": "I'll Be Back",
+        "aliases": [ "Aku kembali lagi" ],
+        "tier": "Sand"
+      },
       { "canonical": "I'll Cry Instead", "aliases": [], "tier": "Sand" },
       { "canonical": "I'll Follow the Sun", "aliases": [], "tier": "Sand" },
       { "canonical": "I'll Get You", "aliases": [], "tier": "Sand" },
@@ -447,7 +1840,7 @@
       { "canonical": "Julia", "aliases": [], "tier": "Sand" },
       {
         "canonical": "Kansas City/Hey-Hey-Hey-Hey!",
-        "aliases": [],
+        "aliases": [ "KC Loving" ],
         "tier": "Sand"
       },
       {
@@ -456,34 +1849,62 @@
         "tier": "Sand"
       },
       { "canonical": "Lady Madonna", "aliases": [], "tier": "Sand" },
-      { "canonical": "Let It Be", "aliases": [], "tier": "Sand" },
+      {
+        "canonical": "Let It Be",
+        "aliases": [ "Speaking words of wisdom" ],
+        "tier": "Sand"
+      },
       { "canonical": "Little Child", "aliases": [], "tier": "Sand" },
       {
         "canonical": "The Long and Winding Road",
         "aliases": [],
         "tier": "Sand"
       },
-      { "canonical": "Long Tall Sally", "aliases": [], "tier": "Sand" },
+      {
+        "canonical": "Long Tall Sally",
+        "aliases": [ "Enotris Johnson" ],
+        "tier": "Sand"
+      },
       { "canonical": "Long, Long, Long", "aliases": [], "tier": "Sand" },
       { "canonical": "Love Me Do", "aliases": [], "tier": "Sand" },
-      { "canonical": "Love You To", "aliases": [], "tier": "Sand" },
-      { "canonical": "Lovely Rita", "aliases": [], "tier": "Sand" },
+      {
+        "canonical": "Love You To",
+        "aliases": [ "Love To You" ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Lovely Rita",
+        "aliases": [ "Lovely rita meter maid" ],
+        "tier": "Sand"
+      },
       {
         "canonical": "Lucy in the Sky with Diamonds",
-        "aliases": [],
+        "aliases": [ "Newspaper taxis", "LITSWD" ],
         "tier": "Sand"
       },
       { "canonical": "Maggie Mae", "aliases": [], "tier": "Sand" },
       { "canonical": "Magical Mystery Tour", "aliases": [], "tier": "Sand" },
       { "canonical": "Martha My Dear", "aliases": [], "tier": "Sand" },
-      { "canonical": "Matchbox", "aliases": [], "tier": "Sand" },
       {
-        "canonical": "Maxwell's Silver Hammer",
-        "aliases": [],
+        "canonical": "Matchbox",
+        "aliases": [ "Match Box Blues" ],
         "tier": "Sand"
       },
-      { "canonical": "Mean Mr. Mustard", "aliases": [], "tier": "Sand" },
-      { "canonical": "Michelle", "aliases": [], "tier": "Sand" },
+      {
+        "canonical": "Maxwell's Silver Hammer",
+        "aliases": [ "Maxwell Edison" ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Mean Mr. Mustard",
+        "aliases": [ "Mean Mister Mustard", "Mr mustard" ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Michelle",
+        "aliases": [ "Michelle, ma belle" ],
+        "tier": "Sand"
+      },
       { "canonical": "Misery", "aliases": [], "tier": "Sand" },
       {
         "canonical": "Money (That's What I Want)",
@@ -501,25 +1922,49 @@
       },
       { "canonical": "Not a Second Time", "aliases": [], "tier": "Sand" },
       { "canonical": "Nowhere Man", "aliases": [], "tier": "Sand" },
-      { "canonical": "Ob-La-Di, Ob-La-Da", "aliases": [], "tier": "Sand" },
+      {
+        "canonical": "Ob-La-Di, Ob-La-Da",
+        "aliases": [ "Obladi oblada", "Ob La Di" ],
+        "tier": "Sand"
+      },
       { "canonical": "Octopus's Garden", "aliases": [], "tier": "Sand" },
       { "canonical": "Oh! Darling", "aliases": [], "tier": "Sand" },
       { "canonical": "Old Brown Shoe", "aliases": [], "tier": "Sand" },
       { "canonical": "One After 909", "aliases": [], "tier": "Sand" },
-      { "canonical": "Only a Northern Song", "aliases": [], "tier": "Sand" },
+      {
+        "canonical": "Only a Northern Song",
+        "aliases": [ "A Northern Song" ],
+        "tier": "Sand"
+      },
       { "canonical": "Paperback Writer", "aliases": [], "tier": "Sand" },
       { "canonical": "Penny Lane", "aliases": [], "tier": "Sand" },
       { "canonical": "Piggies", "aliases": [], "tier": "Sand" },
-      { "canonical": "Please Mr. Postman", "aliases": [], "tier": "Sand" },
+      {
+        "canonical": "Please Mr. Postman",
+        "aliases": [
+          "Please Mister Postman", "Mr. postman", "Hey Mr. Postman"
+        ],
+        "tier": "Sand"
+      },
       { "canonical": "Please Please Me", "aliases": [], "tier": "Sand" },
       { "canonical": "Polythene Pam", "aliases": [], "tier": "Sand" },
       { "canonical": "P.S. I Love You", "aliases": [], "tier": "Sand" },
       { "canonical": "Rain", "aliases": [], "tier": "Sand" },
       { "canonical": "Revolution", "aliases": [], "tier": "Sand" },
       { "canonical": "Revolution 1", "aliases": [], "tier": "Sand" },
-      { "canonical": "Revolution 9", "aliases": [], "tier": "Sand" },
+      {
+        "canonical": "Revolution 9",
+        "aliases": [
+          "Revolution Number Nine", "Revolution Nine", "Turn me on deadman"
+        ],
+        "tier": "Sand"
+      },
       { "canonical": "Rock and Roll Music", "aliases": [], "tier": "Sand" },
-      { "canonical": "Rocky Raccoon", "aliases": [], "tier": "Sand" },
+      {
+        "canonical": "Rocky Raccoon",
+        "aliases": [ "Rocky Sassoon" ],
+        "tier": "Sand"
+      },
       { "canonical": "Roll Over Beethoven", "aliases": [], "tier": "Sand" },
       { "canonical": "Run for Your Life", "aliases": [], "tier": "Sand" },
       { "canonical": "Savoy Truffle", "aliases": [], "tier": "Sand" },
@@ -542,18 +1987,26 @@
       { "canonical": "She Loves You", "aliases": [], "tier": "Sand" },
       { "canonical": "She Said She Said", "aliases": [], "tier": "Sand" },
       { "canonical": "She's a Woman", "aliases": [], "tier": "Sand" },
-      { "canonical": "She's Leaving Home", "aliases": [], "tier": "Sand" },
+      {
+        "canonical": "She's Leaving Home",
+        "aliases": [ "Melanie Coe" ],
+        "tier": "Sand"
+      },
       { "canonical": "Sie liebt dich", "aliases": [], "tier": "Sand" },
       { "canonical": "Slow Down", "aliases": [], "tier": "Sand" },
       { "canonical": "Something", "aliases": [], "tier": "Sand" },
       {
         "canonical": "Strawberry Fields Forever",
-        "aliases": [],
+        "aliases": [ "Cranberry sauce, cranberry sauce" ],
         "tier": "Sand"
       },
       { "canonical": "Sun King", "aliases": [], "tier": "Sand" },
       { "canonical": "A Taste of Honey", "aliases": [], "tier": "Sand" },
-      { "canonical": "Taxman", "aliases": [], "tier": "Sand" },
+      {
+        "canonical": "Taxman",
+        "aliases": [ "Taxgathering" ],
+        "tier": "Sand"
+      },
       { "canonical": "Tell Me What You See", "aliases": [], "tier": "Sand" },
       { "canonical": "Tell Me Why", "aliases": [], "tier": "Sand" },
       { "canonical": "Thank You Girl", "aliases": [], "tier": "Sand" },
@@ -564,17 +2017,25 @@
       { "canonical": "Ticket to Ride", "aliases": [], "tier": "Sand" },
       { "canonical": "Till There Was You", "aliases": [], "tier": "Sand" },
       { "canonical": "Tomorrow Never Knows", "aliases": [], "tier": "Sand" },
-      { "canonical": "Twist and Shout", "aliases": [], "tier": "Sand" },
+      {
+        "canonical": "Twist and Shout",
+        "aliases": [ "Shake It Up, Baby" ],
+        "tier": "Sand"
+      },
       { "canonical": "Two of Us", "aliases": [], "tier": "Sand" },
       { "canonical": "Wait", "aliases": [], "tier": "Sand" },
       { "canonical": "We Can Work It Out", "aliases": [], "tier": "Sand" },
       { "canonical": "What Goes On", "aliases": [], "tier": "Sand" },
       { "canonical": "What You're Doing", "aliases": [], "tier": "Sand" },
       { "canonical": "When I Get Home", "aliases": [], "tier": "Sand" },
-      { "canonical": "When I'm Sixty-Four", "aliases": [], "tier": "Sand" },
+      {
+        "canonical": "When I'm Sixty-Four",
+        "aliases": [ "Vera, Chuck and Dave" ],
+        "tier": "Sand"
+      },
       {
         "canonical": "While My Guitar Gently Weeps",
-        "aliases": [],
+        "aliases": [ "My guitar gently weeps", "WMGGW" ],
         "tier": "Sand"
       },
       {
@@ -585,12 +2046,12 @@
       { "canonical": "Wild Honey Pie", "aliases": [], "tier": "Sand" },
       {
         "canonical": "With a Little Help from My Friends",
-        "aliases": [],
+        "aliases": [ "Help from my friends" ],
         "tier": "Sand"
       },
       {
         "canonical": "Within You Without You",
-        "aliases": [],
+        "aliases": [ "Within Without You" ],
         "tier": "Sand"
       },
       { "canonical": "The Word", "aliases": [], "tier": "Sand" },
@@ -602,13 +2063,13 @@
       { "canonical": "You Can't Do That", "aliases": [], "tier": "Sand" },
       {
         "canonical": "You Know My Name (Look Up the Number)",
-        "aliases": [],
+        "aliases": [ "Look up the number" ],
         "tier": "Sand"
       },
       { "canonical": "You Like Me Too Much", "aliases": [], "tier": "Sand" },
       {
         "canonical": "You Never Give Me Your Money",
-        "aliases": [],
+        "aliases": [ "YNGMYM" ],
         "tier": "Sand"
       },
       {
@@ -629,7 +2090,7 @@
       },
       {
         "canonical": "You've Got to Hide Your Love Away",
-        "aliases": [],
+        "aliases": [ "Hide your love away" ],
         "tier": "Sand"
       }
     ]
