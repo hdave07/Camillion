@@ -600,10 +600,10 @@
       {
         "canonical": "Algeria",
         "aliases": [
-          "Algerian State", "Al-Jumhuriyah al-Jaza'iriyah",
+          "Algerian State", "Algérie", "Al-Jumhuriyah al-Jaza'iriyah",
           "People's Democratic Algerian Republic",
-          "Algerian Peoples Democratic Republic", "Algery",
-          "Algeria country", "People's Republic of Algeria",
+          "Algerian Peoples Democratic Republic", "Algeria country",
+          "People's Republic of Algeria",
           "République démocratique populaire d'Algérie"
         ],
         "tier": "Sand"
@@ -682,9 +682,9 @@
       {
         "canonical": "Chad",
         "aliases": [
-          "Republic of Chad", "Tchad", "Tshād", "République du Tchad",
-          "Jumhūriyyat Tshād", "Chadian Republic", "Gumhuriyyat Tšad",
-          "Tšād", "Dead heart of Africa", "Chad Republic"
+          "Republic of Chad", "Tchad", "République du Tchad",
+          "Jumhūriyyat Tshād", "Chadian Republic", "Tšād",
+          "Dead heart of Africa", "Chad Republic"
         ],
         "tier": "Sand"
       },
@@ -738,9 +738,9 @@
         "canonical": "Djibouti",
         "aliases": [
           "Republic of Djibouti", "Jibuti", "Republic Djibouti", "Djabuti",
-          "Jabooty", "Yibouti", "Jumhūriyyat Jībūtī", "Jībūtī",
-          "Jumhuriyyat Jibuti", "Jabuuti", "République de Djibouti",
-          "Gabuutih Ummuuno", "Jamhuuriyadda Jabuuti"
+          "Jabooty", "Yibouti", "Jumhūriyyat Jībūtī", "Jabuuti",
+          "République de Djibouti", "Gabuutih Ummuuno",
+          "Jamhuuriyadda Jabuuti"
         ],
         "tier": "Sand"
       },
@@ -861,9 +861,9 @@
       {
         "canonical": "Libya",
         "aliases": [
-          "Libiyah", "Lībiyā", "Free Libya", "Republic of Libya",
-          "Libyan Republic", "Free Democratic Libya",
-          "Islamic Republic of Libya", "State of Libya"
+          "Libiyah", "Free Libya", "Republic of Libya", "Libyan Republic",
+          "Free Democratic Libya", "Islamic Republic of Libya",
+          "State of Libya"
         ],
         "tier": "Sand"
       },
@@ -888,14 +888,14 @@
         "canonical": "Mali",
         "aliases": [
           "République du Mali", "Malian Republic", "Malinese",
-          "Mali ka Fasojamana", "Māli"
+          "Mali ka Fasojamana"
         ],
         "tier": "Sand"
       },
       {
         "canonical": "Mauritania",
         "aliases": [
-          "Islamic Republic of Mauritania", "Muritaniyah", "Mūrītāniyā",
+          "Islamic Republic of Mauritania", "Muritaniyah",
           "Al-Jumhūriyyah al-Islāmiyyah al-Mūrītāniyyah",
           "République islamique de Mauritanie", "Gànnaar", "Murutaane",
           "Al-Jumhūrīyah al-Islāmīyah al-Mūrītānīyah",
@@ -921,7 +921,7 @@
           "Marokko", "Al-Maġrib", "Al-Mamlaka al-Maġribiyya",
           "Sultanate of Fez", "Moraco", "Moroccan Kingdom",
           "Al-Mamlaka al-Maghrebia", "Sherifian Empire", "Royaume du Maroc",
-          "Al-Mamlakah al-Maġribiyah", "Lmaġrib", "Maghrib al-Aksa",
+          "Al-Mamlakah al-Maġribiyah", "Maghrib al-Aksa",
           "Charifien Empire", "Sharifian Morocco", "Sharifian State",
           "Moroco Kingdom", "Kingdom Morocco"
         ],
@@ -939,7 +939,7 @@
         "canonical": "Namibia",
         "aliases": [
           "Nambam", "Republiek van Namibië", "Republik Namibia",
-          "Namibiab Republiki dib", "Republiki Namibiab dib",
+          "Namibiab Republiki dib", "Namibië", "Republiki Namibiab dib",
           "Rephaboliki ya Namibia"
         ],
         "tier": "Sand"
@@ -1036,7 +1036,7 @@
       {
         "canonical": "South Sudan",
         "aliases": [
-          "Southern Sudanese", "Janūb as-Sūdān", "Janub as-Sudan",
+          "Southern Sudanese", "Janūb as-Sūdān",
           "Republic of Southern Sudan", "Nilotic Republic", "Sudan, South",
           "RoSS", "Jubanda"
         ],
@@ -1046,15 +1046,15 @@
         "canonical": "Sudan",
         "aliases": [
           "Republic of Sudan", "Sudanese Republic", "Republic of the Sudan",
-          "As-Sūdān", "Sudan Foundation", "Sudan proper",
-          "Islamic Republic of Sudan", "Jumhūriyyat al-Sūdān"
+          "Sudan Foundation", "Sudan proper", "Islamic Republic of Sudan",
+          "Jumhūriyyat al-Sūdān"
         ],
         "tier": "Sand"
       },
       {
         "canonical": "Tanzania",
         "aliases": [
-          "United Republic of Tanzania", "Republic of Tanzania",
+          "United Republic of Tanzania", "Republic of Tanzania", "Tanzanie",
           "Tanzania, United Republic of", "Tanganyika and Zanzibar",
           "U.R. Tanzania"
         ],
@@ -1069,7 +1069,8 @@
         "canonical": "Tunisia",
         "aliases": [
           "Republic of Tunisia", "Tounisiyya", "Tunisian Republic", "Tounes",
-          "Al-Jumhūriyya at-Tūnisiyya", "Al-Jumhūrīyah at-Tūnisīyah"
+          "Tunisie", "Al-Jumhūriyya at-Tūnisiyya",
+          "Al-Jumhūrīyah at-Tūnisīyah"
         ],
         "tier": "Sand"
       },
@@ -1145,19 +1146,18 @@
       {
         "canonical": "Belarus",
         "aliases": [
-          "Belorussia", "Republic of Belarus", "Biełaruś",
-          "Respublika Belarus", "Byelarossia", "Gudija", "Baltarusija",
-          "Byelorus", "Belarutenia"
+          "Belorussia", "Republic of Belarus", "Respublika Belarus",
+          "Byelarossia", "Gudija", "Baltarusija", "Byelorus", "Belarutenia"
         ],
         "tier": "Sand"
       },
       {
         "canonical": "Belgium",
         "aliases": [
-          "Belgium/Belgie", "Belgium/facts", "België", "Belgique",
-          "Kingdom of Belgium", "Cockpit of Europe", "Beldjike", "Beljum",
-          "Royaume de Belgique", "Koninkrijk België", "Königreich Belgien",
-          "Kingdom of the Belgians", "Bélgica"
+          "Belgium/Belgie", "Belgium/facts", "België", "Belgien",
+          "Belgique", "Kingdom of Belgium", "Cockpit of Europe", "Belgia",
+          "Beldjike", "Beljum", "Royaume de Belgique", "Koninkrijk België",
+          "Königreich Belgien", "Kingdom of the Belgians"
         ],
         "tier": "Sand"
       },
@@ -1174,7 +1174,7 @@
       {
         "canonical": "Bulgaria",
         "aliases": [
-          "Bulgaristan", "Republic of Bulgaria", "Balgariya", "Bulgary",
+          "Bulgaristan", "Republic of Bulgaria", "Bulgarie", "Balgariya",
           "Burugaria"
         ],
         "tier": "Sand"
@@ -1192,11 +1192,11 @@
         "canonical": "Cyprus",
         "aliases": [
           "Kypros", "Country CYP", "Republic of Cyprus", "Kibris",
-          "Kıbrıs", "Cyprus goods", "Southern Cyprus",
-          "Greek Republic of Cyprus", "Greek Cyprus", "Cypriot Republic",
-          "Kıbrıs Cumhuriyeti", "Southern and Northern Cyprus",
-          "South Cyprus", "South Cyprus Greek Administration",
-          "Cyprus Greek Administration", "GCASC"
+          "Cyprus goods", "Southern Cyprus", "Greek Republic of Cyprus",
+          "Greek Cyprus", "Cypriot Republic", "Kıbrıs Cumhuriyeti",
+          "Southern and Northern Cyprus", "South Cyprus",
+          "South Cyprus Greek Administration", "Cyprus Greek Administration",
+          "GCASC"
         ],
         "tier": "Sand"
       },
@@ -1205,10 +1205,10 @@
         "aliases": [
           "Czech Republic", "Czech Republic/Communications", "Czech Rep.",
           "Cesko", "Bohemia-Moravia", "Česká republika", "ČR",
-          "Ceska Republic", "République Tchèque", "Tcheque Republic",
-          "CZR", "Chez republic", "Cehia", "Tschechien", "Csehország",
-          "República Checa", "Tcheque Republique", "Republic of Czechia",
-          "Republic Czech", "Czechomoravia", "Czech Country", "Checkia"
+          "République Tchèque", "Tcheque Republic", "CZR", "Chez republic",
+          "Cehia", "Tschechien", "Csehország", "República Checa",
+          "Tcheque Republique", "Republic of Czechia", "Republic Czech",
+          "Czechomoravia", "Czech Country", "Checkia"
         ],
         "tier": "Sand"
       },
@@ -1225,7 +1225,7 @@
         "canonical": "Estonia",
         "aliases": [
           "Eesti", "Republic of Estonia", "Eestimaa", "Igaunija", "Estija",
-          "Eesti Vabariik", "Estonian Republic"
+          "Estonie", "Eesti Vabariik", "Estonian Republic"
         ],
         "tier": "Sand"
       },
@@ -1334,8 +1334,8 @@
         "canonical": "Latvia",
         "aliases": [
           "Lettonia", "Lettland", "Latvijas Republika", "Republic of Latvia",
-          "Litavia", "Latvian Republic", "Latviyskaya Respublika", "Latveja",
-          "Second Latvian Republic"
+          "Litavia", "Lettonie", "Latvian Republic",
+          "Latviyskaya Respublika", "Latveja", "Second Latvian Republic"
         ],
         "tier": "Sand"
       },
@@ -1509,7 +1509,7 @@
       },
       {
         "canonical": "Slovenia",
-        "aliases": [ "Republika Slovenija" ],
+        "aliases": [ "Slovenie", "Republika Slovenija" ],
         "tier": "Sand"
       },
       {
@@ -1517,7 +1517,7 @@
         "aliases": [
           "Kingdom of Spain", "Espanya", "Reino de España",
           "Espainiako Erresuma", "Regne d'Espanha", "Kingdom of the Spains",
-          "Espańa", "Espainia", "Spanish Kingdom", "Espagna", "Spaniens",
+          "Espainia", "Spanish Kingdom", "Espagna", "Spaniens",
           "Reiaume d'Espanha"
         ],
         "tier": "Sand"
@@ -1552,7 +1552,7 @@
           "Republic of Turkey", "Türkiye Cumhuriyeti", "Turkiye", "Turquie",
           "Tuerkei", "Turkish State", "State of Turkey", "Dawla al-Turkiyya",
           "Türkiye Devleti", "Turkey Country", "Türkiye Respublikası",
-          "Turkia", "Dawlat at-Turk", "State of the Turks",
+          "Turquia", "Turkia", "Dawlat at-Turk", "State of the Turks",
           "Dawlat al-Atrāk"
         ],
         "tier": "Sand"
