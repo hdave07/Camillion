@@ -47,6 +47,33 @@ val answer : t -> string -> status * Yojson.Safe.t
 
     Errors are JSON objects of the form [{"error": "<message>"}]. *)
 
+type reply = {
+  status : status;
+  body : Yojson.Safe.t;  (** the JSON to send back, as in {!answer} *)
+  accepted : (string * string) option;
+      (** [Some (prompt_id, canonical answer)] when the answer matched within
+          the time limit, so the server can record it in an
+          {!Answer_store.t}; [None] otherwise. *)
+}
+
+val respond : t -> string -> reply
+(** [respond t body] is {!answer} plus which answer, if any, to record. *)
+
+val min_answers_to_retier : int
+(** How many accepted answers a prompt needs (20) before player counts change
+    its tiers. Below this, the counts are too few to say what is rare, so the
+    bank's tiers are kept. *)
+
+val retier : t -> Answer_store.t -> t
+(** [retier t store] sets each prompt's tiers from how often players gave each
+    answer, using {!Rarity}. The bank's own tiers are the starting estimate
+    (each tier assumed twice as common as the next rarer one), and the player
+    counts are blended on top, so an answer most players give becomes common
+    even if the bank called it rare. Prompts with fewer than
+    {!min_answers_to_retier} recorded answers keep the bank's tiers. Always
+    starts from the bank's tiers, so calling it again with a newer store
+    replaces earlier results instead of compounding them. *)
+
 val balloons_for_tier : Tier.t -> int
 (** Balloons added for a correct answer of each tier: 1 for [Sand] up to 6 for
     [Interstellar]. A placeholder until the team agrees on the final counts and

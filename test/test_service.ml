@@ -170,10 +170,122 @@ let answer_tests =
     status_only "empty body" "" Service.Bad_request;
   ]
 
+(* ---------- Tiers from players' answers ---------- *)
+
+(* Bank tiers Sand, Breeze, Updraft, JetStream, Interstellar, so the starting
+   weights are 32, 16, 8, 4 and 1 (total 61), shared over Rarity's 10
+   imaginary answers. *)
+let stars =
+  prompt "stars" "Name a star"
+    [
+      answer "Sun" [] Tier.Sand;
+      answer "Sirius" [] Tier.Breeze;
+      answer "Vega" [] Tier.Updraft;
+      answer "Rigel" [] Tier.JetStream;
+      answer "Polaris" [ "North Star" ] Tier.Interstellar;
+    ]
+
+let star_service = Service.create [ stars ]
+
+let polaris_times n =
+  List.fold_left
+    (fun s _ -> Answer_store.record s ~prompt_id:"stars" ~answer:"Polaris")
+    Answer_store.empty (List.init n Fun.id)
+
+(* The tier a service gives [text] for the stars prompt, answered in time. *)
+let tier_of service text =
+  let body =
+    Printf.sprintf {|{"prompt_id":"stars","text":"%s","elapsed_seconds":3}|}
+      text
+  in
+  match Api.answer_response_of_json (snd (Service.answer service body)) with
+  | Ok (Api.Matched { tier; _ }) -> Api.tier_to_string tier
+  | _ -> assert_failure ("expected a match for " ^ text)
+
+let tier_check name service text expected =
+  name >:: fun _ -> assert_equal ~printer:Fun.id expected (tier_of service text)
+
+(* 20 players all answered Polaris, the threshold. Blended counts: Polaris
+   20 + 10/61 = 20.16, Sun 320/61 = 5.25, Sirius 2.62, Vega 1.31,
+   Rigel 0.66. Ranked most to least common, the 5 answers sit at percentiles
+   0.1, 0.3, 0.5, 0.7 and 0.9: Sand, Breeze, Updraft, JetStream and
+   One in a Camillion. *)
+let retiered = Service.retier star_service (polaris_times 20)
+
+let retier_tests =
+  [
+    ( "threshold is 20" >:: fun _ ->
+      assert_equal 20 Service.min_answers_to_retier ~printer:string_of_int );
+    tier_check "no answers yet: bank tier kept" (Service.retier star_service Answer_store.empty)
+      "polaris" "interstellar";
+    tier_check "19 answers: still the bank tier"
+      (Service.retier star_service (polaris_times 19))
+      "polaris" "interstellar";
+    tier_check "everyone's answer becomes common" retiered "polaris" "sand";
+    tier_check "alias gets the same new tier" retiered "north star" "sand";
+    tier_check "next most common" retiered "sun" "breeze";
+    tier_check "middle" retiered "sirius" "updraft";
+    tier_check "fourth" retiered "vega" "jet_stream";
+    tier_check "least common" retiered "rigel" "one_in_a_camillion";
+    ( "new tier changes the score" >:: fun _ ->
+      assert_equal ~printer:Fun.id
+        {|{"result":"match","answer":"Polaris","tier":"sand","balloons":1,"miles":4}|}
+        (Yojson.Safe.to_string
+           (snd
+              (Service.answer retiered
+                 {|{"prompt_id":"stars","text":"Polaris","elapsed_seconds":3}|})))
+    );
+    tier_check "retiering twice does not compound"
+      (Service.retier retiered (polaris_times 20))
+      "polaris" "sand";
+    tier_check "always starts from the bank's tiers"
+      (Service.retier retiered Answer_store.empty)
+      "polaris" "interstellar";
+    tier_check "counts for another prompt don't matter"
+      (Service.retier star_service
+         (List.fold_left
+            (fun s _ -> Answer_store.record s ~prompt_id:"fruit" ~answer:"Apple")
+            Answer_store.empty (List.init 25 Fun.id)))
+      "polaris" "interstellar";
+  ]
+
+let show_accepted = function
+  | None -> "None"
+  | Some (p, a) -> Printf.sprintf "Some (%s, %s)" p a
+
+let accepted_check name body expected =
+  name >:: fun _ ->
+  assert_equal ~printer:show_accepted expected
+    (Service.respond star_service body).accepted
+
+let respond_tests =
+  [
+    accepted_check "match in time is recorded"
+      {|{"prompt_id":"stars","text":"vega","elapsed_seconds":3}|}
+      (Some ("stars", "Vega"));
+    accepted_check "alias is recorded as the canonical answer"
+      {|{"prompt_id":"stars","text":"north star","elapsed_seconds":3}|}
+      (Some ("stars", "Polaris"));
+    accepted_check "wrong answer is not recorded"
+      {|{"prompt_id":"stars","text":"mars","elapsed_seconds":3}|}
+      None;
+    accepted_check "late answer is not recorded"
+      {|{"prompt_id":"stars","text":"vega","elapsed_seconds":25}|}
+      None;
+    accepted_check "bad request is not recorded"
+      {|{"prompt_id":"stars","text":"vega"}|} None;
+    ( "respond and answer agree" >:: fun _ ->
+      let body = {|{"prompt_id":"stars","text":"sirius","elapsed_seconds":3}|} in
+      let r = Service.respond star_service body in
+      assert_equal (Service.answer star_service body) (r.status, r.body) );
+  ]
+
 let suite =
   "service"
   >::: [
          "setup" >::: setup_tests;
          "round" >::: round_tests;
          "answer" >::: answer_tests;
+         "retier" >::: retier_tests;
+         "respond" >::: respond_tests;
        ]
