@@ -59,6 +59,16 @@ let answer_form () =
   | Some form -> form
   | None -> failwith "missing #answer-form"
 
+let seed_form () =
+  match Dom_html.getElementById_coerce "seed-form" Dom_html.CoerceTo.form with
+  | Some form -> form
+  | None -> failwith "missing #seed-form"
+
+let seed_input () =
+  match Dom_html.getElementById_coerce "seed-input" Dom_html.CoerceTo.input with
+  | Some input -> input
+  | None -> failwith "missing #seed-input"
+
 let set_form_enabled enabled =
   (answer_input ())##.disabled := Js.bool (not enabled);
   match Dom_html.getElementById_coerce "submit" Dom_html.CoerceTo.button with
@@ -67,6 +77,59 @@ let set_form_enabled enabled =
 
 (* Seconds since the epoch, from the browser's clock. *)
 let now () = Js.to_float (new%js Js.date_now)##getTime /. 1000.
+
+(* Today's seed, the date as one number (20261204 for 4 Dec 2026). The browser
+   always sends its seed explicitly, so the seed shown at the end of a round is
+   exactly the one the server used, and any past day's round has its own seed. *)
+let daily_seed () =
+  let d = new%js Js.date_now in
+  (d##getFullYear * 10000) + ((d##getMonth + 1) * 100) + d##getDate
+
+(* Whether [y]-[m]-[d] is a real calendar date. *)
+let valid_date y m d =
+  let leap = (y mod 4 = 0 && y mod 100 <> 0) || y mod 400 = 0 in
+  let days =
+    match m with
+    | 2 -> if leap then 29 else 28
+    | 4 | 6 | 9 | 11 -> 30
+    | _ -> 31
+  in
+  y >= 2000 && m >= 1 && m <= 12 && d >= 1 && d <= days
+
+(* A seed typed by the player. Two kinds are accepted:
+   - a day, as 2026-12-03 or 20261203: it must be a real date that is today or
+     earlier, since a day that has not happened yet has no round to play;
+   - a challenge seed from a shared result, which is always nine digits (see
+     [fresh_seed]), so it can never be mistaken for a date.
+   Anything else is an [Error] with the message to show. *)
+let seed_of_text text =
+  let digits = Buffer.create 9 in
+  let valid = ref true in
+  String.iter
+    (fun c ->
+      match c with
+      | '0' .. '9' -> Buffer.add_char digits c
+      | '-' | '/' | ' ' -> ()
+      | _ -> valid := false)
+    text;
+  let digits = Buffer.contents digits in
+  let bad = Error "Type a date as YYYY-MM-DD, like 2026-12-03." in
+  if (not !valid) || digits = "" then bad
+  else
+    match String.length digits with
+    | 8 ->
+        let n = int_of_string digits in
+        let y = n / 10000 and m = n / 100 mod 100 and d = n mod 100 in
+        if not (valid_date y m d) then bad
+        else if n > daily_seed () then
+          Error "That day hasn't happened yet. Type today's date or an earlier one."
+        else Ok n
+    | 9 -> Ok (int_of_string digits)
+    | _ -> bad
+
+(* Heading for a round: today's is the daily one, any other seed shows itself. *)
+let seed_label seed =
+  if seed = daily_seed () then "Daily" else Printf.sprintf "Seed %d" seed
 
 (* ---------- Talking to the server ---------- *)
 
@@ -109,15 +172,10 @@ let parse_json content =
   | exception Yojson.Json_error msg ->
       Error ("The server sent something unexpected: " ^ msg)
 
-(* [seed] asks for a different round than today's daily one (the "New
-   challenge" button). The server picks the prompts from it with
-   [Engine.pick_prompts]. *)
-let load_round ?seed () =
-  let url =
-    match seed with
-    | None -> "/api/round"
-    | Some seed -> Printf.sprintf "/api/round?seed=%d" seed
-  in
+(* The round for [seed]: the same seed always gives the same prompts. Today's
+   daily round is the one whose seed is [daily_seed ()]. *)
+let load_round ~seed () =
+  let url = Printf.sprintf "/api/round?seed=%d" seed in
   let* response = request url in
   Lwt.return
     (Result.bind response (fun content ->
@@ -126,9 +184,10 @@ let load_round ?seed () =
                (fun (round : Api.round_response) -> round.prompts)
                (Api.round_response_of_json json))))
 
-let post_answer ~prompt_id ~text =
+let post_answer ~prompt_id ~text ~elapsed_seconds =
   let body =
-    Yojson.Safe.to_string (Api.answer_request_to_json { Api.prompt_id; text })
+    Yojson.Safe.to_string
+      (Api.answer_request_to_json { Api.prompt_id; text; elapsed_seconds })
   in
   let* response = request ~body "/api/answer" in
   Lwt.return
@@ -139,7 +198,8 @@ let post_answer ~prompt_id ~text =
 
 (* The camel changes vehicle as it climbs: a bunch of balloons, then a hot-air
    balloon, then a rocket. The cut-offs match the zones in [Present.zone_name]
-   (open sky to jet stream at 32 miles, space at 100). *)
+   (open sky to jet stream at 32 miles, space at 100). The scene shows one
+   lift-off at a time, so the miles here are those of the latest prompt. *)
 type stage =
   | Balloons
   | Hot_air
@@ -216,11 +276,13 @@ let scene_html =
   <div id="readout">0 miles</div>
 </section>|}
 
-let update_scene ~max_miles ~miles ~balloons =
-  (* How high the camel sits depends on the share of the round's best possible
-     total; the backdrop depends on absolute miles, so one very rare answer is
-     enough to leave the ground behind or reach space. *)
-  let fraction = Present.altitude_fraction ~max_miles miles in
+(* The most a single lift-off can climb: an Interstellar answer. The camel's
+   height is the share of this, so each prompt starts from the ground. *)
+let lift_max_miles = Scoring.miles_for_tier Tier.Interstellar
+
+(* The backdrop and the camel's height for a lift-off worth [miles]. *)
+let update_backdrop ~miles =
+  let fraction = Present.altitude_fraction ~max_miles:lift_max_miles miles in
   let level = Present.scene_level miles in
   set_style "scene" ("background:" ^ Present.sky_colour level);
   (* The rise itself is in CSS (--rise times --max-rise), so the scene scales
@@ -235,6 +297,11 @@ let update_scene ~max_miles ~miles ~balloons =
   set_style "dunes"
     (Printf.sprintf "opacity:%.2f;transform:translateY(%dpx)" ground
        (int_of_float ((1. -. ground) *. 120.)));
+  set_text "readout"
+    (Printf.sprintf "%d miles \u{00B7} %s" miles (Present.zone_name miles))
+
+(* What the camel rides: the vehicle for [miles] and [balloons] balloons. *)
+let update_vehicle ~miles ~balloons =
   let stage = stage_of_miles miles in
   if stage <> !shown_stage then (
     let src, alt = stage_sprite stage in
@@ -243,9 +310,21 @@ let update_scene ~max_miles ~miles ~balloons =
     set_class "scene" (stage_class stage);
     shown_stage := stage);
   set_html "balloons" (balloons_html ~fresh_from:!shown_balloons balloons);
-  shown_balloons := max 0 (min max_balloons_shown balloons);
-  set_text "readout"
-    (Printf.sprintf "%d miles \u{00B7} %s" miles (Present.zone_name miles))
+  shown_balloons := max 0 (min max_balloons_shown balloons)
+
+(* A lift-off worth [miles] miles and [balloons] balloons. *)
+let update_scene ~miles ~balloons =
+  update_backdrop ~miles;
+  update_vehicle ~miles ~balloons
+
+(* Between prompts the camel comes back down to the sand: first the sky and
+   the camel's height go back to the ground while the vehicle stays, then once
+   it has landed the balloons are swapped for the ground-level balloons again. *)
+let descend () =
+  update_backdrop ~miles:0;
+  let* () = Lwt_js.sleep 1.7 in
+  update_vehicle ~miles:0 ~balloons:0;
+  Lwt.return_unit
 
 (* Called when a new round's screen is built: the scene starts on the ground
    with the first stage and no balloons. *)
@@ -269,18 +348,13 @@ let legend_html =
            (Scoring.miles_for_tier tier))
        all_tiers)
 
-let start_screen_html =
+let start_screen_html () =
   {|<main class="card">
   <div class="hero" aria-hidden="true">
     <img class="cloud cloud-a" src="/static/img/cloud.svg" alt="" />
     <img class="cloud cloud-b" src="/static/img/cloud.svg" alt="" />
-    <div class="hero-balloons">
-      <img class="balloon" src="/static/img/balloon-red.svg" alt="" />
-      <img class="balloon" src="/static/img/balloon-gold.svg" alt="" />
-      <img class="balloon" src="/static/img/balloon-blue.svg" alt="" />
-    </div>
-    <img class="sprite hero-camel" src="/static/img/camel.svg" alt="" />
     <div class="dunes" id="hero-dunes"></div>
+    <img class="sprite hero-camel" src="/static/img/camel.svg" alt="" />
   </div>
   <h1>Camillion</h1>
   <p class="lede">The rarest valid answer wins. Answer each prompt before the
@@ -289,6 +363,18 @@ let start_screen_html =
   ^ legend_html
   ^ {|</ul>
   <button id="start" class="primary">Start today&rsquo;s round</button>
+  <form id="seed-form" class="seed-row" autocomplete="off">
+    <label for="seed-input">Play a past day or a seed</label>
+    <div class="seed-controls">
+      <input id="seed-input" type="text" inputmode="numeric"
+        placeholder="YYYY-MM-DD, e.g. 2026-12-03" />
+      <button id="seed-go" class="secondary" type="submit">Play seed</button>
+    </div>
+  </form>
+  <p class="hint">Type a date as YYYY-MM-DD (or 20261203) to play that day&rsquo;s
+  round. Today&rsquo;s is |} ^ string_of_int (daily_seed ())
+  ^ {|, and future days aren&rsquo;t available. You can also paste the
+  nine-digit seed from a shared challenge.</p>
   <p id="start-status" class="status" aria-live="polite"></p>
 </main>|}
 
@@ -365,9 +451,9 @@ let outcome_html ~answer ~balloons = function
 
 (* Sends one answer, offering a retry if the server cannot be reached. The
    seconds already taken stay fixed, so a failed request costs no time. *)
-let rec check_answer (prompt : Api.prompt_view) text =
+let rec check_answer (prompt : Api.prompt_view) text ~elapsed_seconds =
   show_feedback {|<p class="status">Checking&hellip;</p>|};
-  let* result = post_answer ~prompt_id:prompt.id ~text in
+  let* result = post_answer ~prompt_id:prompt.id ~text ~elapsed_seconds in
   match result with
   | Ok response -> Lwt.return response
   | Error message ->
@@ -377,7 +463,7 @@ let rec check_answer (prompt : Api.prompt_view) text =
              <button id="retry" class="primary">Try again</button>|}
            (escape message));
       let* _ = Lwt_js_events.click (by_id "retry") in
-      check_answer prompt text
+      check_answer prompt text ~elapsed_seconds
 
 (* What happened on one prompt, kept for the stats on the results screen. *)
 type record = {
@@ -387,22 +473,17 @@ type record = {
   gained : int;  (** balloons earned *)
 }
 
-(* Whether the round is today's shared one or a seeded "New challenge". *)
-type mode =
-  | Daily
-  | Challenge
-
-let mode_label = function Daily -> "Daily" | Challenge -> "New challenge"
-
-(* Plays the prompts one at a time. [balloons] is the total shown on the camel
-   and [records] the results so far, latest first. *)
-let rec play ~mode ~total ~max_miles ~balloons ~records round =
+(* Plays the prompts one at a time. Each prompt is its own lift-off: the camel
+   rises by that answer alone and comes back to the sand before the next
+   prompt, while the round's total still adds up in [round]. [records] are the
+   results so far, latest first. *)
+let rec play ~label ~total ~records round =
   match Engine.current_prompt round with
   | None -> Lwt.return (round, List.rev records)
   | Some (prompt : Api.prompt_view) -> (
       set_text "progress"
-        (Printf.sprintf "%s \u{00B7} %d/%d" (mode_label mode)
-           (List.length records + 1) total);
+        (Printf.sprintf "%s \u{00B7} %d/%d \u{00B7} %d mi" label
+           (List.length records + 1) total (Engine.altitude round));
       set_text "prompt" prompt.Api.text;
       show_feedback "";
       (answer_input ())##.value := Js.string "";
@@ -417,10 +498,12 @@ let rec play ~mode ~total ~max_miles ~balloons ~records round =
         match reply with
         | Out_of_time -> Lwt.return (Scoring.time_limit_seconds, None, "", 0)
         | Typed (text, elapsed) -> (
-            let* response = check_answer prompt text in
+            let* response = check_answer prompt text ~elapsed_seconds:elapsed in
             match response with
             | Api.Matched { answer; tier; balloons = gained; _ } ->
                 Lwt.return (elapsed, Some tier, answer, gained)
+            | Api.Timed_out ->
+                Lwt.return (Scoring.time_limit_seconds, None, "", 0)
             | Api.No_match ->
                 show_feedback
                   (Printf.sprintf
@@ -435,8 +518,12 @@ let rec play ~mode ~total ~max_miles ~balloons ~records round =
       match Engine.submit ~elapsed_seconds ~matched_tier round with
       | None -> Lwt.return (round, List.rev records)
       | Some (outcome, round) ->
-          let balloons = balloons + gained in
-          update_scene ~max_miles ~miles:(Engine.altitude round) ~balloons;
+          let lift_miles =
+            match matched_tier with
+            | Some tier -> Scoring.miles_for_tier tier
+            | None -> 0
+          in
+          update_scene ~miles:lift_miles ~balloons:gained;
           let next_label =
             if Engine.current_prompt round = None then "See results"
             else "Next prompt"
@@ -449,8 +536,14 @@ let rec play ~mode ~total ~max_miles ~balloons ~records round =
           let record =
             { outcome; answer; seconds = elapsed_seconds; gained }
           in
-          play ~mode ~total ~max_miles ~balloons ~records:(record :: records)
-            round)
+          (* Back to the sand for the next prompt; after the last one the camel
+             stays up for the results screen. *)
+          let* () =
+            if Engine.current_prompt round = None || lift_miles = 0 then
+              Lwt.return_unit
+            else descend ()
+          in
+          play ~label ~total ~records:(record :: records) round)
 
 (* ---------- Results: stats, share and what to do next ---------- *)
 
@@ -511,12 +604,19 @@ let stats_html records =
       {|</dl>|};
     ]
 
-let results_html ~altitude ~outcomes ~records =
+(* The text to copy: the usual share row, then the seed so a friend can play the
+   same round. *)
+let share_text ~seed ~altitude outcomes =
+  Present.share_text ~altitude outcomes ^ Printf.sprintf "\nSeed: %d" seed
+
+let results_html ~seed ~altitude ~outcomes ~records =
   Printf.sprintf
     {|<div class="results">
       <h2>Flight complete</h2>
       <p class="big">%d miles &middot; %s</p>%s
       <pre id="share">%s</pre>
+      <p class="hint">Seed <strong>%d</strong>: enter it on the start screen to
+      play this same round again, or send it to a friend.</p>
       <div class="actions">
         <button id="copy" class="secondary">Copy result</button>
         <button id="new-challenge" class="primary">New challenge</button>
@@ -527,7 +627,8 @@ let results_html ~altitude ~outcomes ~records =
     altitude
     (escape (Present.zone_name altitude))
     (stats_html records)
-    (escape (Present.share_text ~altitude outcomes))
+    (escape (share_text ~seed ~altitude outcomes))
+    seed
 
 (* Puts the share text on the clipboard and tells the player what happened. The
    clipboard is missing on pages that are not secure, and the browser may refuse
@@ -576,43 +677,61 @@ let results_choice share =
     ]
 
 (* A fresh seed for a "New challenge": a different round on every press. *)
-let fresh_seed () = int_of_float (Js.to_float Js.math##random *. 1e9)
+(* Always nine digits, so a challenge seed can't be confused with a date. *)
+let fresh_seed () =
+  100_000_000 + int_of_float (Js.to_float Js.math##random *. 899_999_999.)
 
-(* Waits for a click on Start, then loads today's round, showing any problem
-   and waiting for another click until the prompts arrive. *)
+(* Waits for the player to start a round, either today's (the Start button) or
+   one they type in (the seed box), then loads it. A problem is shown on the
+   start screen and the player can try again. *)
 let rec choose_round () =
-  let* _ = Lwt_js_events.click (by_id "start") in
-  set_text "start-status" "Loading the prompts\xe2\x80\xa6";
-  let* loaded = load_round () in
-  match loaded with
-  | Ok (_ :: _ as prompts) -> Lwt.return prompts
-  | Ok [] ->
-      set_text "start-status" "The server has no prompts yet.";
-      choose_round ()
+  let todays =
+    let* _ = Lwt_js_events.click (by_id "start") in
+    Lwt.return (Ok (daily_seed ()))
+  in
+  let typed =
+    let* event = Lwt_js_events.submit (seed_form ()) in
+    Dom.preventDefault event;
+    Lwt.return
+      (match seed_of_text (String.trim (Js.to_string (seed_input ())##.value)) with
+      | Ok seed -> Ok seed
+      | Error message -> Error message)
+  in
+  let* chosen = Lwt.pick [ todays; typed ] in
+  match chosen with
   | Error message ->
       set_text "start-status" message;
-      set_text "start" "Try again";
       choose_round ()
+  | Ok seed -> (
+      set_text "start-status" "Loading the prompts\xe2\x80\xa6";
+      let* loaded = load_round ~seed () in
+      match loaded with
+      | Ok (_ :: _ as prompts) -> Lwt.return (seed, prompts)
+      | Ok [] ->
+          set_text "start-status" "The server has no prompts yet.";
+          choose_round ()
+      | Error message ->
+          set_text "start-status" message;
+          choose_round ())
 
 let rec start_screen () =
-  set_html "app" start_screen_html;
-  let* prompts = choose_round () in
-  play_round ~mode:Daily prompts
+  set_html "app" (start_screen_html ());
+  let* seed, prompts = choose_round () in
+  play_round ~seed prompts
 
-and play_round ~mode prompts =
+and play_round ~seed prompts =
   let total = List.length prompts in
-  let max_miles = total * Scoring.miles_for_tier Tier.Interstellar in
   set_html "app" round_screen_html;
   reset_scene ();
-  update_scene ~max_miles ~miles:0 ~balloons:0;
+  update_scene ~miles:0 ~balloons:0;
   let* round, records =
-    play ~mode ~total ~max_miles ~balloons:0 ~records:[] (Engine.start prompts)
+    play ~label:(seed_label seed) ~total ~records:[] (Engine.start prompts)
   in
   let altitude = Engine.altitude round in
   let outcomes = List.map (fun r -> r.outcome) records in
   set_text "progress" "Round complete";
-  set_html "panel" (results_html ~altitude ~outcomes ~records);
-  after_results (Present.share_text ~altitude outcomes)
+  set_html "panel" (results_html ~seed ~altitude ~outcomes ~records);
+  after_results (share_text ~seed ~altitude outcomes)
 
 and after_results share =
   let* choice = results_choice share in
@@ -620,9 +739,10 @@ and after_results share =
   | Back_to_start -> start_screen ()
   | New_challenge -> (
       set_text "copy-note" "Loading a new challenge\xe2\x80\xa6";
-      let* loaded = load_round ~seed:(fresh_seed ()) () in
+      let seed = fresh_seed () in
+      let* loaded = load_round ~seed () in
       match loaded with
-      | Ok (_ :: _ as prompts) -> play_round ~mode:Challenge prompts
+      | Ok (_ :: _ as prompts) -> play_round ~seed prompts
       | Ok [] ->
           set_text "copy-note" "The server has no prompts yet.";
           after_results share

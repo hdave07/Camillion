@@ -14,6 +14,7 @@ type round_response = { prompts : prompt_view list }
 type answer_request = {
   prompt_id : string;
   text : string;
+  elapsed_seconds : float;
 }
 
 type answer_response =
@@ -24,21 +25,21 @@ type answer_response =
       miles : int;
     }
   | No_match
+  | Timed_out
 
-let tier_names =
-  [
-    (Tier.Sand, "sand");
-    (Tier.Breeze, "breeze");
-    (Tier.Updraft, "updraft");
-    (Tier.JetStream, "jet_stream");
-    (Tier.OneInACamillion, "one_in_a_camillion");
-    (Tier.Interstellar, "interstellar");
-  ]
+let all_tiers =
+  Tier.[ Sand; Breeze; Updraft; JetStream; OneInACamillion; Interstellar ]
 
-let tier_to_string t = List.assoc t tier_names
+(* A [match], so the compiler points here if a tier is ever added. *)
+let tier_to_string : Tier.t -> string = function
+  | Sand -> "sand"
+  | Breeze -> "breeze"
+  | Updraft -> "updraft"
+  | JetStream -> "jet_stream"
+  | OneInACamillion -> "one_in_a_camillion"
+  | Interstellar -> "interstellar"
 
-let tier_of_string s =
-  List.find_map (fun (t, name) -> if name = s then Some t else None) tier_names
+let tier_of_string s = List.find_opt (fun t -> tier_to_string t = s) all_tiers
 
 (* --- small helpers for reading JSON objects --- *)
 
@@ -62,6 +63,15 @@ let int_field name json =
   match v with
   | `Int i -> Ok i
   | _ -> Error ("field \"" ^ name ^ "\" must be an integer")
+
+(* JSON has one number type, so a whole number like [5] or [3] would arrive as
+   [`Int]. *)
+let number_field name json =
+  let* v = field name json in
+  match v with
+  | `Float f -> Ok f
+  | `Int i -> Ok (float_of_int i)
+  | _ -> Error ("field \"" ^ name ^ "\" must be a number")
 
 let rec all_ok = function
   | [] -> Ok []
@@ -102,12 +112,18 @@ let round_response_of_json json =
 (* --- POST /api/answer --- *)
 
 let answer_request_to_json (r : answer_request) =
-  `Assoc [ ("prompt_id", `String r.prompt_id); ("text", `String r.text) ]
+  `Assoc
+    [
+      ("prompt_id", `String r.prompt_id);
+      ("text", `String r.text);
+      ("elapsed_seconds", `Float r.elapsed_seconds);
+    ]
 
 let answer_request_of_json json =
   let* prompt_id = string_field "prompt_id" json in
   let* text = string_field "text" json in
-  Ok { prompt_id; text }
+  let* elapsed_seconds = number_field "elapsed_seconds" json in
+  Ok { prompt_id; text; elapsed_seconds }
 
 let answer_response_to_json = function
   | Matched { answer; tier; balloons; miles } ->
@@ -120,11 +136,13 @@ let answer_response_to_json = function
           ("miles", `Int miles);
         ]
   | No_match -> `Assoc [ ("result", `String "no_match") ]
+  | Timed_out -> `Assoc [ ("result", `String "timed_out") ]
 
 let answer_response_of_json json =
   let* result = string_field "result" json in
   match result with
   | "no_match" -> Ok No_match
+  | "timed_out" -> Ok Timed_out
   | "match" -> (
       let* answer = string_field "answer" json in
       let* tier_s = string_field "tier" json in
