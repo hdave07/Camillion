@@ -1,1 +1,1743 @@
-[]
+[
+  {
+    "id": "fruit",
+    "text": "Name a fruit",
+    "answers": [
+      {
+        "canonical": "Apple",
+        "aliases": [],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Banana",
+        "aliases": [],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Plum",
+        "aliases": [],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Peach",
+        "aliases": [],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Orange",
+        "aliases": [],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Strawberry",
+        "aliases": [],
+        "tier": "Breeze"
+      },
+      {
+        "canonical": "Blueberry",
+        "aliases": [],
+        "tier": "Breeze"
+      },
+      {
+        "canonical": "Cherry",
+        "aliases": [],
+        "tier": "Breeze"
+      },
+      {
+        "canonical": "Kiwi",
+        "aliases": [],
+        "tier": "Breeze"
+      },
+      {
+        "canonical": "Mango",
+        "aliases": [],
+        "tier": "Breeze"
+      },
+      {
+        "canonical": "Cantalope",
+        "aliases": [],
+        "tier": "Breeze"
+      },
+      {
+        "canonical": "Pomegranate",
+        "aliases": [],
+        "tier": "Updraft"
+      },
+      {
+        "canonical": "Lychee",
+        "aliases": [
+          "Litchi"
+        ],
+        "tier": "JetStream"
+      },
+      {
+        "canonical": "Jack Fruit",
+        "aliases": [],
+        "tier": "JetStream"
+      },
+      {
+        "canonical": "Persimmon",
+        "aliases": [],
+        "tier": "JetStream"
+      },
+      {
+        "canonical": "Rambutan",
+        "aliases": [],
+        "tier": "OneInACamillion"
+      },
+      {
+        "canonical": "Durian",
+        "aliases": [],
+        "tier": "Interstellar"
+      }
+    ]
+  },
+  {
+    "id": "cornell",
+    "text": "Name a building on Cornell's campus",
+    "answers": [
+      {
+        "canonical": "Olin Library",
+        "aliases": [
+          "Olin"
+        ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Willard Straight Hall",
+        "aliases": [
+          "Willard Straight",
+          "WSH"
+        ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "McGraw Tower",
+        "aliases": [
+          "McGraw",
+          "Clocktower",
+          "Clock Tower"
+        ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Uris Library",
+        "aliases": [
+          "Uris"
+        ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Duffield Hall",
+        "aliases": [
+          "Duffield"
+        ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Statler Hall",
+        "aliases": [
+          "Statler"
+        ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Gates Hall",
+        "aliases": [
+          "Gates"
+        ],
+        "tier": "Breeze"
+      },
+      {
+        "canonical": "Bailey Hall",
+        "aliases": [
+          "Bailey"
+        ],
+        "tier": "Breeze"
+      },
+      {
+        "canonical": "Barton Hall",
+        "aliases": [
+          "Barton"
+        ],
+        "tier": "Breeze"
+      },
+      {
+        "canonical": "Rhodes Hall",
+        "aliases": [
+          "Rhodes"
+        ],
+        "tier": "Breeze"
+      },
+      {
+        "canonical": "Klarman Hall",
+        "aliases": [
+          "Klarman"
+        ],
+        "tier": "Breeze"
+      },
+      {
+        "canonical": "Sage Hall",
+        "aliases": [
+          "Sage"
+        ],
+        "tier": "Breeze"
+      },
+      {
+        "canonical": "Mann Library",
+        "aliases": [
+          "Mann"
+        ],
+        "tier": "Breeze"
+      },
+      {
+        "canonical": "Goldwin Smith Hall",
+        "aliases": [
+          "Goldwin Smith"
+        ],
+        "tier": "Breeze"
+      },
+      {
+        "canonical": "Johnson Museum of Art",
+        "aliases": [
+          "Johnson Museum",
+          "Herbert F. Johnson Museum of Art"
+        ],
+        "tier": "Breeze"
+      },
+      {
+        "canonical": "Lynah Rink",
+        "aliases": [
+          "Lynah"
+        ],
+        "tier": "Breeze"
+      },
+      {
+        "canonical": "Schoellkopf Field",
+        "aliases": [
+          "Schoellkopf"
+        ],
+        "tier": "Breeze"
+      },
+      {
+        "canonical": "Day Hall",
+        "aliases": [],
+        "tier": "Updraft"
+      },
+      {
+        "canonical": "Ives Hall",
+        "aliases": [
+          "Ives"
+        ],
+        "tier": "Updraft"
+      },
+      {
+        "canonical": "Upson Hall",
+        "aliases": [
+          "Upson"
+        ],
+        "tier": "Updraft"
+      },
+      {
+        "canonical": "Phillips Hall",
+        "aliases": [
+          "Phillips"
+        ],
+        "tier": "Updraft"
+      },
+      {
+        "canonical": "Carpenter Hall",
+        "aliases": [
+          "Carpenter"
+        ],
+        "tier": "Updraft"
+      },
+      {
+        "canonical": "Baker Laboratory",
+        "aliases": [
+          "Baker Lab"
+        ],
+        "tier": "Updraft"
+      },
+      {
+        "canonical": "Physical Sciences Building",
+        "aliases": [
+          "PSB"
+        ],
+        "tier": "Updraft"
+      },
+      {
+        "canonical": "Malott Hall",
+        "aliases": [
+          "Malott"
+        ],
+        "tier": "Updraft"
+      },
+      {
+        "canonical": "Morrill Hall",
+        "aliases": [
+          "Morrill"
+        ],
+        "tier": "Updraft"
+      },
+      {
+        "canonical": "Sage Chapel",
+        "aliases": [],
+        "tier": "Updraft"
+      },
+      {
+        "canonical": "Robert Purcell Community Center",
+        "aliases": [
+          "Robert Purcell",
+          "RPCC"
+        ],
+        "tier": "Updraft"
+      },
+      {
+        "canonical": "Appel Commons",
+        "aliases": [
+          "Appel",
+          "North Star"
+        ],
+        "tier": "Updraft"
+      },
+      {
+        "canonical": "Anabel Taylor Hall",
+        "aliases": [
+          "Anabel Taylor",
+          "ATH"
+        ],
+        "tier": "JetStream"
+      },
+      {
+        "canonical": "Myron Taylor Hall",
+        "aliases": [
+          "Myron Taylor"
+        ],
+        "tier": "JetStream"
+      },
+      {
+        "canonical": "Lincoln Hall",
+        "aliases": [],
+        "tier": "JetStream"
+      },
+      {
+        "canonical": "Bradfield Hall",
+        "aliases": [
+          "Bradfield"
+        ],
+        "tier": "JetStream"
+      },
+      {
+        "canonical": "Kennedy Hall",
+        "aliases": [],
+        "tier": "JetStream"
+      },
+      {
+        "canonical": "Martha Van Rensselaer Hall",
+        "aliases": [
+          "MVR"
+        ],
+        "tier": "JetStream"
+      },
+      {
+        "canonical": "Hollister Hall",
+        "aliases": [
+          "Hollister"
+        ],
+        "tier": "JetStream"
+      },
+      {
+        "canonical": "Kimball Hall",
+        "aliases": [],
+        "tier": "JetStream"
+      },
+      {
+        "canonical": "Snee Hall",
+        "aliases": [],
+        "tier": "JetStream"
+      },
+      {
+        "canonical": "Weill Hall",
+        "aliases": [],
+        "tier": "JetStream"
+      },
+      {
+        "canonical": "Teagle Hall",
+        "aliases": [
+          "Teagle"
+        ],
+        "tier": "JetStream"
+      },
+      {
+        "canonical": "Balch Hall",
+        "aliases": [
+          "Balch"
+        ],
+        "tier": "JetStream"
+      },
+      {
+        "canonical": "Risley Hall",
+        "aliases": [
+          "Risley"
+        ],
+        "tier": "JetStream"
+      },
+      {
+        "canonical": "Clara Dickson Hall",
+        "aliases": [
+          "Dickson"
+        ],
+        "tier": "JetStream"
+      },
+      {
+        "canonical": "Mary Donlon Hall",
+        "aliases": [
+          "Donlon"
+        ],
+        "tier": "JetStream"
+      },
+      {
+        "canonical": "White Hall",
+        "aliases": [],
+        "tier": "JetStream"
+      },
+      {
+        "canonical": "McGraw Hall",
+        "aliases": [],
+        "tier": "JetStream"
+      },
+      {
+        "canonical": "Rand Hall",
+        "aliases": [],
+        "tier": "OneInACamillion"
+      },
+      {
+        "canonical": "Tjaden Hall",
+        "aliases": [
+          "Tjaden"
+        ],
+        "tier": "OneInACamillion"
+      },
+      {
+        "canonical": "Sibley Hall",
+        "aliases": [
+          "Sibley"
+        ],
+        "tier": "OneInACamillion"
+      },
+      {
+        "canonical": "Milstein Hall",
+        "aliases": [
+          "Milstein"
+        ],
+        "tier": "OneInACamillion"
+      },
+      {
+        "canonical": "Stimson Hall",
+        "aliases": [
+          "Stimson"
+        ],
+        "tier": "OneInACamillion"
+      },
+      {
+        "canonical": "Rockefeller Hall",
+        "aliases": [],
+        "tier": "OneInACamillion"
+      },
+      {
+        "canonical": "Clark Hall",
+        "aliases": [],
+        "tier": "OneInACamillion"
+      },
+      {
+        "canonical": "Comstock Hall",
+        "aliases": [
+          "Comstock"
+        ],
+        "tier": "OneInACamillion"
+      },
+      {
+        "canonical": "Warren Hall",
+        "aliases": [],
+        "tier": "OneInACamillion"
+      },
+      {
+        "canonical": "Fernow Hall",
+        "aliases": [
+          "Fernow"
+        ],
+        "tier": "OneInACamillion"
+      },
+      {
+        "canonical": "Stocking Hall",
+        "aliases": [],
+        "tier": "OneInACamillion"
+      },
+      {
+        "canonical": "Caldwell Hall",
+        "aliases": [
+          "Caldwell"
+        ],
+        "tier": "OneInACamillion"
+      },
+      {
+        "canonical": "Uris Hall",
+        "aliases": [],
+        "tier": "OneInACamillion"
+      },
+      {
+        "canonical": "Thurston Hall",
+        "aliases": [],
+        "tier": "OneInACamillion"
+      },
+      {
+        "canonical": "Fuertes Observatory",
+        "aliases": [
+          "Fuertes"
+        ],
+        "tier": "Interstellar"
+      }
+    ]
+  },
+  {
+    "id": "disney",
+    "text": "Name a Disney animated movie",
+    "answers": [
+      {
+        "canonical": "Frozen",
+        "aliases": [],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "The Lion King",
+        "aliases": [],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Aladdin",
+        "aliases": [],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Moana",
+        "aliases": [],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Beauty and the Beast",
+        "aliases": [],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "The Little Mermaid",
+        "aliases": [],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Cinderella",
+        "aliases": [],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Snow White and the Seven Dwarfs",
+        "aliases": [
+          "Snow White"
+        ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Tangled",
+        "aliases": [],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Encanto",
+        "aliases": [],
+        "tier": "Breeze"
+      },
+      {
+        "canonical": "Zootopia",
+        "aliases": [
+          "Zootropolis"
+        ],
+        "tier": "Breeze"
+      },
+      {
+        "canonical": "Mulan",
+        "aliases": [],
+        "tier": "Breeze"
+      },
+      {
+        "canonical": "Frozen II",
+        "aliases": [
+          "Frozen 2"
+        ],
+        "tier": "Breeze"
+      },
+      {
+        "canonical": "Pocahontas",
+        "aliases": [],
+        "tier": "Breeze"
+      },
+      {
+        "canonical": "Bambi",
+        "aliases": [],
+        "tier": "Breeze"
+      },
+      {
+        "canonical": "Dumbo",
+        "aliases": [],
+        "tier": "Breeze"
+      },
+      {
+        "canonical": "Peter Pan",
+        "aliases": [],
+        "tier": "Breeze"
+      },
+      {
+        "canonical": "Lilo & Stitch",
+        "aliases": [],
+        "tier": "Breeze"
+      },
+      {
+        "canonical": "Big Hero 6",
+        "aliases": [
+          "Big Hero Six"
+        ],
+        "tier": "Breeze"
+      },
+      {
+        "canonical": "Wreck-It Ralph",
+        "aliases": [],
+        "tier": "Breeze"
+      },
+      {
+        "canonical": "Sleeping Beauty",
+        "aliases": [],
+        "tier": "Breeze"
+      },
+      {
+        "canonical": "Pinocchio",
+        "aliases": [],
+        "tier": "Breeze"
+      },
+      {
+        "canonical": "The Jungle Book",
+        "aliases": [],
+        "tier": "Breeze"
+      },
+      {
+        "canonical": "Alice in Wonderland",
+        "aliases": [],
+        "tier": "Breeze"
+      },
+      {
+        "canonical": "Hercules",
+        "aliases": [],
+        "tier": "Updraft"
+      },
+      {
+        "canonical": "Tarzan",
+        "aliases": [],
+        "tier": "Updraft"
+      },
+      {
+        "canonical": "The Princess and the Frog",
+        "aliases": [],
+        "tier": "Updraft"
+      },
+      {
+        "canonical": "Ralph Breaks the Internet",
+        "aliases": [
+          "Wreck-It Ralph 2"
+        ],
+        "tier": "Updraft"
+      },
+      {
+        "canonical": "One Hundred and One Dalmatians",
+        "aliases": [
+          "101 Dalmatians"
+        ],
+        "tier": "Updraft"
+      },
+      {
+        "canonical": "Lady and the Tramp",
+        "aliases": [],
+        "tier": "Updraft"
+      },
+      {
+        "canonical": "Robin Hood",
+        "aliases": [],
+        "tier": "Updraft"
+      },
+      {
+        "canonical": "The Aristocats",
+        "aliases": [],
+        "tier": "Updraft"
+      },
+      {
+        "canonical": "Bolt",
+        "aliases": [],
+        "tier": "Updraft"
+      },
+      {
+        "canonical": "Raya and the Last Dragon",
+        "aliases": [
+          "Raya"
+        ],
+        "tier": "Updraft"
+      },
+      {
+        "canonical": "Wish",
+        "aliases": [],
+        "tier": "Updraft"
+      },
+      {
+        "canonical": "Fantasia",
+        "aliases": [],
+        "tier": "Updraft"
+      },
+      {
+        "canonical": "The Hunchback of Notre Dame",
+        "aliases": [],
+        "tier": "Updraft"
+      },
+      {
+        "canonical": "The Emperor's New Groove",
+        "aliases": [],
+        "tier": "JetStream"
+      },
+      {
+        "canonical": "Atlantis: The Lost Empire",
+        "aliases": [
+          "Atlantis"
+        ],
+        "tier": "JetStream"
+      },
+      {
+        "canonical": "Brother Bear",
+        "aliases": [],
+        "tier": "JetStream"
+      },
+      {
+        "canonical": "Meet the Robinsons",
+        "aliases": [],
+        "tier": "JetStream"
+      },
+      {
+        "canonical": "The Rescuers",
+        "aliases": [],
+        "tier": "JetStream"
+      },
+      {
+        "canonical": "The Fox and the Hound",
+        "aliases": [],
+        "tier": "JetStream"
+      },
+      {
+        "canonical": "Oliver & Company",
+        "aliases": [],
+        "tier": "JetStream"
+      },
+      {
+        "canonical": "Strange World",
+        "aliases": [],
+        "tier": "JetStream"
+      },
+      {
+        "canonical": "Moana 2",
+        "aliases": [
+          "Moana II"
+        ],
+        "tier": "JetStream"
+      },
+      {
+        "canonical": "The Many Adventures of Winnie the Pooh",
+        "aliases": [
+          "Winnie the Pooh"
+        ],
+        "tier": "JetStream"
+      },
+      {
+        "canonical": "The Sword in the Stone",
+        "aliases": [],
+        "tier": "JetStream"
+      },
+      {
+        "canonical": "Treasure Planet",
+        "aliases": [],
+        "tier": "OneInACamillion"
+      },
+      {
+        "canonical": "Chicken Little",
+        "aliases": [],
+        "tier": "OneInACamillion"
+      },
+      {
+        "canonical": "Home on the Range",
+        "aliases": [],
+        "tier": "OneInACamillion"
+      },
+      {
+        "canonical": "Dinosaur",
+        "aliases": [],
+        "tier": "OneInACamillion"
+      },
+      {
+        "canonical": "The Great Mouse Detective",
+        "aliases": [],
+        "tier": "OneInACamillion"
+      },
+      {
+        "canonical": "The Black Cauldron",
+        "aliases": [],
+        "tier": "OneInACamillion"
+      },
+      {
+        "canonical": "Fantasia 2000",
+        "aliases": [],
+        "tier": "OneInACamillion"
+      },
+      {
+        "canonical": "The Rescuers Down Under",
+        "aliases": [],
+        "tier": "OneInACamillion"
+      },
+      {
+        "canonical": "The Three Caballeros",
+        "aliases": [],
+        "tier": "OneInACamillion"
+      },
+      {
+        "canonical": "Saludos Amigos",
+        "aliases": [],
+        "tier": "OneInACamillion"
+      },
+      {
+        "canonical": "Make Mine Music",
+        "aliases": [],
+        "tier": "OneInACamillion"
+      },
+      {
+        "canonical": "Fun and Fancy Free",
+        "aliases": [],
+        "tier": "OneInACamillion"
+      },
+      {
+        "canonical": "Melody Time",
+        "aliases": [],
+        "tier": "OneInACamillion"
+      },
+      {
+        "canonical": "The Adventures of Ichabod and Mr. Toad",
+        "aliases": [
+          "Ichabod and Mr. Toad"
+        ],
+        "tier": "Interstellar"
+      }
+    ]
+  },
+  {
+    "id": "programming-languages",
+    "text": "Name a programming language",
+    "answers": [
+      {
+        "canonical": "Python",
+        "aliases": [],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Java",
+        "aliases": [],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "JavaScript",
+        "aliases": [
+          "JS"
+        ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "C",
+        "aliases": [],
+        "tier": "Breeze"
+      },
+      {
+        "canonical": "C++",
+        "aliases": [
+          "CPP"
+        ],
+        "tier": "Breeze"
+      },
+      {
+        "canonical": "Ruby",
+        "aliases": [],
+        "tier": "Breeze"
+      },
+      {
+        "canonical": "Swift",
+        "aliases": [],
+        "tier": "Updraft"
+      },
+      {
+        "canonical": "Kotlin",
+        "aliases": [],
+        "tier": "Updraft"
+      },
+      {
+        "canonical": "Haskell",
+        "aliases": [],
+        "tier": "JetStream"
+      },
+      {
+        "canonical": "OCaml",
+        "aliases": [],
+        "tier": "JetStream"
+      },
+      {
+        "canonical": "Erlang",
+        "aliases": [],
+        "tier": "OneInACamillion"
+      },
+      {
+        "canonical": "Rust",
+        "aliases": [],
+        "tier": "Interstellar"
+      },
+      {
+        "canonical": "C#",
+        "aliases": [
+          "C Sharp"
+        ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "PHP",
+        "aliases": [],
+        "tier": "Breeze"
+      },
+      {
+        "canonical": "Go",
+        "aliases": [
+          "Golang"
+        ],
+        "tier": "Breeze"
+      }
+    ]
+  },
+  {
+    "id": "dog-breeds",
+    "text": "Name a dog breed",
+    "answers": [
+      {
+        "canonical": "Labrador Retriever",
+        "aliases": [
+          "Lab"
+        ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Golden Retriever",
+        "aliases": [
+          "Golden"
+        ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "German Shepherd",
+        "aliases": [],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Poodle",
+        "aliases": [],
+        "tier": "Breeze"
+      },
+      {
+        "canonical": "Beagle",
+        "aliases": [],
+        "tier": "Breeze"
+      },
+      {
+        "canonical": "Dachshund",
+        "aliases": [
+          "Wiener dog"
+        ],
+        "tier": "Breeze"
+      },
+      {
+        "canonical": "Shiba Inu",
+        "aliases": [
+          "Shiba"
+        ],
+        "tier": "Updraft"
+      },
+      {
+        "canonical": "Border Collie",
+        "aliases": [],
+        "tier": "Updraft"
+      },
+      {
+        "canonical": "Weimaraner",
+        "aliases": [],
+        "tier": "JetStream"
+      },
+      {
+        "canonical": "Basenji",
+        "aliases": [],
+        "tier": "JetStream"
+      },
+      {
+        "canonical": "Azawakh",
+        "aliases": [],
+        "tier": "OneInACamillion"
+      },
+      {
+        "canonical": "Norwegian Lundehund",
+        "aliases": [
+          "Lundehund"
+        ],
+        "tier": "Interstellar"
+      },
+      {
+        "canonical": "Bulldog",
+        "aliases": [
+          "English Bulldog"
+        ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Pug",
+        "aliases": [],
+        "tier": "Breeze"
+      },
+      {
+        "canonical": "French Bulldog",
+        "aliases": [
+          "Frenchie"
+        ],
+        "tier": "Breeze"
+      }
+    ]
+  },
+  {
+    "id": "musical-instruments",
+    "text": "Name a musical instrument",
+    "answers": [
+      {
+        "canonical": "Piano",
+        "aliases": [],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Guitar",
+        "aliases": [],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Drums",
+        "aliases": [
+          "Drum kit"
+        ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Violin",
+        "aliases": [],
+        "tier": "Breeze"
+      },
+      {
+        "canonical": "Flute",
+        "aliases": [],
+        "tier": "Breeze"
+      },
+      {
+        "canonical": "Trumpet",
+        "aliases": [],
+        "tier": "Breeze"
+      },
+      {
+        "canonical": "Cello",
+        "aliases": [],
+        "tier": "Updraft"
+      },
+      {
+        "canonical": "Harp",
+        "aliases": [],
+        "tier": "Updraft"
+      },
+      {
+        "canonical": "Oboe",
+        "aliases": [],
+        "tier": "JetStream"
+      },
+      {
+        "canonical": "Bassoon",
+        "aliases": [],
+        "tier": "JetStream"
+      },
+      {
+        "canonical": "Theremin",
+        "aliases": [],
+        "tier": "OneInACamillion"
+      },
+      {
+        "canonical": "Hurdy-gurdy",
+        "aliases": [
+          "Hurdy gurdy"
+        ],
+        "tier": "Interstellar"
+      },
+      {
+        "canonical": "Saxophone",
+        "aliases": [
+          "Sax"
+        ],
+        "tier": "Breeze"
+      },
+      {
+        "canonical": "Clarinet",
+        "aliases": [],
+        "tier": "Updraft"
+      },
+      {
+        "canonical": "Trombone",
+        "aliases": [],
+        "tier": "Updraft"
+      }
+    ]
+  },
+  {
+    "id": "board-games",
+    "text": "Name a board game",
+    "answers": [
+      {
+        "canonical": "Chess",
+        "aliases": [],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Monopoly",
+        "aliases": [],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Scrabble",
+        "aliases": [],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Clue",
+        "aliases": [
+          "Cluedo"
+        ],
+        "tier": "Breeze"
+      },
+      {
+        "canonical": "Risk",
+        "aliases": [],
+        "tier": "Breeze"
+      },
+      {
+        "canonical": "Catan",
+        "aliases": [
+          "The Settlers of Catan"
+        ],
+        "tier": "Breeze"
+      },
+      {
+        "canonical": "Carcassonne",
+        "aliases": [],
+        "tier": "Updraft"
+      },
+      {
+        "canonical": "Azul",
+        "aliases": [],
+        "tier": "Updraft"
+      },
+      {
+        "canonical": "Ticket to Ride",
+        "aliases": [],
+        "tier": "JetStream"
+      },
+      {
+        "canonical": "Terraforming Mars",
+        "aliases": [],
+        "tier": "JetStream"
+      },
+      {
+        "canonical": "Patchwork",
+        "aliases": [],
+        "tier": "OneInACamillion"
+      },
+      {
+        "canonical": "The Crew",
+        "aliases": [
+          "The Crew: The Quest for Planet Nine"
+        ],
+        "tier": "Interstellar"
+      },
+      {
+        "canonical": "Checkers",
+        "aliases": [
+          "Draughts"
+        ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Battleship",
+        "aliases": [],
+        "tier": "Breeze"
+      },
+      {
+        "canonical": "Codenames",
+        "aliases": [],
+        "tier": "Updraft"
+      }
+    ]
+  },
+  {
+    "id": "flowers",
+    "text": "Name a flower",
+    "answers": [
+      {
+        "canonical": "Rose",
+        "aliases": [],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Tulip",
+        "aliases": [],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Sunflower",
+        "aliases": [],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Daisy",
+        "aliases": [],
+        "tier": "Breeze"
+      },
+      {
+        "canonical": "Daffodil",
+        "aliases": [],
+        "tier": "Breeze"
+      },
+      {
+        "canonical": "Orchid",
+        "aliases": [],
+        "tier": "Breeze"
+      },
+      {
+        "canonical": "Peony",
+        "aliases": [],
+        "tier": "Updraft"
+      },
+      {
+        "canonical": "Iris",
+        "aliases": [],
+        "tier": "Updraft"
+      },
+      {
+        "canonical": "Foxglove",
+        "aliases": [],
+        "tier": "JetStream"
+      },
+      {
+        "canonical": "Anemone",
+        "aliases": [],
+        "tier": "JetStream"
+      },
+      {
+        "canonical": "Protea",
+        "aliases": [],
+        "tier": "OneInACamillion"
+      },
+      {
+        "canonical": "Corpse flower",
+        "aliases": [
+          "Titan arum"
+        ],
+        "tier": "Interstellar"
+      },
+      {
+        "canonical": "Lily",
+        "aliases": [],
+        "tier": "Breeze"
+      },
+      {
+        "canonical": "Carnation",
+        "aliases": [],
+        "tier": "Updraft"
+      },
+      {
+        "canonical": "Chrysanthemum",
+        "aliases": [
+          "Mum"
+        ],
+        "tier": "Updraft"
+      }
+    ]
+  },
+  {
+    "id": "breakfast-foods",
+    "text": "Name a food commonly eaten for breakfast",
+    "answers": [
+      {
+        "canonical": "Eggs",
+        "aliases": [],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Omelete",
+        "aliases": [],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Pancakes",
+        "aliases": [
+          "Flapjacks"
+        ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Cereal",
+        "aliases": [
+          "Cornflakes"
+        ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Toast",
+        "aliases": [],
+        "tier": "Breeze"
+      },
+      {
+        "canonical": "Oatmeal",
+        "aliases": [],
+        "tier": "Breeze"
+      },
+      {
+        "canonical": "Porridge",
+        "aliases": [],
+        "tier": "Breeze"
+      },
+      {
+        "canonical": "Waffles",
+        "aliases": [],
+        "tier": "Breeze"
+      },
+      {
+        "canonical": "Bagel",
+        "aliases": [],
+        "tier": "Updraft"
+      },
+      {
+        "canonical": "Yogurt",
+        "aliases": [],
+        "tier": "Updraft"
+      },
+      {
+        "canonical": "Shakshuka",
+        "aliases": [],
+        "tier": "JetStream"
+      },
+      {
+        "canonical": "Congee",
+        "aliases": [],
+        "tier": "JetStream"
+      },
+      {
+        "canonical": "Arepa",
+        "aliases": [],
+        "tier": "OneInACamillion"
+      },
+      {
+        "canonical": "Kedgeree",
+        "aliases": [],
+        "tier": "Interstellar"
+      },
+      {
+        "canonical": "Breakfast burrito",
+        "aliases": [],
+        "tier": "Breeze"
+      }
+    ]
+  },
+  {
+    "id": "world-capitals",
+    "text": "Name a national capital city",
+    "answers": [
+      {
+        "canonical": "London",
+        "aliases": [],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Washington DC",
+        "aliases": [
+          "DC"
+        ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Paris",
+        "aliases": [],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Tokyo",
+        "aliases": [],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Rome",
+        "aliases": [
+          "Roma"
+        ],
+        "tier": "Breeze"
+      },
+      {
+        "canonical": "New Dehli",
+        "aliases": [],
+        "tier": "Breeze"
+      },
+      {
+        "canonical": "Ottawa",
+        "aliases": [],
+        "tier": "Breeze"
+      },
+      {
+        "canonical": "Cairo",
+        "aliases": [],
+        "tier": "Breeze"
+      },
+      {
+        "canonical": "Hanoi",
+        "aliases": [],
+        "tier": "Updraft"
+      },
+      {
+        "canonical": "Ankara",
+        "aliases": [],
+        "tier": "Updraft"
+      },
+      {
+        "canonical": "Tblisi",
+        "aliases": [],
+        "tier": "Updraft"
+      },
+      {
+        "canonical": "Nairobi",
+        "aliases": [],
+        "tier": "Updraft"
+      },
+      {
+        "canonical": "Ljubljana",
+        "aliases": [],
+        "tier": "JetStream"
+      },
+      {
+        "canonical": "Reykjavik",
+        "aliases": [
+          "Reykjavík"
+        ],
+        "tier": "JetStream"
+      },
+      {
+        "canonical": "N'Djamena",
+        "aliases": [],
+        "tier": "OneInACamillion"
+      },
+      {
+        "canonical": "Palikir",
+        "aliases": [],
+        "tier": "Interstellar"
+      }
+    ]
+  },
+  {
+    "id": "sea-animals",
+    "text": "Name an animal that lives in the ocean",
+    "answers": [
+      {
+        "canonical": "Dolphin",
+        "aliases": [],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Shark",
+        "aliases": [],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Whale",
+        "aliases": [],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Octopus",
+        "aliases": [
+          "octopi"
+        ],
+        "tier": "Breeze"
+      },
+      {
+        "canonical": "Sea turtle",
+        "aliases": [
+          "turtle"
+        ],
+        "tier": "Breeze"
+      },
+      {
+        "canonical": "Jellyfish",
+        "aliases": [],
+        "tier": "Breeze"
+      },
+      {
+        "canonical": "Manta ray",
+        "aliases": [
+          "Manta",
+          "Ray"
+        ],
+        "tier": "Updraft"
+      },
+      {
+        "canonical": "Seahorse",
+        "aliases": [],
+        "tier": "Updraft"
+      },
+      {
+        "canonical": "Nudibranch",
+        "aliases": [],
+        "tier": "JetStream"
+      },
+      {
+        "canonical": "Mantis shrimp",
+        "aliases": [],
+        "tier": "JetStream"
+      },
+      {
+        "canonical": "Dumbo octopus",
+        "aliases": [],
+        "tier": "OneInACamillion"
+      },
+      {
+        "canonical": "Leafy seadragon",
+        "aliases": [],
+        "tier": "Interstellar"
+      },
+      {
+        "canonical": "Seal",
+        "aliases": [],
+        "tier": "Breeze"
+      },
+      {
+        "canonical": "Sea otter",
+        "aliases": [],
+        "tier": "Updraft"
+      },
+      {
+        "canonical": "Clownfish",
+        "aliases": [],
+        "tier": "Updraft"
+      }
+    ]
+  },
+  {
+    "id": "superheroes",
+    "text": "Name a superhero",
+    "answers": [
+      {
+        "canonical": "Spider-Man",
+        "aliases": [
+          "Spiderman",
+          "Peter Parker"
+        ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Batman",
+        "aliases": [
+          "Bruce Wayne"
+        ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Superman",
+        "aliases": [
+          "Clark Kent"
+        ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Wonder Woman",
+        "aliases": [],
+        "tier": "Breeze"
+      },
+      {
+        "canonical": "Iron Man",
+        "aliases": [
+          "Tony Stark"
+        ],
+        "tier": "Breeze"
+      },
+      {
+        "canonical": "Captain America",
+        "aliases": [
+          "Chris Evans"
+        ],
+        "tier": "Breeze"
+      },
+      {
+        "canonical": "Black Panther",
+        "aliases": [],
+        "tier": "Updraft"
+      },
+      {
+        "canonical": "The Flash",
+        "aliases": [
+          "Flash",
+          "Barry Allen"
+        ],
+        "tier": "Updraft"
+      },
+      {
+        "canonical": "Daredevil",
+        "aliases": [],
+        "tier": "JetStream"
+      },
+      {
+        "canonical": "Moon Knight",
+        "aliases": [],
+        "tier": "JetStream"
+      },
+      {
+        "canonical": "Squirrel Girl",
+        "aliases": [],
+        "tier": "OneInACamillion"
+      },
+      {
+        "canonical": "The Question",
+        "aliases": [],
+        "tier": "Interstellar"
+      },
+      {
+        "canonical": "Thor",
+        "aliases": [],
+        "tier": "Breeze"
+      },
+      {
+        "canonical": "Hulk",
+        "aliases": [
+          "The Hulk"
+        ],
+        "tier": "Breeze"
+      },
+      {
+        "canonical": "Green Lantern",
+        "aliases": [],
+        "tier": "Updraft"
+      }
+    ]
+  },
+  {
+    "id": "landmarks",
+    "text": "Name a famous world landmark",
+    "answers": [
+      {
+        "canonical": "Eiffel Tower",
+        "aliases": [
+          "Le tour d'eiffel"
+        ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Great Wall of China",
+        "aliases": [
+          "Great Wall"
+        ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Statue of Liberty",
+        "aliases": [
+          "Lady Liberty"
+        ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Colosseum",
+        "aliases": [
+          "The Colosseum"
+        ],
+        "tier": "Breeze"
+      },
+      {
+        "canonical": "Taj Mahal",
+        "aliases": [],
+        "tier": "Breeze"
+      },
+      {
+        "canonical": "Machu Picchu",
+        "aliases": [],
+        "tier": "Breeze"
+      },
+      {
+        "canonical": "Petra",
+        "aliases": [],
+        "tier": "Updraft"
+      },
+      {
+        "canonical": "Angkor Wat",
+        "aliases": [],
+        "tier": "Updraft"
+      },
+      {
+        "canonical": "Moai",
+        "aliases": [
+          "Easter Island statues"
+        ],
+        "tier": "JetStream"
+      },
+      {
+        "canonical": "Hagia Sophia",
+        "aliases": [],
+        "tier": "JetStream"
+      },
+      {
+        "canonical": "Derinkuyu Underground City",
+        "aliases": [
+          "Derinkuyu"
+        ],
+        "tier": "OneInACamillion"
+      },
+      {
+        "canonical": "Chand Baori",
+        "aliases": [],
+        "tier": "Interstellar"
+      },
+      {
+        "canonical": "Big Ben",
+        "aliases": [],
+        "tier": "Breeze"
+      },
+      {
+        "canonical": "Pyramids of Giza",
+        "aliases": [
+          "Great Pyramids"
+        ],
+        "tier": "Updraft"
+      },
+      {
+        "canonical": "Sydney Opera House",
+        "aliases": [],
+        "tier": "Updraft"
+      }
+    ]
+  }
+]

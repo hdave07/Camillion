@@ -1,3 +1,4 @@
 (test
  (name main)
- (libraries camillion scraper ounit2))
+ (libraries camillion scraper ounit2)
+ (deps ../data/bank/handwritten.json ../data/bank/scraped.json))
