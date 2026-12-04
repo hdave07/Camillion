@@ -908,9 +908,7 @@
       },
       {
         "canonical": "C#",
-        "aliases": [
-          "C Sharp"
-        ],
+        "aliases": [],
         "tier": "Sand"
       },
       {
@@ -1085,9 +1083,7 @@
       },
       {
         "canonical": "Hurdy-gurdy",
-        "aliases": [
-          "Hurdy gurdy"
-        ],
+        "aliases": [],
         "tier": "Interstellar"
       },
       {
@@ -1443,9 +1439,7 @@
       },
       {
         "canonical": "Reykjavik",
-        "aliases": [
-          "Reykjavík"
-        ],
+        "aliases": [],
         "tier": "JetStream"
       },
       {
@@ -1601,7 +1595,6 @@
       {
         "canonical": "The Flash",
         "aliases": [
-          "Flash",
           "Barry Allen"
         ],
         "tier": "Updraft"
@@ -1633,9 +1626,7 @@
       },
       {
         "canonical": "Hulk",
-        "aliases": [
-          "The Hulk"
-        ],
+        "aliases": [],
         "tier": "Breeze"
       },
       {
@@ -1672,9 +1663,7 @@
       },
       {
         "canonical": "Colosseum",
-        "aliases": [
-          "The Colosseum"
-        ],
+        "aliases": [],
         "tier": "Breeze"
       },
       {

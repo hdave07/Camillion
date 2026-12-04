@@ -71,6 +71,19 @@ let json_to_tier (field : string) : Tier.t option =
   | "Interstellar" -> Some Tier.Interstellar
   | _ -> None
 
+(** [answer_keys answer] returns the normalized canonical name and aliases. *)
+let answer_keys (answer : answer) : string list =
+  List.map Normalizer.normalize (answer.canonical :: answer.aliases)
+
+(** [has_duplicate values] reports whether [values] contains repeated entries. *)
+let has_duplicate values =
+  let rec check seen = function
+    | [] -> false
+    | value :: rest ->
+        if List.mem value seen then true else check (value :: seen) rest
+  in
+  check [] values
+
 (** [parse_answer json] converts a JSON object into an answer record. Returns an
     error if any required field is missing or invalid. *)
 let parse_answer (json : Yojson.Basic.t) : (answer, string) result =
@@ -81,7 +94,14 @@ let parse_answer (json : Yojson.Basic.t) : (answer, string) result =
   with
   | Some canonical, Some aliases, Some tier_name -> (
       match json_to_tier tier_name with
-      | Some tier -> Ok { canonical; aliases; tier }
+      | Some tier ->
+          let answer = { canonical; aliases; tier } in
+          let keys = answer_keys answer in
+          if List.exists (fun key -> key = "") keys then
+            Error "Canonical answer and aliases must not be empty"
+          else if has_duplicate keys then
+            Error "Canonical answer and aliases must be unique"
+          else Ok answer
       | None -> Error "Unrecognized tier")
   | _ -> Error "Missing or invalid answer field"
 
@@ -92,16 +112,31 @@ let parse_prompt (json : Yojson.Basic.t) (location : string) :
     prompt option * error list =
   match (get_string json "id", get_string json "text", json) with
   | Some id, Some text, `Assoc fields -> (
+      if String.trim id = "" || String.trim text = "" then
+        (None, [ { location; message = "Prompt id and text must not be empty" } ])
+      else
       match List.assoc_opt "answers" fields with
       | Some (`List answer_jsons) ->
-          let rec parse_answers remaining index valid_answers errors =
+          let rec parse_answers remaining index valid_answers used_keys errors =
             match remaining with
             | [] -> (List.rev valid_answers, List.rev errors)
             | answer_json :: rest -> (
                 match parse_answer answer_json with
                 | Ok answer ->
-                    parse_answers rest (index + 1) (answer :: valid_answers)
-                      errors
+                    let keys = answer_keys answer in
+                    if List.exists (fun key -> List.mem key used_keys) keys then
+                      let answer_error =
+                        {
+                          location =
+                            location ^ ".answers[" ^ string_of_int index ^ "]";
+                          message = "Duplicate answer or alias";
+                        }
+                      in
+                      parse_answers rest (index + 1) valid_answers used_keys
+                        (answer_error :: errors)
+                    else
+                      parse_answers rest (index + 1) (answer :: valid_answers)
+                        (keys @ used_keys) errors
                 | Error message ->
                     let answer_error =
                       {
@@ -110,10 +145,10 @@ let parse_prompt (json : Yojson.Basic.t) (location : string) :
                         message;
                       }
                     in
-                    parse_answers rest (index + 1) valid_answers
+                    parse_answers rest (index + 1) valid_answers used_keys
                       (answer_error :: errors))
           in
-          let answers, answer_errors = parse_answers answer_jsons 0 [] [] in
+          let answers, answer_errors = parse_answers answer_jsons 0 [] [] [] in
           if answers = [] then
             ( None,
               answer_errors
@@ -147,3 +182,57 @@ let load (json : Yojson.Basic.t) : prompt list * error list =
       in
       parse_prompts prompt_jsons 0 [] []
   | _ -> ([], [ { location = "root"; message = "Expected a list of prompts" } ])
+
+(** [duplicate_id_errors sources] reports prompt IDs shared across distinct
+    source files. Repeated IDs within one file are intentionally ignored. *)
+let duplicate_id_errors sources =
+  let compare_files (filename, prompts) (other_filename, other_prompts) =
+    if filename = other_filename then []
+    else
+      List.concat_map
+        (fun prompt ->
+          List.filter_map
+            (fun other_prompt ->
+              if prompt.id = other_prompt.id then
+                Some
+                  {
+                    location = other_filename;
+                    message =
+                      Printf.sprintf "Duplicate prompt id %S found in %s and %s"
+                        prompt.id filename other_filename;
+                  }
+              else None)
+            other_prompts)
+        prompts
+  in
+  let rec compare_sources = function
+    | [] -> []
+    | source :: remaining ->
+        List.concat_map (compare_files source) remaining
+        @ compare_sources remaining
+  in
+  compare_sources sources
+
+(** [load_banks banks] loads named, already-parsed banks and reports prompt IDs
+    that occur in more than one source file. *)
+let load_banks (banks : (string * Yojson.Basic.t) list) :
+    prompt list * error list =
+  let loaded =
+    List.map
+      (fun (filename, json) ->
+        let prompts, errors = load json in
+        let errors =
+          List.map
+            (fun error ->
+              { error with location = filename ^ ":" ^ error.location })
+            errors
+        in
+        ((filename, prompts), errors))
+      banks
+  in
+  let sources = List.map fst loaded in
+  let prompts =
+    List.concat_map (fun (_, source_prompts) -> source_prompts) sources
+  in
+  let errors = List.concat_map snd loaded in
+  (prompts, errors @ duplicate_id_errors sources)
