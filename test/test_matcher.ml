@@ -26,6 +26,21 @@ let normalizer_tests =
     norm_test "several accents" "Crème Brûlée" "creme brulee";
     norm_test "uppercase accent" "ÉCLAIR" "eclair";
     norm_test "ampersand" "Lilo & Stitch" "lilo and stitch";
+    norm_test "plus signs" "C++" "c plus plus";
+    norm_test "sharp sign" "C#" "c sharp";
+    norm_test "sharp after another letter" "F#" "f sharp";
+    norm_test "plain letter is untouched" "C" "c";
+    norm_test "percent sign" "100%" "100 percent";
+    norm_test "at sign" "Cats @ Home" "cats at home";
+    norm_test "dollar sign" "US$" "us dollar";
+    norm_test "ampersand without spaces" "AT&T" "at and t";
+    norm_test "euro sign" "\xE2\x82\xAC" "euro";
+    norm_test "pound sign" "\xC2\xA3" "pound";
+    norm_test "yen sign" "\xC2\xA5" "yen";
+    norm_test "degree sign" "50\xC2\xB0" "50 degree";
+    norm_test "degrees written out agrees" "50 degrees" "50 degree";
+    norm_test "trademark sign is dropped" "Kleenex\xE2\x84\xA2" "kleenex";
+    norm_test "other symbols are spaces" "AC/DC" "ac dc";
     norm_test "apostrophe removed" "Emperor's New Groove" "emperors new groove";
     norm_test "curly apostrophe removed" "Emperor\xE2\x80\x99s New Groove"
       "emperors new groove";
@@ -135,6 +150,15 @@ let wiki =
 
 let lemon_melon = [ e "Lemon" [] Tier.Sand; e "Melon" [] Tier.Breeze ]
 
+(* Names that differ only in a symbol: the normalizer must keep them apart. *)
+let languages =
+  [
+    e "C" [] Tier.Sand;
+    e "C++" [] Tier.Breeze;
+    e "C#" [] Tier.Updraft;
+    e "Objective-C" [] Tier.JetStream;
+  ]
+
 let show = function
   | None -> "None"
   | Some x -> "Some " ^ x.Matcher.name
@@ -179,6 +203,13 @@ let accepted_tests =
     accepts "dashes typed as spaces" wiki "rock paper scissors"
       "Rock\xE2\x80\x93paper\xE2\x80\x93scissors";
     accepts "accent typed without it" wiki "skoda" "\xC5\xA0koda";
+    accepts "C stays C" languages "C" "C";
+    accepts "C++ is not C" languages "C++" "C++";
+    accepts "C++ spelled out" languages "c plus plus" "C++";
+    accepts "C# is not C" languages "C#" "C#";
+    accepts "C# spelled out" languages "C Sharp" "C#";
+    accepts "hyphenated name" languages "objective c" "Objective-C";
+    rejects "half a symbol is not enough" languages "c+";
     ( "returns the entry's tier" >:: fun _ ->
       match Matcher.match_answer disney "treasure planet" with
       | Some x -> assert_equal Tier.Interstellar x.Matcher.tier

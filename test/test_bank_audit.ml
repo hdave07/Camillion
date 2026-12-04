@@ -7,6 +7,10 @@
    the bank spells it, must be accepted as that same answer. If one fails, a
    player could give a correct answer and be told it's wrong.
 
+   Two different answers in one prompt must also never normalize to the same
+   text (for example "C" and "C++" once both became "c"), or one of them could
+   never be given.
+
    The expected result does not need a calculation: an answer must match itself.
    The test runs over the prompts in the bank, so new scraped or handwritten
    prompts are checked automatically. *)
@@ -46,9 +50,32 @@ let self_match_failures (p : Bank.prompt) =
         (e.name :: e.aliases))
     entries
 
+(* [key_collisions p] lists each pair of different answers of [p] with a name
+   or alias that normalizes to the same text. *)
+let key_collisions (p : Bank.prompt) =
+  let seen = Hashtbl.create 64 in
+  List.concat_map
+    (fun (a : Bank.answer) ->
+      List.filter_map
+        (fun name ->
+          let key = Normalizer.normalize name in
+          if key = "" then None
+          else
+            match Hashtbl.find_opt seen key with
+            | Some other when other <> a.canonical ->
+                Some
+                  (Printf.sprintf "%S and %S both normalize to %S" other name
+                     key)
+            | Some _ -> None
+            | None ->
+                Hashtbl.add seen key a.canonical;
+                None)
+        (a.canonical :: a.aliases))
+    p.answers
+
 let prompt_test (file, (p : Bank.prompt)) =
   Printf.sprintf "%s: %s" file p.id >:: fun _ ->
-  match self_match_failures p with
+  match key_collisions p @ self_match_failures p with
   | [] -> ()
   | failures ->
       assert_failure

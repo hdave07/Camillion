@@ -106,38 +106,21 @@ h1 {
 
 .hero {
   position: relative;
-  height: 250px;
+  height: 220px;
   overflow: hidden;
   border-bottom: 4px solid var(--line);
   background: linear-gradient(#6eb4eb, #f7dcaa 78%);
 }
 
+/* The camel stands on the front dune, so the dunes are centred (the dune
+   tile's middle sits under the camel) and drawn before it. */
 .hero-camel {
   position: absolute;
   left: 50%;
-  bottom: 62px;
-  width: calc(16 * 6px);
-  margin-left: calc(-8 * 6px);
+  bottom: 26px;
+  width: calc(16 * 4px);
+  margin-left: calc(-8 * 4px);
   animation: bob 2.4s steps(4) infinite;
-}
-
-.hero-balloons {
-  position: absolute;
-  left: 50%;
-  bottom: 162px;
-  display: flex;
-  gap: 4px;
-  margin-left: -57px;
-  animation: bob 2.4s steps(4) infinite;
-}
-
-.hero-balloons .balloon {
-  width: 36px;
-  margin-top: 0;
-}
-
-.hero-balloons .balloon:nth-child(2) {
-  margin-top: -18px;
 }
 
 .hero .cloud {
@@ -159,6 +142,7 @@ h1 {
 .hero .dunes {
   bottom: 0;
   height: 112px;
+  background-position: center bottom;
 }
 
 .card h1 {
@@ -210,6 +194,48 @@ h1 {
 .card .status {
   min-height: 1.5em;
   margin-bottom: 20px;
+}
+
+.seed-row {
+  margin: 22px auto 6px;
+}
+
+.seed-row label {
+  display: block;
+  margin-bottom: 8px;
+  font-family: var(--pixel);
+  font-size: 0.6rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.seed-controls {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+#seed-input {
+  flex: 0 1 17em;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 4px solid var(--line);
+  border-radius: 0;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+}
+
+#seed-input:focus {
+  outline: none;
+  border-color: var(--coral);
+}
+
+.hint {
+  max-width: 44ch;
+  margin: 10px auto 0;
+  color: var(--muted);
+  font-size: 0.9rem;
 }
 
 /* ---- game header ---- */
@@ -333,11 +359,14 @@ h1 {
   animation: drift 9s steps(18) infinite alternate-reverse;
 }
 
+/* The camel is drawn in front of the dunes (z-index) and stands on the front
+   one: the dune tile is centred, so its front crest is always under the camel. */
 #camel-group {
   position: absolute;
+  z-index: 2;
   left: 0;
   right: 0;
-  bottom: 56px;
+  bottom: 24px;
   width: calc(40 * var(--u));
   margin: 0 auto;
   transform: translateY(calc(var(--rise, 0) * var(--max-rise) * -1));
@@ -472,7 +501,7 @@ h1 {
   height: 112px;
   background-image: url("/static/img/dunes.svg");
   background-repeat: repeat-x;
-  background-position: bottom left;
+  background-position: center bottom;
   background-size: 384px 112px;
   image-rendering: pixelated;
   transition: opacity 1.4s ease, transform 1.4s ease;
@@ -480,6 +509,7 @@ h1 {
 
 #readout {
   position: absolute;
+  z-index: 3;
   top: 12px;
   right: 12px;
   max-width: calc(100% - 24px);
@@ -831,7 +861,6 @@ input:focus-visible {
   .balloon.pop,
   .result,
   .hero-camel,
-  .hero-balloons,
   #stars::before,
   #stars::after {
     animation: none;
@@ -867,23 +896,16 @@ input:focus-visible {
   }
 
   .hero {
-    height: 210px;
+    height: 190px;
   }
 
-  .hero-camel {
-    bottom: 44px;
-  }
-
-  .hero-balloons {
-    bottom: 138px;
-  }
 
   .game header h1 {
     font-size: 0.9rem;
   }
 
   #camel-group {
-    bottom: 40px;
+    bottom: 18px;
   }
 
   #dunes {
@@ -919,6 +941,14 @@ input:focus-visible {
 
   .stats {
     grid-template-columns: 1fr;
+  }
+
+  .seed-controls {
+    flex-direction: column;
+  }
+
+  #seed-input {
+    flex: none;
   }
 
   .results .big {

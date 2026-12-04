@@ -251,6 +251,27 @@ let punctuation cp =
   then " "
   else ""
 
+(* ASCII symbols that change what an answer means are spelled out as words
+   instead of being dropped, so "C++" and "C#" stay different from "C", and
+   "50%" from "50". *)
+let ascii_symbol_word = function
+  | '&' -> "and"
+  | '+' -> "plus"
+  | '#' -> "sharp"
+  | '@' -> "at"
+  | '%' -> "percent"
+  | '$' -> "dollar"
+  | _ -> ""
+
+(* The same for the symbols in U+00A0 to U+00BF that matter in an answer: cent,
+   pound, yen and degree signs. *)
+let latin1_symbol_word = function
+  | 0xA2 -> Some "cent"
+  | 0xA3 -> Some "pound"
+  | 0xA5 -> Some "yen"
+  | 0xB0 -> Some "degree"
+  | _ -> None
+
 (* Lowercase, fold accents, and map punctuation to spaces, all in one pass. *)
 let clean s =
   let buf = Buffer.create (String.length s) in
@@ -262,9 +283,13 @@ let clean s =
           Buffer.add_char buf (Char.lowercase_ascii s.[i]);
           go (i + 1)
       | '\'' | '.' -> go (i + 1)
-      | '&' ->
-          Buffer.add_string buf " and ";
+      | ('&' | '+' | '#' | '@' | '%' | '$') as c ->
+          Buffer.add_string buf (" " ^ ascii_symbol_word c ^ " ");
           go (i + 1)
+      | '\xE2' when i + 2 < n && s.[i + 1] = '\x82' && s.[i + 2] = '\xAC' ->
+          (* the euro sign, U+20AC *)
+          Buffer.add_string buf " euro ";
+          go (i + 3)
       | '\xE2' when i + 2 < n && (s.[i + 1] = '\x80' || s.[i + 1] = '\x81') ->
           let cp =
             0x2000
@@ -278,6 +303,10 @@ let clean s =
           | Some 0xA0 ->
               (* non-breaking space *)
               Buffer.add_char buf ' ';
+              go (i + 2)
+          | Some cp when latin1_symbol_word cp <> None ->
+              let word = Option.value (latin1_symbol_word cp) ~default:"" in
+              Buffer.add_string buf (" " ^ word ^ " ");
               go (i + 2)
           | Some cp when cp >= 0xC0 && cp <= 0x17F ->
               Buffer.add_string buf latin_fold.(cp - 0xC0);
