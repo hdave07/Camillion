@@ -273,6 +273,7 @@ let scene_html =
     </div>
   </div>
   <div id="dunes" aria-hidden="true"></div>
+  <div id="toast" aria-live="polite"></div>
   <div id="readout">0 miles</div>
 </section>|}
 
@@ -317,18 +318,26 @@ let update_scene ~miles ~balloons =
   update_backdrop ~miles;
   update_vehicle ~miles ~balloons
 
-(* Between prompts the camel comes back down to the sand: first the sky and
-   the camel's height go back to the ground while the vehicle stays, then once
-   it has landed the balloons are swapped for the ground-level balloons again. *)
+(* Between prompts the camel comes back down to the sand: the sky and the
+   camel's height go back to the ground at once, and once it has landed the
+   balloons are swapped for the ground-level balloons again. The landing runs in
+   the background so the next prompt shows straight away instead of waiting for
+   the camel; [landing] is that pending swap, and the next lift-off waits for it
+   so the two never overlap. *)
+let landing : unit Lwt.t ref = ref Lwt.return_unit
+
 let descend () =
   update_backdrop ~miles:0;
-  let* () = Lwt_js.sleep 1.7 in
-  update_vehicle ~miles:0 ~balloons:0;
-  Lwt.return_unit
+  landing :=
+    (let* () = Lwt_js.sleep 1.7 in
+     update_vehicle ~miles:0 ~balloons:0;
+     Lwt.return_unit)
 
 (* Called when a new round's screen is built: the scene starts on the ground
    with the first stage and no balloons. *)
 let reset_scene () =
+  Lwt.cancel !landing;
+  landing := Lwt.return_unit;
   shown_balloons := 0;
   shown_stage := Balloons
 
@@ -394,7 +403,6 @@ let round_screen_html =
         autocapitalize="off" spellcheck="false" />
       <button id="submit" class="primary" type="submit">Lift off</button>
     </form>
-    <div id="feedback" aria-live="polite"></div>
   </section>
 </main>|}
 
@@ -433,7 +441,25 @@ let rec wait_for_answer ~start =
 
 (* Whichever finishes first wins; [Lwt.pick] cancels the other. *)
 let ask ~start = Lwt.pick [ countdown ~start; wait_for_answer ~start ]
-let show_feedback html = set_html "feedback" html
+(* Messages about an answer appear on the camel scene, so the answer panel keeps
+   the same size from one prompt to the next. *)
+let show_feedback html = set_html "toast" html
+
+(* The panel's one button doubles as the way forward: "Lift off" while a prompt
+   is open, then "Next prompt" (or "Try again") in the same place. Plays
+   [label] on the button, waits for a click, then puts "Lift off" back. *)
+let wait_for_button label =
+  set_text "submit" label;
+  set_attr "submit" "type" "button";
+  (match Dom_html.getElementById_coerce "submit" Dom_html.CoerceTo.button with
+  | Some button -> button##.disabled := Js.bool false
+  | None -> ());
+  let* _ = Lwt_js_events.click (by_id "submit") in
+  set_text "submit" "Lift off";
+  set_attr "submit" "type" "submit";
+  (* Off until the next prompt (or the retry's reply) is ready for an answer. *)
+  set_form_enabled false;
+  Lwt.return_unit
 
 let outcome_html ~answer ~balloons = function
   | Scoring.Correct tier ->
@@ -458,11 +484,8 @@ let rec check_answer (prompt : Api.prompt_view) text ~elapsed_seconds =
   | Ok response -> Lwt.return response
   | Error message ->
       show_feedback
-        (Printf.sprintf
-           {|<p class="result miss">%s</p>
-             <button id="retry" class="primary">Try again</button>|}
-           (escape message));
-      let* _ = Lwt_js_events.click (by_id "retry") in
+        (Printf.sprintf {|<p class="result miss">%s</p>|} (escape message));
+      let* () = wait_for_button "Try again" in
       check_answer prompt text ~elapsed_seconds
 
 (* What happened on one prompt, kept for the stats on the results screen. *)
@@ -523,26 +546,20 @@ let rec play ~label ~total ~records round =
             | Some tier -> Scoring.miles_for_tier tier
             | None -> 0
           in
+          let* () = !landing in
           update_scene ~miles:lift_miles ~balloons:gained;
           let next_label =
             if Engine.current_prompt round = None then "See results"
             else "Next prompt"
           in
-          show_feedback
-            (outcome_html ~answer ~balloons:gained outcome
-            ^ Printf.sprintf {|<button id="next" class="primary">%s</button>|}
-                next_label);
-          let* _ = Lwt_js_events.click (by_id "next") in
+          show_feedback (outcome_html ~answer ~balloons:gained outcome);
+          let* () = wait_for_button next_label in
           let record =
             { outcome; answer; seconds = elapsed_seconds; gained }
           in
           (* Back to the sand for the next prompt; after the last one the camel
              stays up for the results screen. *)
-          let* () =
-            if Engine.current_prompt round = None || lift_miles = 0 then
-              Lwt.return_unit
-            else descend ()
-          in
+          if Engine.current_prompt round <> None && lift_miles > 0 then descend ();
           play ~label ~total ~records:(record :: records) round)
 
 (* ---------- Results: stats, share and what to do next ---------- *)
@@ -729,6 +746,12 @@ and play_round ~seed prompts =
   in
   let altitude = Engine.altitude round in
   let outcomes = List.map (fun r -> r.outcome) records in
+  (* The camel finishes where the whole round took it, not where the last answer
+     left it: the sky, height and balloons for the total altitude, up to the
+     rocket in the starry sky for a round that ends in space. *)
+  let* () = !landing in
+  update_scene ~miles:altitude
+    ~balloons:(List.fold_left (fun n r -> n + r.gained) 0 records);
   set_text "progress" "Round complete";
   set_html "panel" (results_html ~seed ~altitude ~outcomes ~records);
   after_results (share_text ~seed ~altitude outcomes)
