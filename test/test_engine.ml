@@ -47,10 +47,66 @@ let test_round _ =
   assert_equal None
     (Engine.submit ~elapsed_seconds:1.0 ~matched_tier:None round)
 
+let test_wrong_answer _ =
+  let round = Engine.start [ "a" ] in
+  match Engine.submit ~elapsed_seconds:1.0 ~matched_tier:None round with
+  | Some (Scoring.Incorrect, updated_round) ->
+      assert_equal 0 (Engine.altitude updated_round)
+  | _ -> assert_failure "Expected a wrong answer to score zero miles"
+
+let test_zero_count _ =
+  match Engine.pick_prompts ~seed:42 ~count:0 ~prompt_id:Fun.id [ "a" ] with
+  | Error _ -> ()
+  | Ok _ -> assert_failure "Expected zero prompts to be rejected"
+
+let test_tier_miles _ =
+  let cases =
+    [
+      (Tier.Sand, 4);
+      (Tier.Breeze, 8);
+      (Tier.Updraft, 16);
+      (Tier.JetStream, 32);
+      (Tier.OneInACamillion, 64);
+      (Tier.Interstellar, 100);
+    ]
+  in
+  List.iter
+    (fun (tier, expected) ->
+      assert_equal expected (Scoring.miles_for_tier tier) ~printer:string_of_int)
+    cases
+
+let test_date_seeds _ =
+  let bank = [ "a"; "b"; "c"; "d"; "e"; "f" ] in
+  let seed day = Engine.seed_of_date ~year:2026 ~month:12 ~day in
+  assert_equal 20261205 (seed 5) ~printer:string_of_int;
+  let round_for day =
+    match
+      Engine.pick_prompts ~seed:(seed day) ~count:3 ~prompt_id:Fun.id bank
+    with
+    | Ok prompts -> prompts
+    | Error message -> assert_failure message
+  in
+  let rounds = List.map round_for [ 5; 6; 7; 8; 9 ] in
+  assert_bool "Expected more than one round across five date seeds"
+    (List.length (List.sort_uniq compare rounds) > 1)
+
+let test_invalid_times _ =
+  let classify elapsed_seconds =
+    Scoring.classify_submission ~elapsed_seconds
+      ~matched_tier:(Some Tier.Updraft)
+  in
+  assert_equal None (classify None) ~msg:"A missing time is invalid";
+  assert_equal None (classify (Some (-1.0))) ~msg:"A negative time is invalid"
+
 let suite =
   "engine"
   >::: [
          "repeatable selection with distinct IDs" >:: test_selection;
          "too few distinct prompts" >:: test_too_few_prompts;
          "round progression, altitude, and timeout" >:: test_round;
+         "wrong answer adds zero miles" >:: test_wrong_answer;
+         "zero prompt count is rejected" >:: test_zero_count;
+         "all six tier mileage values" >:: test_tier_miles;
+         "date seeds produce varied rounds" >:: test_date_seeds;
+         "missing and negative times are rejected" >:: test_invalid_times;
        ]

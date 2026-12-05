@@ -180,12 +180,8 @@ let prompts =
 
 let find id = List.find_opt (fun p -> p.id = id) prompts
 
-(* TEMPORARY stand-in for Saranya's Scoring module. Miles follow the shared
-   contract in docs/ARCHITECTURE.md section 5.1; balloon counts are a guess. *)
-let score = function
-  | Tier.Sand -> (1, 4)
-  | Tier.Breeze -> (2, 8)
-  | Tier.Updraft -> (3, 16)
-  | Tier.JetStream -> (4, 32)
-  | Tier.OneInACamillion -> (5, 64)
-  | Tier.Interstellar -> (6, 100)
+(** [score tier] returns [(balloons, miles)] for a correct answer of [tier],
+    using the shared scoring rules. *)
+let score tier =
+  ( Camillion.Scoring.balloons_for_tier tier,
+    Camillion.Scoring.miles_for_tier tier )
