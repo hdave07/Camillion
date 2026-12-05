@@ -19,4 +19,5 @@ let () =
            Test_bank.suite;
            Test_parse.suite;
            Test_present.suite;
+           Test_rarity.suite;
          ])
