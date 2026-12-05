@@ -18,5 +18,8 @@ let () =
            Test_engine.suite;
            Test_bank.suite;
            Test_parse.suite;
+           Test_wiki_api.suite;
+           Test_alias.suite;
+           Test_views.suite;
            Test_present.suite;
          ])
