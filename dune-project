@@ -24,6 +24,7 @@
  (depends
   (ocaml (>= 5.0))
   dune
+  bisect_ppx
   yojson
   lwt
   lwt_ppx
