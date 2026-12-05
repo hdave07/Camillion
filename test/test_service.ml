@@ -58,7 +58,7 @@ let setup_tests =
     );
     ( "balloon placeholders" >:: fun _ ->
       assert_equal [ 1; 2; 3; 4; 5; 6 ]
-        (List.map Service.balloons_for_tier
+        (List.map Scoring.balloons_for_tier
            Tier.
              [ Sand; Breeze; Updraft; JetStream; OneInACamillion; Interstellar ])
     );
@@ -173,8 +173,8 @@ let answer_tests =
 (* ---------- Tiers from players' answers ---------- *)
 
 (* Bank tiers Sand, Breeze, Updraft, JetStream, Interstellar, so the starting
-   weights are 32, 16, 8, 4 and 1 (total 61), shared over Rarity's 10
-   imaginary answers. *)
+   weights are 32, 16, 8, 4 and 1 (total 61), shared over Rarity's 10 imaginary
+   answers. *)
 let stars =
   prompt "stars" "Name a star"
     [
@@ -205,18 +205,18 @@ let tier_of service text =
 let tier_check name service text expected =
   name >:: fun _ -> assert_equal ~printer:Fun.id expected (tier_of service text)
 
-(* 20 players all answered Polaris, the threshold. Blended counts: Polaris
-   20 + 10/61 = 20.16, Sun 320/61 = 5.25, Sirius 2.62, Vega 1.31,
-   Rigel 0.66. Ranked most to least common, the 5 answers sit at percentiles
-   0.1, 0.3, 0.5, 0.7 and 0.9: Sand, Breeze, Updraft, JetStream and
-   One in a Camillion. *)
+(* 20 players all answered Polaris, the threshold. Blended counts: Polaris 20 +
+   10/61 = 20.16, Sun 320/61 = 5.25, Sirius 2.62, Vega 1.31, Rigel 0.66. Ranked
+   most to least common, the 5 answers sit at percentiles 0.1, 0.3, 0.5, 0.7 and
+   0.9: Sand, Breeze, Updraft, JetStream and One in a Camillion. *)
 let retiered = Service.retier star_service (polaris_times 20)
 
 let retier_tests =
   [
     ( "threshold is 20" >:: fun _ ->
       assert_equal 20 Service.min_answers_to_retier ~printer:string_of_int );
-    tier_check "no answers yet: bank tier kept" (Service.retier star_service Answer_store.empty)
+    tier_check "no answers yet: bank tier kept"
+      (Service.retier star_service Answer_store.empty)
       "polaris" "interstellar";
     tier_check "19 answers: still the bank tier"
       (Service.retier star_service (polaris_times 19))
@@ -244,7 +244,8 @@ let retier_tests =
     tier_check "counts for another prompt don't matter"
       (Service.retier star_service
          (List.fold_left
-            (fun s _ -> Answer_store.record s ~prompt_id:"fruit" ~answer:"Apple")
+            (fun s _ ->
+              Answer_store.record s ~prompt_id:"fruit" ~answer:"Apple")
             Answer_store.empty (List.init 25 Fun.id)))
       "polaris" "interstellar";
   ]
@@ -267,15 +268,15 @@ let respond_tests =
       {|{"prompt_id":"stars","text":"north star","elapsed_seconds":3}|}
       (Some ("stars", "Polaris"));
     accepted_check "wrong answer is not recorded"
-      {|{"prompt_id":"stars","text":"mars","elapsed_seconds":3}|}
-      None;
+      {|{"prompt_id":"stars","text":"mars","elapsed_seconds":3}|} None;
     accepted_check "late answer is not recorded"
-      {|{"prompt_id":"stars","text":"vega","elapsed_seconds":25}|}
-      None;
+      {|{"prompt_id":"stars","text":"vega","elapsed_seconds":25}|} None;
     accepted_check "bad request is not recorded"
       {|{"prompt_id":"stars","text":"vega"}|} None;
     ( "respond and answer agree" >:: fun _ ->
-      let body = {|{"prompt_id":"stars","text":"sirius","elapsed_seconds":3}|} in
+      let body =
+        {|{"prompt_id":"stars","text":"sirius","elapsed_seconds":3}|}
+      in
       let r = Service.respond star_service body in
       assert_equal (Service.answer star_service body) (r.status, r.body) );
   ]

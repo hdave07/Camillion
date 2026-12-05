@@ -52,8 +52,8 @@ type reply = {
   body : Yojson.Safe.t;  (** the JSON to send back, as in {!answer} *)
   accepted : (string * string) option;
       (** [Some (prompt_id, canonical answer)] when the answer matched within
-          the time limit, so the server can record it in an
-          {!Answer_store.t}; [None] otherwise. *)
+          the time limit, so the server can record it in an {!Answer_store.t};
+          [None] otherwise. *)
 }
 
 val respond : t -> string -> reply
@@ -73,8 +73,3 @@ val retier : t -> Answer_store.t -> t
     {!min_answers_to_retier} recorded answers keep the bank's tiers. Always
     starts from the bank's tiers, so calling it again with a newer store
     replaces earlier results instead of compounding them. *)
-
-val balloons_for_tier : Tier.t -> int
-(** Balloons added for a correct answer of each tier: 1 for [Sand] up to 6 for
-    [Interstellar]. A placeholder until the team agrees on the final counts and
-    Scoring provides them. *)

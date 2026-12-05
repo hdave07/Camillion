@@ -8,8 +8,8 @@ type t = {
   prompts : Bank.prompt list;
       (** distinct ids, in bank order, with the bank's own tiers *)
   entries : (string * Matcher.entry list) list;
-      (** each prompt's id and its answers in the matcher's form, with the
-          tiers currently used for scoring *)
+      (** each prompt's id and its answers in the matcher's form, with the tiers
+          currently used for scoring *)
 }
 
 let entry_of_answer (a : Bank.answer) : Matcher.entry =
@@ -55,34 +55,29 @@ type status =
   | Bad_request
   | Not_found
 
-let balloons_for_tier : Tier.t -> int = function
-  | Sand -> 1
-  | Breeze -> 2
-  | Updraft -> 3
-  | JetStream -> 4
-  | OneInACamillion -> 5
-  | Interstellar -> 6
-
 let error status msg = (status, Api.error_to_json msg)
 
 (* The response for a valid request to a known prompt. *)
 let judge entries (req : Api.answer_request) =
   let matched = Matcher.match_answer entries req.text in
   let outcome =
-    Scoring.classify_submission ~elapsed_seconds:req.elapsed_seconds
+    Scoring.classify_submission ~elapsed_seconds:(Some req.elapsed_seconds)
       ~matched_tier:(Option.map (fun (e : Matcher.entry) -> e.tier) matched)
   in
   match (outcome, matched) with
-  | Scoring.Correct tier, Some e ->
+  | Some (Scoring.Correct tier), Some e ->
       Api.Matched
         {
           answer = e.name;
           tier;
-          balloons = balloons_for_tier tier;
-          miles = Scoring.altitude_gain outcome;
+          balloons = Scoring.balloons_for_tier tier;
+          miles = Scoring.miles_for_tier tier;
         }
-  | Scoring.Timed_out, _ -> Api.Timed_out
-  | Scoring.Incorrect, _ | Scoring.Correct _, None -> Api.No_match
+  | Some Scoring.Timed_out, _ -> Api.Timed_out
+  | Some Scoring.Incorrect, _ | Some (Scoring.Correct _), None -> Api.No_match
+  (* [answer] rejects invalid times before calling [judge], so this case only
+     guards against a future caller that doesn't. *)
+  | None, _ -> Api.No_match
 
 type reply = {
   status : status;
@@ -133,8 +128,8 @@ let answer t body =
 
 let min_answers_to_retier = 20
 
-(* How common an answer of each bank tier is assumed to be before players
-   weigh in: each tier twice as common as the next rarer one. *)
+(* How common an answer of each bank tier is assumed to be before players weigh
+   in: each tier twice as common as the next rarer one. *)
 let tier_weight : Tier.t -> float = function
   | Sand -> 32.
   | Breeze -> 16.

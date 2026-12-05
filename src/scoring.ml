@@ -22,12 +22,25 @@ let miles_for_tier (tier : Tier.t) : int =
   | Tier.OneInACamillion -> 64
   | Tier.Interstellar -> 100
 
+let balloons_for_tier (tier : Tier.t) : int =
+  match tier with
+  | Tier.Sand -> 1
+  | Tier.Breeze -> 2
+  | Tier.Updraft -> 3
+  | Tier.JetStream -> 4
+  | Tier.OneInACamillion -> 5
+  | Tier.Interstellar -> 6
+
 let classify_submission ~elapsed_seconds ~matched_tier =
-  if elapsed_seconds >= time_limit_seconds then Timed_out
-  else
-    match matched_tier with
-    | Some tier -> Correct tier
-    | None -> Incorrect
+  match elapsed_seconds with
+  | Some seconds when Float.is_finite seconds && seconds >= 0. ->
+      if seconds >= time_limit_seconds then Some Timed_out
+      else
+        Some
+          (match matched_tier with
+          | Some tier -> Correct tier
+          | None -> Incorrect)
+  | _ -> None
 
 let altitude_gain = function
   | Correct tier -> miles_for_tier tier
