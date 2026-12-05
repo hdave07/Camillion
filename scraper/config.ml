@@ -88,8 +88,6 @@ let sources : source list =
       "List_of_circulating_currencies" 0 1;
     table_source "wiki-cities" "Name one of the world's largest cities"
       "List_of_largest_cities" 0 0;
-    table_source "wiki-moons" "Name a moon in the Solar System"
-      "List_of_natural_satellites" 4 0;
     table_source "wiki-islands" "Name a large island" "List_of_largest_islands"
       1 1;
     table_source "wiki-taylor-swift" "Name a song recorded by Taylor Swift"
@@ -98,9 +96,12 @@ let sources : source list =
       "List_of_Nintendo_video_game_franchises" 0 0;
     table_source "wiki-state-flowers" "Name a U.S. state flower"
       "List_of_U.S._state_flowers" 0 1;
-    table_source "wiki-pokemon" "Name a Pokémon" "List_of_Pok%C3%A9mon" 2 1;
     table_source "wiki-nba-champions" "Name a team that has won an NBA title"
       "List_of_NBA_champions" 2 0;
     table_source "wiki-physicists" "Name a Nobel Prize-winning physicist"
       "List_of_Nobel_laureates_in_Physics" 0 2;
+    table_source "wiki-christmas-movies" "Name a Christmas movie"
+      "List_of_Christmas_films" 0 0;
+    table_source "wiki-heritage-sites" "Name a U.S. World Heritage Site"
+      "List_of_World_Heritage_Sites_in_the_United_States" 0 0;
   ]
