@@ -64,11 +64,42 @@ let download (url : string) : (string, string) result Lwt.t =
          (Printf.sprintf "request failed for %s: %s" url
             (Printexc.to_string exn)))
 
+(** [pause_seconds] is how long to wait before each real download, so that many
+    requests in a row do not hit Wikipedia's rate limit (HTTP 429). Reading from
+    the cache does not wait. *)
+let pause_seconds = 1.0
+
+(** [retry_seconds] is how long to wait after Wikipedia answers "too many
+    requests" (HTTP 429) before trying again. Wikipedia asks for about 16
+    seconds. *)
+let retry_seconds = 20.0
+
+(** [max_retries] is how many times a download is retried after HTTP 429. *)
+let max_retries = 3
+
+(** [is_rate_limited msg] is [true] iff the download error [msg] says the server
+    answered with HTTP 429. *)
+let is_rate_limited (msg : string) : bool =
+  String.length msg >= 8 && String.sub msg 0 8 = "HTTP 429"
+
+(** [download_with_retries tries url] is like [download url], but if the server
+    answers HTTP 429 it waits [retry_seconds] and tries again, at most [tries]
+    more times. Never raises. *)
+let rec download_with_retries (tries : int) (url : string) :
+    (string, string) result Lwt.t =
+  match%lwt download url with
+  | Error msg when tries > 0 && is_rate_limited msg ->
+      Printf.printf "rate limited, waiting %.0f seconds...\n%!" retry_seconds;
+      let%lwt () = Lwt_unix.sleep retry_seconds in
+      download_with_retries (tries - 1) url
+  | result -> Lwt.return result
+
 (** [fetch url] is a promise of [Ok body] for [url]. If [url] was downloaded
-    before, [body] comes from the cache and no request is made. Otherwise it is
-    downloaded, and saved to the cache only if the download succeeded. It is
-    [Error message] if the download fails; nothing is cached. Requires:
-    [cache_dir] exists from the repo root. *)
+    before, [body] comes from the cache and no request is made. Otherwise it
+    waits [pause_seconds], then it is downloaded (retrying after HTTP 429, see
+    [download_with_retries]), and saved to the cache only if the download
+    succeeded. It is [Error message] if the download fails; nothing is cached.
+    Requires: [cache_dir] exists from the repo root. *)
 let fetch (url : string) : (string, string) result Lwt.t =
   let path = cache_path url in
   let%lwt cached = Lwt_unix.file_exists path in
@@ -76,7 +107,8 @@ let fetch (url : string) : (string, string) result Lwt.t =
     let%lwt text = read_file path in
     Lwt.return (Ok text)
   else
-    match%lwt download url with
+    let%lwt () = Lwt_unix.sleep pause_seconds in
+    match%lwt download_with_retries max_retries url with
     | Ok text ->
         let%lwt () = write_file path text in
         Lwt.return (Ok text)
