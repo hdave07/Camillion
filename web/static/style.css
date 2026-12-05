@@ -530,6 +530,7 @@ h1 {
 }
 
 #prompt {
+  min-height: 2.5em; /* room for two lines, so a long prompt does not resize the panel */
   font-size: 1.7rem;
   line-height: 1.25;
 }
@@ -644,13 +645,25 @@ input:focus-visible {
   outline-offset: 3px;
 }
 
-#feedback {
-  margin-top: 16px;
+/* Answer messages sit at the top of the camel scene, beside the readout, so the
+   prompt panel below never grows or shrinks between prompts. */
+#toast {
+  position: absolute;
+  z-index: 4;
+  top: 12px;
+  left: 12px;
+  max-width: min(420px, calc(100% - 240px));
 }
 
-#feedback .primary {
-  margin-top: 6px;
-  margin-bottom: 6px;
+#toast:empty {
+  display: none;
+}
+
+#toast .result {
+  margin: 0;
+  color: var(--ink);
+  line-height: 1.4;
+  box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.4);
 }
 
 .status {
@@ -916,6 +929,13 @@ input:focus-visible {
   #readout {
     font-size: 0.5rem;
     padding: 6px 8px;
+  }
+
+  #toast {
+    top: 52px;
+    right: 12px;
+    max-width: none;
+    font-size: 0.9rem;
   }
 
   #stars .moon {
