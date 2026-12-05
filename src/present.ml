@@ -79,6 +79,20 @@ let zone_name miles =
   else if miles < 100 then "Jet stream"
   else "Space"
 
+(* Round totals add up over several prompts, so the zones are judged on the
+   average per prompt and mapped onto the single-answer scale. *)
+let round_scene_miles ~prompts total =
+  let avg = float_of_int (max 0 total) /. float_of_int (max 1 prompts) in
+  let scaled =
+    if avg <= 8. then avg
+    else if avg <= 20. then 8. +. ((avg -. 8.) *. 24. /. 12.)
+    else if avg < 40. then 32. +. ((avg -. 20.) *. 68. /. 20.)
+    else 100.
+  in
+  int_of_float (scaled +. 1e-9)
+
+let round_zone_name ~prompts total = zone_name (round_scene_miles ~prompts total)
+
 let ground_visibility miles =
   Float.max 0. (1. -. (float_of_int (max 0 miles) /. 16.))
 

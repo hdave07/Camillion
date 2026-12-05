@@ -220,9 +220,28 @@ let stage_sprite = function
         "A pixel camel riding a hot-air balloon basket" )
   | Rocket -> ("/static/img/camel-rocket.svg", "A pixel camel riding a rocket")
 
-(* At most this many balloons are drawn; the rest show as a "+N" tag. *)
-let max_balloons_shown = 12
+(* Balloons are tied in bunches of [bunch_size], up to [max_bunches] bunches side
+   by side; any more show as a "+N" tag. *)
+let bunch_size = 7
+let max_bunches = 3
+let max_balloons_shown = bunch_size * max_bunches
 let balloon_colours = [| "red"; "gold"; "blue"; "green"; "purple"; "pink" |]
+
+(* Where each balloon of a bunch sits, in sprite pixels from the bunch's top
+   left, in the order they are added: the middle one first, then outwards, so a
+   bunch of any size looks round. The strings meet at the knot below. *)
+let bunch_slots =
+  [|
+    (9., 10.); (4., 8.); (14., 8.); (0., 12.5); (18., 12.5); (6.5, 1.5);
+    (11.5, 0.);
+  |]
+
+let bunch_width = 24.
+let bunch_step = 22.
+let knot = (12., 22.)
+let balloon_w = 6.
+let balloon_h = 9.6
+let bunch_height = 26.
 
 (* What the scene is showing right now, so an update only animates what is new:
    balloons beyond [!shown_balloons] pop in, and a stage change swaps the
@@ -232,26 +251,57 @@ let shown_stage = ref Balloons
 
 let balloons_html ~fresh_from total =
   let shown = max 0 (min max_balloons_shown total) in
-  let buf = Buffer.create 512 in
-  for i = 0 to shown - 1 do
-    let colour = balloon_colours.(i mod Array.length balloon_colours) in
-    if i >= fresh_from then
-      Buffer.add_string buf
+  if shown = 0 then ""
+  else
+    let bunches = (shown + bunch_size - 1) / bunch_size in
+    let width = bunch_width +. (bunch_step *. float_of_int (bunches - 1)) in
+    let strings = Buffer.create 256 in
+    let balloons = Buffer.create 512 in
+    (* The balloons are split evenly over the bunches, so eight are two bunches
+       of four and not seven and a lonely one. *)
+    let base = shown / bunches and extra = shown mod bunches in
+    let bunch_of i =
+      let big = extra * (base + 1) in
+      if i < big then (i / (base + 1), i mod (base + 1))
+      else (extra + ((i - big) / base), (i - big) mod base)
+    in
+    for i = 0 to shown - 1 do
+      let b, slot = bunch_of i in
+      let x, y = bunch_slots.(slot) in
+      let x = x +. (bunch_step *. float_of_int b) in
+      let kx = fst knot +. (bunch_step *. float_of_int b) in
+      (* the string from this balloon to its bunch's knot, and the knot's string
+         down to the camel *)
+      Buffer.add_string strings
+        (Printf.sprintf {|<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f"/>|}
+           (x +. (balloon_w /. 2.))
+           (y +. balloon_h -. 0.4)
+           kx (snd knot));
+      if slot = 0 then
+        Buffer.add_string strings
+          (Printf.sprintf {|<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f"/>|} kx
+             (snd knot) (width /. 2.) bunch_height);
+      let colour = balloon_colours.(i mod Array.length balloon_colours) in
+      let pop, delay =
+        if i >= fresh_from then (" pop", (i - fresh_from) * 140) else ("", 0)
+      in
+      (* balloons nearer the knot are in front *)
+      let z = 10 - (slot * 1) in
+      Buffer.add_string balloons
         (Printf.sprintf
-           {|<img class="balloon pop" src="/static/img/balloon-%s.svg" alt="" style="animation-delay:%dms" />|}
-           colour
-           ((i - fresh_from) * 140))
-    else
-      Buffer.add_string buf
-        (Printf.sprintf
-           {|<img class="balloon" src="/static/img/balloon-%s.svg" alt="" />|}
-           colour)
-  done;
-  if total > max_balloons_shown then
-    Buffer.add_string buf
-      (Printf.sprintf {|<span class="more">+%d</span>|}
-         (total - max_balloons_shown));
-  Buffer.contents buf
+           {|<img class="balloon%s" src="/static/img/balloon-%s.svg" alt="" style="left:calc(var(--u)*%.1f);top:calc(var(--u)*%.1f);z-index:%d;animation-delay:%dms" />|}
+           pop colour x y z delay)
+    done;
+    let more =
+      if total > max_balloons_shown then
+        Printf.sprintf {|<span class="more">+%d</span>|}
+          (total - max_balloons_shown)
+      else ""
+    in
+    Printf.sprintf
+      {|<div class="cluster" style="width:calc(var(--u)*%.1f)"><svg class="strings" viewBox="0 0 %.1f %.1f" preserveAspectRatio="none" aria-hidden="true">%s</svg>%s%s</div>|}
+      width width bunch_height (Buffer.contents strings)
+      (Buffer.contents balloons) more
 
 let scene_html =
   {|<section id="scene" class="stage-balloons" aria-label="The camel and its balloons">
@@ -282,7 +332,7 @@ let scene_html =
 let lift_max_miles = Scoring.miles_for_tier Tier.Interstellar
 
 (* The backdrop and the camel's height for a lift-off worth [miles]. *)
-let update_backdrop ~miles =
+let update_backdrop ?shown ~miles () =
   let fraction = Present.altitude_fraction ~max_miles:lift_max_miles miles in
   let level = Present.scene_level miles in
   set_style "scene" ("background:" ^ Present.sky_colour level);
@@ -299,7 +349,9 @@ let update_backdrop ~miles =
     (Printf.sprintf "opacity:%.2f;transform:translateY(%dpx)" ground
        (int_of_float ((1. -. ground) *. 120.)));
   set_text "readout"
-    (Printf.sprintf "%d miles \u{00B7} %s" miles (Present.zone_name miles))
+    (Printf.sprintf "%d miles \u{00B7} %s"
+       (Option.value shown ~default:miles)
+       (Present.zone_name miles))
 
 (* What the camel rides: the vehicle for [miles] and [balloons] balloons. *)
 let update_vehicle ~miles ~balloons =
@@ -315,7 +367,7 @@ let update_vehicle ~miles ~balloons =
 
 (* A lift-off worth [miles] miles and [balloons] balloons. *)
 let update_scene ~miles ~balloons =
-  update_backdrop ~miles;
+  update_backdrop ~miles ();
   update_vehicle ~miles ~balloons
 
 (* Between prompts the camel comes back down to the sand: the sky and the
@@ -327,7 +379,7 @@ let update_scene ~miles ~balloons =
 let landing : unit Lwt.t ref = ref Lwt.return_unit
 
 let descend () =
-  update_backdrop ~miles:0;
+  update_backdrop ~miles:0 ();
   landing :=
     (let* () = Lwt_js.sleep 1.7 in
      update_vehicle ~miles:0 ~balloons:0;
@@ -554,6 +606,7 @@ let rec play ~label ~total ~records round =
           in
           show_feedback (outcome_html ~answer ~balloons:gained outcome);
           let* () = wait_for_button next_label in
+          show_feedback "";
           let record =
             { outcome; answer; seconds = elapsed_seconds; gained }
           in
@@ -642,7 +695,7 @@ let results_html ~seed ~altitude ~outcomes ~records =
       <p id="copy-note" class="status" aria-live="polite"></p>
     </div>|}
     altitude
-    (escape (Present.zone_name altitude))
+    (escape (Present.round_zone_name ~prompts:(List.length records) altitude))
     (stats_html records)
     (escape (share_text ~seed ~altitude outcomes))
     seed
@@ -750,7 +803,11 @@ and play_round ~seed prompts =
      left it: the sky, height and balloons for the total altitude, up to the
      rocket in the starry sky for a round that ends in space. *)
   let* () = !landing in
-  update_scene ~miles:altitude
+  update_backdrop
+    ~miles:(Present.round_scene_miles ~prompts:total altitude)
+    ~shown:altitude ();
+  update_vehicle
+    ~miles:(Present.round_scene_miles ~prompts:total altitude)
     ~balloons:(List.fold_left (fun n r -> n + r.gained) 0 records);
   set_text "progress" "Round complete";
   set_html "panel" (results_html ~seed ~altitude ~outcomes ~records);

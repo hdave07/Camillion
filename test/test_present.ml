@@ -134,6 +134,28 @@ let scene_tests =
     ( "one interstellar answer reaches space" >:: fun _ ->
       assert_equal 1.
         (Present.scene_level (Scoring.miles_for_tier Tier.Interstellar)) );
+    (let rz name ~prompts total expected =
+       name >:: fun _ ->
+       assert_equal expected (Present.round_zone_name ~prompts total)
+         ~printer:Fun.id
+     in
+     "round zones" >::: [
+       rz "three sand answers" ~prompts:3 12 "Desert";
+       rz "three breezes" ~prompts:3 24 "Open sky";
+       rz "three updrafts" ~prompts:3 48 "Open sky";
+       rz "just under jet stream" ~prompts:3 59 "Open sky";
+       rz "jet stream from 60" ~prompts:3 60 "Jet stream";
+       rz "three jet streams" ~prompts:3 96 "Jet stream";
+       rz "one camillion, jet stream, updraft" ~prompts:3 112 "Jet stream";
+       rz "just under space" ~prompts:3 119 "Jet stream";
+       rz "space from 120" ~prompts:3 120 "Space";
+       rz "two camillions and a sand" ~prompts:3 132 "Space";
+       rz "one interstellar alone is not space" ~prompts:3 100 "Jet stream";
+       rz "space with longer rounds" ~prompts:5 200 "Space";
+       rz "nothing" ~prompts:3 0 "Desert";
+       ( "scene miles caps at 100" >:: fun _ ->
+         assert_equal 100 (Present.round_scene_miles ~prompts:3 300) );
+     ]);
     zone "start" 0 "Desert";
     zone "one sand answer" 4 "Desert";
     zone "breeze" 8 "Open sky";
