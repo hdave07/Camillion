@@ -43,12 +43,13 @@ FALLBACK: bin/main.ml calls the same Bank → Engine → Matcher → Scoring dir
 ```
 
 **One answer, step by step:**
-1. At startup, the server reads `data/bank/*.json` and passes the parsed JSON to `Bank`, which validates it and reports malformed entries.
-2. The browser calls `GET /api/round`. The server asks `Engine` for the round's prompts (picked by a date-based seed) and returns them.
+1. At startup, the server reads `data/bank/*.json` and passes the parsed JSON to `Bank`, which validates it and reports malformed entries. It also loads the saved answer counts from `data/answers.json` (not committed) and sets each prompt's tiers with `Service.retier`.
+2. The browser calls `GET /api/round?seed=<n>`. The server asks `Engine` for seven prompts picked with that seed (the browser sends the date for the daily round) and returns them.
 3. The player types an answer. The browser sends the raw text and the seconds taken to `POST /api/answer`.
 4. `Service` runs `Normalizer` and then `Matcher` against that prompt's answers and aliases. The match gives a `Tier`.
 5. `Scoring` applies the 25-second limit and turns the tier into miles. The server returns the answer, tier, balloons and miles.
-6. The browser animates the camel and shows the result screen.
+6. If the answer matched in time, the server counts it in `Answer_store` and saves the counts. On the first request of each new day, `Service.retier` recomputes every prompt's tiers from the counts with `Rarity`, so tiers change at most once a day.
+7. The browser animates the camel and shows the result screen.
 
 ---
 
@@ -83,7 +84,8 @@ Inside the library, modules refer to each other directly (`Tier`, `Bank`, …). 
 |---|---|---|---|---|
 | `Tier` | shared | The 6 tiers and their miles (see §5) | everyone | `test/test_tier.ml` |
 | `Api` | Teju / Meira | Endpoint request and response types and their JSON conversion | server, web | `test/test_api.ml` |
-| `Service` | Teju / Meira | What the two endpoints do, without Dream: build a round from the bank, judge an answer | server | `test/test_service.ml` |
+| `Service` | Teju / Meira | What the two endpoints do, without Dream: build a round from the bank, judge an answer, recompute tiers from answer counts | server | `test/test_service.ml` |
+| `Answer_store` | Teju / Meira | How many times each accepted answer was given, per prompt; JSON to save and load it | server, service | `test/test_answer_store.ml` |
 | `Bank` | Roma / Harini | Bank types; validate the JSON and report malformed entries | server, bin, engine, matcher, scraper | `test/test_bank.ml` |
 | `Normalizer` | Teju / Meira | Case, accents, punctuation, plurals | matcher | `test/test_matcher.ml` |
 | `Matcher` | Teju / Meira | Normalized input plus aliases plus typo tolerance → matched answer or tier | server, bin | `test/test_matcher.ml` |
@@ -182,8 +184,8 @@ The full proposal includes features that aren't part of the MS2 slice. This list
 |---|---|---|
 | Rarity blending: player answer counts + Wikipedia page-view prior (~10 imaginary responses), tiers recomputed hourly | new `src/rarity.ml` (pure, tested on synthetic counts) | Roma |
 | Page-view → initial tier percentiles | `scraper/` (or `src/rarity.ml` if shared) | Harini / Roma |
-| Submission store (how often each answer is given) and the hourly recompute | `server/` | Teju |
-| Daily snapshot of tiers, so scoring stays stable for the day | `server/` + `src/engine.ml` | Teju / Saranya |
+| Submission store (how often each answer is given) and tier recompute. **Done:** `src/answer_store.ml`, `Service.retier`; counts saved in `data/answers.json`. A prompt keeps its bank tiers until it has 20 accepted answers. | `src/`, `server/` | Teju |
+| Daily snapshot of tiers, so scoring stays stable for the day. **Done:** tiers are recomputed once a day (at startup and on the first request of a new day) instead of hourly. | `server/` | Teju |
 | Streaks, play history, highest flights | `src/engine.ml` or new `src/history.ml` | Saranya |
 | "New challenge" button, recently seen prompts, local storage, share/stats screens | `web/` | Meira |
 | Avoid-recent-prompts list passed into the round engine | `src/engine.ml` | Saranya |

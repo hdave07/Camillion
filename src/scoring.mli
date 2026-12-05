@@ -15,10 +15,12 @@ type outcome =
 val time_limit_seconds : float
 val miles_for_tier : Tier.t -> int
 
+val balloons_for_tier : Tier.t -> int
+(** Returns the number of balloons awarded for a correct answer of this tier. *)
+
 val classify_submission :
-  elapsed_seconds:float -> matched_tier:Tier.t option -> outcome
-(** Classify a submission using the time since its prompt began. [matched_tier]
-    is [Some tier] for a valid answer and [None] otherwise. A submission at
-    exactly 25 seconds is a timeout. *)
+  elapsed_seconds:float option -> matched_tier:Tier.t option -> outcome option
+(** Returns [None] for a missing, negative, or non-finite elapsed time. A valid
+    elapsed time of 25 seconds or more returns [Some Timed_out]. *)
 
 val altitude_gain : outcome -> int

@@ -11,6 +11,8 @@ type 'prompt t = {
   altitude : int;
 }
 
+let seed_of_date ~year ~month ~day = (year * 10_000) + (month * 100) + day
+
 let pick_prompts ~seed ~count ~prompt_id prompts =
   let seen = Hashtbl.create (List.length prompts) in
   let distinct =
@@ -52,9 +54,12 @@ let altitude round = round.altitude
 let submit ~elapsed_seconds ~matched_tier round =
   match round.remaining with
   | [] -> None
-  | _ :: remaining ->
-      let outcome =
-        Scoring.classify_submission ~elapsed_seconds ~matched_tier
-      in
-      let altitude = round.altitude + Scoring.altitude_gain outcome in
-      Some (outcome, { remaining; altitude })
+  | _ :: remaining -> (
+      match
+        Scoring.classify_submission ~elapsed_seconds:(Some elapsed_seconds)
+          ~matched_tier
+      with
+      | None -> None
+      | Some outcome ->
+          let altitude = round.altitude + Scoring.altitude_gain outcome in
+          Some (outcome, { remaining; altitude }))

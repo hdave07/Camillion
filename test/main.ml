@@ -14,6 +14,7 @@ let () =
            Test_matcher.suite;
            Test_api.suite;
            Test_service.suite;
+           Test_answer_store.suite;
            Test_bank_audit.suite;
            Test_engine.suite;
            Test_bank.suite;
