@@ -226,7 +226,66 @@ let fetch_tests =
       | Error msg -> assert_failure msg );
   ]
 
+(** [tier_str t] is the name of tier [t], for failure messages. *)
+let tier_str (t : Camillion.Tier.t) : string =
+  match t with
+  | Camillion.Tier.Sand -> "Sand"
+  | Camillion.Tier.Breeze -> "Breeze"
+  | Camillion.Tier.Updraft -> "Updraft"
+  | Camillion.Tier.JetStream -> "JetStream"
+  | Camillion.Tier.OneInACamillion -> "OneInACamillion"
+  | Camillion.Tier.Interstellar -> "Interstellar"
+
+(** [tiers ts] is a readable form of the tier list [ts]. *)
+let tiers (ts : Camillion.Tier.t list) : string =
+  "[" ^ String.concat "; " (List.map tier_str ts) ^ "]"
+
+(** [check_tiers name views expected] is a test that [tiers_from_views views]
+    is [expected]. *)
+let check_tiers (name : string) (views : (string * int) list)
+    (expected : Camillion.Tier.t list) : test =
+  name >:: fun _ ->
+  assert_equal ~printer:tiers expected (Views.tiers_from_views views)
+
+(* Expected tiers, by hand: sort by views (most first); a group of answers with
+   equal views at positions [start] to [stop - 1] of [n] has percentile
+   (start + stop) / (2n); then Sand < 0.20 <= Breeze < 0.40 <= Updraft < 0.60
+   <= JetStream < 0.80 <= OneInACamillion < 0.95 <= Interstellar. *)
+let tier_tests =
+  let open Camillion.Tier in
+  [
+    (* percentiles 1/8, 3/8, 5/8, 7/8 *)
+    check_tiers "more views is more common"
+      [ ("H", 400); ("O", 300); ("Ne", 200); ("Xe", 100) ]
+      [ Sand; Breeze; JetStream; OneInACamillion ];
+    (* same answers, not sorted: tiers follow the input order *)
+    check_tiers "tiers are in the input order"
+      [ ("Xe", 100); ("H", 400); ("Ne", 200); ("O", 300) ]
+      [ OneInACamillion; Sand; JetStream; Breeze ];
+    (* one group of 2 at positions 0-1: (0 + 2) / 4 = 0.5 *)
+    check_tiers "equal views get the same tier"
+      [ ("A", 500); ("B", 500) ]
+      [ Updraft; Updraft ];
+    (* (0 + 1) / 2 = 0.5 *)
+    check_tiers "a single answer is in the middle" [ ("A", 10) ] [ Updraft ];
+    (* A: (0 + 1) / 4 = 0.25; B: (1 + 2) / 4 = 0.75 *)
+    check_tiers "an answer with 0 views is the rarer one"
+      [ ("A", 100); ("B", 0) ]
+      [ Breeze; JetStream ];
+    check_tiers "no views at all is all Sand"
+      [ ("A", 0); ("B", 0); ("C", 0) ]
+      [ Sand; Sand; Sand ];
+    check_tiers "no answers is no tiers" [] [];
+    (* 20 answers with views 20, 19, ..., 1: the most viewed is at (0 + 1) / 40
+       = 0.025 and the least viewed at (19 + 20) / 40 = 0.975 *)
+    ( "20 answers reach both Sand and Interstellar" >:: fun _ ->
+      let views = List.init 20 (fun i -> (string_of_int i, 20 - i)) in
+      let result = Views.tiers_from_views views in
+      assert_equal ~printer:tier_str Sand (List.hd result);
+      assert_equal ~printer:tier_str Interstellar (List.nth result 19) );
+  ]
+
 let suite =
   "views"
   >::: url_tests @ total_tests @ page_tests @ read_tests @ views_of_tests
-       @ fetch_tests
+       @ fetch_tests @ tier_tests

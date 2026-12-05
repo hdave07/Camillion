@@ -130,3 +130,34 @@ let views_of (views : (string * int) list) (title : string) : int =
   List.fold_left
     (fun total (page, n) -> if page = title then total + n else total)
     0 views
+
+(** [tiers_from_views views] is one starting tier per answer in [views]
+    (pairs of an answer and its page views), in the same order, from
+    Rarity's cutoffs: more views means a more common tier. Every answer is
+    [Sand] if there are no views or Rarity rejects the input. *)
+let tiers_from_views (views : (string * int) list) : Camillion.Tier.t list =
+  (* total views in this prompt *)
+  let total = List.fold_left (fun sum (_, v) -> sum + v) 0 views in
+  (* fallback: every answer is Sand *)
+  let all_sand = List.map (fun _ -> Camillion.Tier.Sand) views in
+  if total = 0 then all_sand
+  else
+    (* one Rarity record per answer *)
+    let counts =
+      List.map
+        (fun (name, v) ->
+          {
+            Camillion.Rarity.answer = name;
+            player_count = 0;
+            prior_share = float_of_int v /. float_of_int total;
+          })
+        views
+    in
+    (* blend, then assign tiers; keep only the tiers *)
+    match Camillion.Rarity.blend counts with
+    | Error _ -> all_sand
+    | Ok blended -> (
+        match Camillion.Rarity.assign_tiers blended with
+        | Error _ -> all_sand
+        | Ok tiered ->
+            List.map (fun (r : Camillion.Rarity.answer_with_tier) -> r.tier) tiered)
