@@ -7,7 +7,9 @@
  (modules config fetch parse wiki_api alias views)
  (libraries camillion lwt lwt.unix cohttp-lwt-unix lambdasoup yojson)
  (preprocess
-  (pps lwt_ppx)))
+  (pps lwt_ppx))
+ (instrumentation
+  (backend bisect_ppx)))
 
 ; The program [make scrape] runs.
 

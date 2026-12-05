@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8"/>
+    <title>alias.ml &mdash; Coverage report</title>
+    <meta name="description" content="95.74% coverage in scraper/alias.ml">
+    <link rel="stylesheet" href="../coverage.css"/>
+    <script src="../highlight.pack.js"></script>
+    <script>hljs.initHighlightingOnLoad();</script>
+  </head>
+  <body>
+    <div id="header">
+      <h1>
+        <a href="../index.html">
+          <span class="dirname">scraper/</span>alias.ml
+        </a>
+      </h1>
+      <h2>95.74%</h2>
+    </div>
+    <div id="navbar">
+      <span class="some-visited" style="top:31.07%"></span>
+    </div>
+    <div id="report">
+      <div id="lines-layer">
+        <pre>
+<a id="L1"></a><span > </span>
+<a id="L2"></a><span > </span>
+<a id="L3"></a><span > </span>
+<a id="L4"></a><span > </span>
+<a id="L5"></a><span > </span>
+<a id="L6"></a><span > </span>
+<a id="L7"></a><span > </span>
+<a id="L8"></a><span > </span>
+<a id="L9"></a><span > </span>
+<a id="L10"></a><span > </span>
+<a id="L11"></a><span > </span>
+<a id="L12"></a><span > </span>
+<a id="L13"></a><span > </span>
+<a id="L14"></a><span > </span>
+<a id="L15"></a><span > </span>
+<a id="L16"></a><span > </span>
+<a id="L17"></a><span > </span>
+<a id="L18"></a><span > </span>
+<a id="L19"></a><span > </span>
+<a id="L20"></a><span > </span>
+<a id="L21"></a><span > </span>
+<a id="L22"></a><span class="visited"> </span>
+<a id="L23"></a><span class="visited"> </span>
+<a id="L24"></a><span > </span>
+<a id="L25"></a><span > </span>
+<a id="L26"></a><span > </span>
+<a id="L27"></a><span > </span>
+<a id="L28"></a><span > </span>
+<a id="L29"></a><span > </span>
+<a id="L30"></a><span > </span>
+<a id="L31"></a><span class="visited"> </span>
+<a id="L32"></a><span class="some-visited"> </span>
+<a id="L33"></a><span > </span>
+<a id="L34"></a><span > </span>
+<a id="L35"></a><span > </span>
+<a id="L36"></a><span > </span>
+<a id="L37"></a><span > </span>
+<a id="L38"></a><span > </span>
+<a id="L39"></a><span class="visited"> </span>
+<a id="L40"></a><span > </span>
+<a id="L41"></a><span > </span>
+<a id="L42"></a><span > </span>
+<a id="L43"></a><span > </span>
+<a id="L44"></a><span class="visited"> </span>
+<a id="L45"></a><span > </span>
+<a id="L46"></a><span > </span>
+<a id="L47"></a><span > </span>
+<a id="L48"></a><span > </span>
+<a id="L49"></a><span > </span>
+<a id="L50"></a><span > </span>
+<a id="L51"></a><span > </span>
+<a id="L52"></a><span > </span>
+<a id="L53"></a><span class="visited"> </span>
+<a id="L54"></a><span class="visited"> </span>
+<a id="L55"></a><span class="visited"> </span>
+<a id="L56"></a><span > </span>
+<a id="L57"></a><span > </span>
+<a id="L58"></a><span > </span>
+<a id="L59"></a><span > </span>
+<a id="L60"></a><span class="visited"> </span>
+<a id="L61"></a><span > </span>
+<a id="L62"></a><span > </span>
+<a id="L63"></a><span > </span>
+<a id="L64"></a><span > </span>
+<a id="L65"></a><span > </span>
+<a id="L66"></a><span > </span>
+<a id="L67"></a><span > </span>
+<a id="L68"></a><span class="visited"> </span>
+<a id="L69"></a><span > </span>
+<a id="L70"></a><span > </span>
+<a id="L71"></a><span > </span>
+<a id="L72"></a><span > </span>
+<a id="L73"></a><span > </span>
+<a id="L74"></a><span > </span>
+<a id="L75"></a><span class="visited"> </span>
+<a id="L76"></a><span class="visited"> </span>
+<a id="L77"></a><span class="visited"> </span>
+<a id="L78"></a><span class="visited"> </span>
+<a id="L79"></a><span > </span>
+<a id="L80"></a><span class="visited"> </span>
+<a id="L81"></a><span class="visited"> </span>
+<a id="L82"></a><span class="visited"> </span>
+<a id="L83"></a><span > </span>
+<a id="L84"></a><span > </span>
+<a id="L85"></a><span > </span>
+<a id="L86"></a><span > </span>
+<a id="L87"></a><span > </span>
+<a id="L88"></a><span > </span>
+<a id="L89"></a><span > </span>
+<a id="L90"></a><span > </span>
+<a id="L91"></a><span > </span>
+<a id="L92"></a><span > </span>
+<a id="L93"></a><span > </span>
+<a id="L94"></a><span class="visited"> </span>
+<a id="L95"></a><span class="visited"> </span>
+<a id="L96"></a><span > </span>
+<a id="L97"></a><span class="visited"> </span>
+<a id="L98"></a><span > </span>
+<a id="L99"></a><span > </span>
+<a id="L100"></a><span > </span>
+<a id="L101"></a><span > </span>
+<a id="L102"></a><span class="visited"> </span>
+<a id="L103"></a><span > </span>
+</pre>
+      </div>
+      <div id="text-layer">
+        <pre id="line-numbers">
+<a href="#L1">  1</a>
+<a href="#L2">  2</a>
+<a href="#L3">  3</a>
+<a href="#L4">  4</a>
+<a href="#L5">  5</a>
+<a href="#L6">  6</a>
+<a href="#L7">  7</a>
+<a href="#L8">  8</a>
+<a href="#L9">  9</a>
+<a href="#L10"> 10</a>
+<a href="#L11"> 11</a>
+<a href="#L12"> 12</a>
+<a href="#L13"> 13</a>
+<a href="#L14"> 14</a>
+<a href="#L15"> 15</a>
+<a href="#L16"> 16</a>
+<a href="#L17"> 17</a>
+<a href="#L18"> 18</a>
+<a href="#L19"> 19</a>
+<a href="#L20"> 20</a>
+<a href="#L21"> 21</a>
+<a href="#L22"> 22</a>
+<a href="#L23"> 23</a>
+<a href="#L24"> 24</a>
+<a href="#L25"> 25</a>
+<a href="#L26"> 26</a>
+<a href="#L27"> 27</a>
+<a href="#L28"> 28</a>
+<a href="#L29"> 29</a>
+<a href="#L30"> 30</a>
+<a href="#L31"> 31</a>
+<a href="#L32"> 32</a>
+<a href="#L33"> 33</a>
+<a href="#L34"> 34</a>
+<a href="#L35"> 35</a>
+<a href="#L36"> 36</a>
+<a href="#L37"> 37</a>
+<a href="#L38"> 38</a>
+<a href="#L39"> 39</a>
+<a href="#L40"> 40</a>
+<a href="#L41"> 41</a>
+<a href="#L42"> 42</a>
+<a href="#L43"> 43</a>
+<a href="#L44"> 44</a>
+<a href="#L45"> 45</a>
+<a href="#L46"> 46</a>
+<a href="#L47"> 47</a>
+<a href="#L48"> 48</a>
+<a href="#L49"> 49</a>
+<a href="#L50"> 50</a>
+<a href="#L51"> 51</a>
+<a href="#L52"> 52</a>
+<a href="#L53"> 53</a>
+<a href="#L54"> 54</a>
+<a href="#L55"> 55</a>
+<a href="#L56"> 56</a>
+<a href="#L57"> 57</a>
+<a href="#L58"> 58</a>
+<a href="#L59"> 59</a>
+<a href="#L60"> 60</a>
+<a href="#L61"> 61</a>
+<a href="#L62"> 62</a>
+<a href="#L63"> 63</a>
+<a href="#L64"> 64</a>
+<a href="#L65"> 65</a>
+<a href="#L66"> 66</a>
+<a href="#L67"> 67</a>
+<a href="#L68"> 68</a>
+<a href="#L69"> 69</a>
+<a href="#L70"> 70</a>
+<a href="#L71"> 71</a>
+<a href="#L72"> 72</a>
+<a href="#L73"> 73</a>
+<a href="#L74"> 74</a>
+<a href="#L75"> 75</a>
+<a href="#L76"> 76</a>
+<a href="#L77"> 77</a>
+<a href="#L78"> 78</a>
+<a href="#L79"> 79</a>
+<a href="#L80"> 80</a>
+<a href="#L81"> 81</a>
+<a href="#L82"> 82</a>
+<a href="#L83"> 83</a>
+<a href="#L84"> 84</a>
+<a href="#L85"> 85</a>
+<a href="#L86"> 86</a>
+<a href="#L87"> 87</a>
+<a href="#L88"> 88</a>
+<a href="#L89"> 89</a>
+<a href="#L90"> 90</a>
+<a href="#L91"> 91</a>
+<a href="#L92"> 92</a>
+<a href="#L93"> 93</a>
+<a href="#L94"> 94</a>
+<a href="#L95"> 95</a>
+<a href="#L96"> 96</a>
+<a href="#L97"> 97</a>
+<a href="#L98"> 98</a>
+<a href="#L99"> 99</a>
+<a href="#L100">100</a>
+<a href="#L101">101</a>
+<a href="#L102">102</a>
+<a href="#L103">103</a>
+</pre>
+<pre><code class="ocaml">(* alias.ml
+
+   Owner: Harini (primary), Roma (secondary)
+
+   Turns Wikipedia redirect titles into alternate names (aliases) for answers.
+   Pure: no network or file IO, so every rule can be tested on its own.
+
+   Most redirects are spellings the matcher already accepts ("Ivory coast",
+   "Cote d'Ivoire") or junk ("ISO 3166-1:CI", "Hey Jude (song)", "Element 1").
+   An alias is only kept if it is a plausible thing to type and the matcher
+   would not accept it already. *)
+
+(** [max_words] is the most words an alias may have. Longer redirects are
+    usually quotes or descriptions, e.g. "Take a sad song and make it better".
+*)
+let max_words = 4
+
+(** [is_plain_char c] is [true] iff [c] is an ASCII letter, a space, or one of
+    the punctuation marks ['\''], ['-'], ['.'], [','], ['/'], ['&amp;'], ['!'].
+    Digits and other symbols (e.g. [':'], ['('], ['=']) are not plain. *)
+let is_plain_char (c : char) : bool =
+  <span data-count="346">(</span>c &gt;= 'a' &amp;&amp; <span data-count="225">c</span> &lt;= 'z'<span data-count="218">)</span>
+  || (c &gt;= 'A' &amp;&amp; <span data-count="71">c</span> &lt;= 'Z'<span data-count="64">)</span>
+  || String.contains " '-.,/&amp;!" c
+
+(** [is_latin_letter_byte c] is [true] iff [c] can be part of an accented Latin
+    letter such as "é", "ô" or "ñ" (U+00C0 to U+017F) in UTF-8: the first byte
+    of such a letter is [0xC3], [0xC4] or [0xC5], and its second byte is between
+    [0x80] and [0xBF]. *)
+let is_latin_letter_byte (c : char) : bool =
+  <span data-count="16">l</span>et code = Char.code c in
+  <span data-count="16">(</span>code &gt;= 0x80 &amp;&amp; <span data-count="7">c</span>ode &lt;= 0xBF<span data-count="2">)</span> || code = 0xC<span data-count="2">3</span> || code = 0xC<span data-count="0">4</span> || code = 0xC<span data-count="0">5</span>
+
+(** [has_only_letters s] is [true] iff every character of [s] [is_plain_char] or
+    is part of an accented Latin letter. So "Côte d'Ivoire" and "Naija" pass,
+    but "O₂", "₂₆Fe", "O=O", "ISO 3166-1:CI", "Hey Jude (song)" and "Miṣr" do
+    not. *)
+let has_only_letters (s : string) : bool =
+  <span data-count="34">S</span>tring.for_all (fun c -&gt; <span data-count="346">i</span>s_plain_cha<span data-count="346">r</span> <span data-count="330">c</span> || is_latin_letter_byte c) s
+
+(** [word_count s] is the number of words in [s], where words are separated by
+    one or more spaces. *)
+let word_count (s : string) : int =
+  <span data-count="23">L</span>ist.length (List.filte<span data-count="23">r</span> (fun w -&gt; <span data-count="57">w</span> &lt;&gt; "") (String.split_on_cha<span data-count="23">r</span> ' ' s))
+
+(** [is_usable title] is [true] iff [title] could be typed as an answer: it
+    [has_only_letters] (so no codes like "ISO 3166-1:CI", disambiguations like
+    "Hey Jude (song)", numbers like "Element 1", or symbols like "O₂"), it has
+    at most [max_words] words, and it has at least one letter after
+    {!Camillion.Normalizer.normalize}. Short acronyms such as "UK" or "DRC" are
+    usable. *)
+let is_usable (title : string) : bool =
+  <span data-count="34">h</span>as_only_letter<span data-count="34">s</span> title
+  &amp;&amp; <span data-count="22">w</span>ord_coun<span data-count="22">t</span> title &lt;= max_words
+  &amp;&amp; <span data-count="20">C</span>amillion.Normalizer.normaliz<span data-count="20">e</span> title &lt;&gt; ""
+
+(** [entry name aliases] is a matcher entry for an answer called [name] with
+    [aliases]. The tier does not matter for matching, so it is [Sand]. *)
+let entry (name : string) (aliases : string list) : Camillion.Matcher.entry =
+  <span data-count="17">{</span> name; aliases; tier = Camillion.Tier.Sand }
+
+(** [already_accepted canonical kept candidate] is [true] iff the matcher would
+    already accept [candidate] as the answer [canonical] with aliases [kept],
+    e.g. because it differs only in case, accents, a leading "the", a plural, or
+    a small typo. *)
+let already_accepted (canonical : string) (kept : string list)
+    (candidate : string) : bool =
+  <span data-count="17">C</span>amillion.Matcher.match_answe<span data-count="17">r</span> [ entr<span data-count="17">y</span> canonical kept ] candidate &lt;&gt; None
+
+(** [aliases_for canonical candidates] is the aliases to keep for the answer
+    [canonical], from [candidates] in order: each candidate that [is_usable] and
+    is not [already_accepted] given the aliases kept before it. So of two
+    candidates that the matcher treats as the same, only the first is kept. *)
+let aliases_for (canonical : string) (candidates : string list) : string list =
+  <span data-count="4">l</span>et rec go kept rest =
+    <span data-count="23">m</span>atch rest with
+    | <span data-count="4">[</span>] -&gt; List.rev kept
+    | <span data-count="19">c</span>andidate :: tail -&gt;
+        if
+          is_usabl<span data-count="19">e</span> candidate &amp;&amp; <span data-count="13">n</span>ot (already_accepte<span data-count="13">d</span> canonical kept candidate)
+        then <span data-count="3">g</span>o (candidate :: kept) tail
+        else <span data-count="16">g</span>o kept tail
+  in
+  go [] candidates
+
+(** [remove_conflicts answers] is [answers] (pairs of a canonical name and its
+    aliases, for one prompt) with every alias removed that some other answer in
+    [answers] would also accept (by its name or one of its aliases). For
+    example, "Nigeria" as an alias of Niger is removed when Nigeria is also an
+    answer. This stops an alias from leading a player to a different answer.
+    Order is kept. *)
+let remove_conflicts (answers : (string * string list) list) :
+    (string * string list) list =
+  <span data-count="2">l</span>et accepted_by_other name alias =
+    <span data-count="4">L</span>ist.exists
+      (fun (other, other_aliases) -&gt;
+        <span data-count="8">o</span>ther &lt;&gt; name &amp;&amp; <span data-count="4">a</span>lready_accepted other other_aliases alias)
+      answers
+  in
+  List.map
+    (fun (name, aliases) -&gt;
+      <span data-count="4">(</span>name, List.filte<span data-count="4">r</span> (fun a -&gt; <span data-count="4">n</span>ot (accepted_by_othe<span data-count="4">r</span> name a)) aliases))
+    answers
+</code></pre>
+      </div>
+    </div>
+    <script src="../coverage.js"></script>
+  </body>
+</html>
