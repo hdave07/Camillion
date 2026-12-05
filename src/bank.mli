@@ -26,4 +26,9 @@ type error = {
 }
 
 val load : Yojson.Basic.t -> prompt list * error list
+
+(** Load named, already-parsed banks and report prompt IDs shared across
+    different source files. Parse errors include their source filename. *)
+val load_banks : (string * Yojson.Basic.t) list -> prompt list * error list
+
 val parse_answer : Yojson.Basic.t -> (answer, string) result

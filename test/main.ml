@@ -14,9 +14,14 @@ let () =
            Test_matcher.suite;
            Test_api.suite;
            Test_service.suite;
+           Test_answer_store.suite;
            Test_bank_audit.suite;
            Test_engine.suite;
            Test_bank.suite;
            Test_parse.suite;
+           Test_wiki_api.suite;
+           Test_alias.suite;
+           Test_views.suite;
            Test_present.suite;
+           Test_rarity.suite;
          ])

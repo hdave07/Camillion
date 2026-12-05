@@ -34,14 +34,14 @@ make test     # run all OUnit tests (dune test)
 make serve
 ```
 
-Then open **http://localhost:8080**. Upon opening, you will see a start screen, then a round of 3 prompts with a 25-second countdown. You can stop the server with `Ctrl+C`.
+Then open **http://localhost:8080**. Upon opening, you will see a start screen, then a round of 7 prompts with a 25-second countdown. You can stop the server with `Ctrl+C`.
 
 ## To test the server directly
 
 With `make serve` running, in a second terminal:
 
 ```sh
-curl localhost:8080/api/round                 # today's 3 prompts
+curl localhost:8080/api/round                 # today's 7 prompts
 curl "localhost:8080/api/round?seed=42"       # the round for another seed
 curl -X POST -d '{"prompt_id":"wiki-elements","text":"aluminum","elapsed_seconds":4.2}' localhost:8080/api/answer   # match: Aluminium (typo/spelling)
 curl -X POST -d '{"prompt_id":"wiki-africa","text":"cote d ivoire","elapsed_seconds":6}' localhost:8080/api/answer    # match: Côte d'Ivoire (accents)
@@ -68,6 +68,10 @@ This downloads the Wikipedia list pages in `scraper/config.ml` (cached in
 - `data/bank/scraped.json` holds four prompts from Wikipedia (chemical
   elements, African countries, European countries, Beatles songs). Its answers
   have no alternate names yet and all use the placeholder tier `Sand`.
+- Every answer accepted in time is counted and saved in `data/answers.json`
+  (not committed). Once a day, each prompt with at least 20 recorded answers
+  gets new tiers from those counts, so answers many players give become
+  common and score less.
 - Balloon counts are placeholders (1 for Sand up to 6 for Interstellar) until
   they're added to the scoring module.
 - `make play` (the terminal version in `bin/`) is not implemented yet.

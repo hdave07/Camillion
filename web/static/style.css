@@ -384,49 +384,39 @@ h1 {
   animation: bob 2.4s steps(4) infinite;
 }
 
-/* The balloons are tied together just above the camel's hump. */
+/* The balloons are tied in bunches just above the camel's hump: each balloon is
+   placed by the page in sprite pixels, and one SVG draws the strings. */
 #balloons {
   position: relative;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: center;
-  width: calc(36 * var(--u));
   min-height: calc(var(--u) * 3);
-  padding-bottom: calc(var(--u) * 3);
 }
 
-#balloons::after {
-  content: "";
+.cluster {
+  position: relative;
+  height: calc(var(--u) * 26);
+  margin: 0 auto;
+}
+
+.strings {
   position: absolute;
-  left: 50%;
-  bottom: 0;
-  width: 3px;
-  height: calc(var(--u) * 3);
-  margin-left: -1px;
-  background: var(--line);
-}
-
-#balloons:empty::after {
-  display: none;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  stroke: var(--line);
+  stroke-width: 0.35;
+  fill: none;
 }
 
 .balloon {
+  position: absolute;
   width: calc(var(--u) * 6);
-  margin-bottom: calc(var(--u) * -1.5);
 }
 
-.balloon:nth-child(even) {
-  margin-top: calc(var(--u) * 1.5);
-}
-
-.balloon.pop {
-  animation: pop 0.6s steps(6) both;
-}
-
-#balloons .more {
-  align-self: center;
-  margin-left: 6px;
+.cluster .more {
+  position: absolute;
+  right: -8px;
+  bottom: calc(var(--u) * 8);
   padding: 2px 6px;
   border: 3px solid var(--line);
   background: var(--gold);
