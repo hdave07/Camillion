@@ -135,12 +135,7 @@ The bank files currently hold `[]`. Each prompt needs at least: an id, the promp
 ## 6. How to
 
 ### Setup (once per machine)
-```sh
-# macOS system libraries needed by Dream
-brew install gmp libev pkgconf
-# OCaml dependencies listed in dune-project
-opam install . --deps-only --with-test
-```
+Follow [INSTALL.md](../INSTALL.md) at the repo root.
 
 ### Everyday commands
 | Command | What it does |
