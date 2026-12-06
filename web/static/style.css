@@ -756,12 +756,14 @@ input:focus-visible {
 .actions {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 14px;
   margin-top: 8px;
 }
 
 #copy-note {
   min-height: 1.5em;
+  text-align: center;
   margin: 12px 0 0;
   color: var(--muted);
 }
