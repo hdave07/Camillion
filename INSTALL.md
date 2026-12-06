@@ -171,5 +171,5 @@ already committed.
 | `Library "dream" not found` / `Unbound module` | The switch isn't active in this terminal. Run `eval $(opam env --switch=camillion --set-switch)`. |
 | `opam install` fails on `conf-gmp`, `conf-libev`, `conf-libssl` or `conf-pkg-config` | A system library is missing. Redo step 3. |
 | `Cannot open data/bank (run from the repo root)` | `cd` into the `Camillion` folder and run `make serve` again. |
-| macOS: `dune build` or `opam install` dies with `Segmentation fault: 11` / signal SEGV | Your Xcode's SDK is newer than your macOS (check with `xcrun --show-sdk-version` and `sw_vers`), so OCaml was built expecting a `pipe2` system call your macOS doesn't have. Recreate the switch with the check turned off: `opam switch remove camillion`, then `ac_cv_func_pipe2=no opam switch create camillion 5.3.0`, then redo steps 4 to 6. |
+| macOS: `make` or `opam install` crashes with `Segmentation fault` | This can happen when Xcode is newer than macOS. Delete the switch and create it again with `opam switch remove camillion`, then `ac_cv_func_pipe2=no opam switch create camillion 5.3.0`. Then redo steps 4 to 6. |
 | `Address already in use` | Something else is on port 8080. Stop it (maybe an earlier `make serve`) and try again. |
