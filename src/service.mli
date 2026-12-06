@@ -22,11 +22,19 @@ val entry_of_answer : Bank.answer -> Matcher.entry
     canonical name (as [name]), aliases and tier. *)
 
 val round : t -> seed:int -> count:int -> (Api.round_response, string) result
-(** [round t ~seed ~count] is a round of [count] distinct prompts chosen by
-    {!Engine.pick_prompts} with [seed], or as many as the bank has if it has
-    fewer. The same bank and seed always give the same round. The response holds
-    prompt ids and text only, never answers. [Error msg] if the bank is empty or
-    [count < 1]. *)
+(** [round t ~seed ~count] is a round of [count] distinct prompts, no two on the
+    same topic (see {!topics}). The bank is shuffled with
+    {!Engine.pick_prompts} and [seed], and prompts are taken in that order,
+    skipping any that shares a topic with one already taken; if fewer than
+    [count] prompts are on different topics, the round has only those. The same
+    bank and seed always give the same round. The response holds prompt ids and
+    text only, never answers. [Error msg] if the bank is empty or [count < 1]. *)
+
+val topics : Bank.prompt -> string list
+(** [topics p] is what [p] asks about: its normalized text, plus every topic
+    group it belongs to (for example "countries" for "Name a country in
+    Africa" and "Name a country in Asia"). Two prompts sharing any topic are
+    never in the same round. *)
 
 type status =
   | Ok_200

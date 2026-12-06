@@ -34,19 +34,62 @@ let create prompts =
 
 let prompt_count t = List.length t.prompts
 
+(* Prompts that ask the same kind of question. A round never has two prompts
+   that share a group (no "a country in Africa" and "a country in Asia"), and
+   never two prompts whose text is the same once normalized. A prompt can be in
+   more than one group; one in no group only clashes on text. *)
+let topic_groups =
+  [
+    ( "countries",
+      [
+        "wiki-africa"; "wiki-europe"; "wiki-asia"; "wiki-north-america";
+        "wiki-south-america"; "world-capitals";
+      ] );
+    ( "us-states",
+      [ "wiki-us-states"; "wiki-us-capitals"; "wiki-state-birds"; "wiki-state-flowers" ] );
+    ("cities", [ "world-capitals"; "wiki-us-capitals"; "wiki-cities" ]);
+    ("disney", [ "disney"; "wiki-pixar"; "disney-princesses" ]);
+    ("cornell", [ "cornell"; "cornell-colleges" ]);
+    ("songs", [ "wiki-beatles"; "wiki-taylor-swift" ]);
+    ("produce", [ "fruit"; "green-vegetables" ]);
+    ("plants", [ "flowers"; "wiki-state-flowers" ]);
+    ("water", [ "wiki-rivers"; "wiki-lakes" ]);
+    ("places", [ "landmarks"; "wiki-heritage-sites"; "wiki-national-parks" ]);
+    ("sports-teams", [ "wiki-nba-champions"; "nfl-teams"; "mlb-teams" ]);
+  ]
+
+let topics (p : Bank.prompt) =
+  ("text: " ^ Normalizer.normalize p.text)
+  :: List.filter_map
+       (fun (group, ids) -> if List.mem p.id ids then Some group else None)
+       topic_groups
+
+(* The first [count] prompts of [order], skipping any that shares a topic with
+   one already taken. *)
+let rec take_unrelated count taken = function
+  | [] -> []
+  | _ when count = 0 -> []
+  | p :: rest ->
+      let ts = topics p in
+      if List.exists (fun t -> List.mem t taken) ts then
+        take_unrelated count taken rest
+      else p :: take_unrelated (count - 1) (ts @ taken) rest
+
 let round t ~seed ~count =
-  let count = min count (prompt_count t) in
   if prompt_count t = 0 then Error "The question bank has no prompts."
+  else if count < 1 then Error "A round needs at least one prompt."
   else
+    (* Shuffle the whole bank with the seed, then walk it in that order. When
+       nothing clashes this is exactly Engine's first [count] picks. *)
     Result.map
-      (fun picked ->
+      (fun order ->
         {
           Api.prompts =
             List.map
               (fun (p : Bank.prompt) -> { Api.id = p.id; text = p.text })
-              picked;
+              (take_unrelated count [] order);
         })
-      (Engine.pick_prompts ~seed ~count
+      (Engine.pick_prompts ~seed ~count:(prompt_count t)
          ~prompt_id:(fun (p : Bank.prompt) -> p.id)
          t.prompts)
 

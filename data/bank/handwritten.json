@@ -45,7 +45,10 @@
       },
       {
         "canonical": "Kiwi",
-        "aliases": [],
+        "aliases": [
+          "Kiwifruit",
+          "Kiwi fruit"
+        ],
         "tier": "Breeze"
       },
       {
@@ -74,7 +77,9 @@
       },
       {
         "canonical": "Jack Fruit",
-        "aliases": [],
+        "aliases": [
+          "Jackfruit"
+        ],
         "tier": "JetStream"
       },
       {
@@ -194,7 +199,9 @@
       },
       {
         "canonical": "Mandarin",
-        "aliases": [],
+        "aliases": [
+          "Mandarin orange"
+        ],
         "tier": "Breeze"
       },
       {
@@ -238,7 +245,12 @@
       },
       {
         "canonical": "Currant",
-        "aliases": [],
+        "aliases": [
+          "Blackcurrant",
+          "Redcurrant",
+          "Black currant",
+          "Red currant"
+        ],
         "tier": "Updraft"
       },
       {
@@ -554,6 +566,38 @@
           "Pitanga"
         ],
         "tier": "Interstellar"
+      },
+      {
+        "canonical": "Melon",
+        "aliases": [],
+        "tier": "Breeze"
+      },
+      {
+        "canonical": "Acai",
+        "aliases": [
+          "Acai berry"
+        ],
+        "tier": "JetStream"
+      },
+      {
+        "canonical": "Physalis",
+        "aliases": [
+          "Cape gooseberry",
+          "Ground cherry"
+        ],
+        "tier": "JetStream"
+      },
+      {
+        "canonical": "Bilberry",
+        "aliases": [],
+        "tier": "JetStream"
+      },
+      {
+        "canonical": "Kiwi berry",
+        "aliases": [
+          "Hardy kiwi"
+        ],
+        "tier": "OneInACamillion"
       }
     ]
   },
@@ -2187,7 +2231,8 @@
       {
         "canonical": "Labrador Retriever",
         "aliases": [
-          "Lab"
+          "Lab",
+          "Labrador"
         ],
         "tier": "Sand"
       },
@@ -2200,7 +2245,9 @@
       },
       {
         "canonical": "German Shepherd",
-        "aliases": [],
+        "aliases": [
+          "Alsatian"
+        ],
         "tier": "Sand"
       },
       {
@@ -2362,7 +2409,9 @@
       },
       {
         "canonical": "Bernese Mountain Dog",
-        "aliases": [],
+        "aliases": [
+          "Bernese"
+        ],
         "tier": "Breeze"
       },
       {
@@ -4268,7 +4317,8 @@
       {
         "canonical": "Catan",
         "aliases": [
-          "The Settlers of Catan"
+          "The Settlers of Catan",
+          "Settlers"
         ],
         "tier": "Breeze"
       },
@@ -5101,6 +5151,289 @@
         "canonical": "Dots and Boxes",
         "aliases": [],
         "tier": "Interstellar"
+      },
+      {
+        "canonical": "Otrio",
+        "aliases": [],
+        "tier": "Updraft"
+      },
+      {
+        "canonical": "Hungry Hungry Hippos",
+        "aliases": [
+          "Hungry Hippos"
+        ],
+        "tier": "Breeze"
+      },
+      {
+        "canonical": "Kerplunk",
+        "aliases": [],
+        "tier": "Breeze"
+      },
+      {
+        "canonical": "Perfection",
+        "aliases": [],
+        "tier": "Breeze"
+      },
+      {
+        "canonical": "Don't Break the Ice",
+        "aliases": [],
+        "tier": "Updraft"
+      },
+      {
+        "canonical": "Scattergories",
+        "aliases": [],
+        "tier": "Breeze"
+      },
+      {
+        "canonical": "Balderdash",
+        "aliases": [],
+        "tier": "Breeze"
+      },
+      {
+        "canonical": "Apples to Apples",
+        "aliases": [],
+        "tier": "Breeze"
+      },
+      {
+        "canonical": "Cards Against Humanity",
+        "aliases": [],
+        "tier": "Breeze"
+      },
+      {
+        "canonical": "Bananagrams",
+        "aliases": [],
+        "tier": "Breeze"
+      },
+      {
+        "canonical": "Upwords",
+        "aliases": [],
+        "tier": "Updraft"
+      },
+      {
+        "canonical": "Hues and Cues",
+        "aliases": [],
+        "tier": "Updraft"
+      },
+      {
+        "canonical": "Labyrinth",
+        "aliases": [],
+        "tier": "Updraft"
+      },
+      {
+        "canonical": "Pay Day",
+        "aliases": [
+          "Payday"
+        ],
+        "tier": "Updraft"
+      },
+      {
+        "canonical": "Mahjong",
+        "aliases": [
+          "Mah-jongg",
+          "Mahjong solitaire"
+        ],
+        "tier": "Updraft"
+      },
+      {
+        "canonical": "Cribbage",
+        "aliases": [],
+        "tier": "Updraft"
+      },
+      {
+        "canonical": "Shut the Box",
+        "aliases": [],
+        "tier": "Updraft"
+      },
+      {
+        "canonical": "Pente",
+        "aliases": [],
+        "tier": "JetStream"
+      },
+      {
+        "canonical": "Tsuro",
+        "aliases": [],
+        "tier": "JetStream"
+      },
+      {
+        "canonical": "Camel Up",
+        "aliases": [],
+        "tier": "JetStream"
+      },
+      {
+        "canonical": "Jaipur",
+        "aliases": [],
+        "tier": "JetStream"
+      },
+      {
+        "canonical": "Machi Koro",
+        "aliases": [],
+        "tier": "JetStream"
+      },
+      {
+        "canonical": "Takenoko",
+        "aliases": [],
+        "tier": "JetStream"
+      },
+      {
+        "canonical": "Photosynthesis",
+        "aliases": [],
+        "tier": "JetStream"
+      },
+      {
+        "canonical": "Wavelength",
+        "aliases": [],
+        "tier": "Updraft"
+      },
+      {
+        "canonical": "Decrypto",
+        "aliases": [],
+        "tier": "JetStream"
+      },
+      {
+        "canonical": "Just One",
+        "aliases": [],
+        "tier": "JetStream"
+      },
+      {
+        "canonical": "Sushi Go",
+        "aliases": [],
+        "tier": "Updraft"
+      },
+      {
+        "canonical": "Exploding Kittens",
+        "aliases": [],
+        "tier": "Breeze"
+      },
+      {
+        "canonical": "Uno",
+        "aliases": [],
+        "tier": "Breeze"
+      },
+      {
+        "canonical": "Coup",
+        "aliases": [],
+        "tier": "Updraft"
+      },
+      {
+        "canonical": "The Resistance: Avalon",
+        "aliases": [
+          "Avalon"
+        ],
+        "tier": "JetStream"
+      },
+      {
+        "canonical": "Sheriff of Nottingham",
+        "aliases": [],
+        "tier": "JetStream"
+      },
+      {
+        "canonical": "Lost Cities",
+        "aliases": [],
+        "tier": "JetStream"
+      },
+      {
+        "canonical": "Skull",
+        "aliases": [],
+        "tier": "JetStream"
+      },
+      {
+        "canonical": "The Mind",
+        "aliases": [],
+        "tier": "JetStream"
+      },
+      {
+        "canonical": "Clank!",
+        "aliases": [],
+        "tier": "JetStream"
+      },
+      {
+        "canonical": "Hedbanz",
+        "aliases": [
+          "Headbanz"
+        ],
+        "tier": "Updraft"
+      },
+      {
+        "canonical": "Outburst",
+        "aliases": [],
+        "tier": "Updraft"
+      },
+      {
+        "canonical": "Ransom Notes",
+        "aliases": [],
+        "tier": "JetStream"
+      },
+      {
+        "canonical": "Catan Junior",
+        "aliases": [],
+        "tier": "JetStream"
+      },
+      {
+        "canonical": "Monopoly Junior",
+        "aliases": [],
+        "tier": "Updraft"
+      },
+      {
+        "canonical": "Hoot Owl Hoot",
+        "aliases": [],
+        "tier": "OneInACamillion"
+      },
+      {
+        "canonical": "Chicken Cha Cha Cha",
+        "aliases": [],
+        "tier": "OneInACamillion"
+      },
+      {
+        "canonical": "Snail's Pace Race",
+        "aliases": [],
+        "tier": "OneInACamillion"
+      },
+      {
+        "canonical": "Heroquest",
+        "aliases": [],
+        "tier": "JetStream"
+      },
+      {
+        "canonical": "Talisman",
+        "aliases": [],
+        "tier": "JetStream"
+      },
+      {
+        "canonical": "Zombicide",
+        "aliases": [],
+        "tier": "JetStream"
+      },
+      {
+        "canonical": "Mysterium Park",
+        "aliases": [],
+        "tier": "OneInACamillion"
+      },
+      {
+        "canonical": "Love Letter",
+        "aliases": [],
+        "tier": "JetStream"
+      },
+      {
+        "canonical": "Splendor Duel",
+        "aliases": [],
+        "tier": "OneInACamillion"
+      },
+      {
+        "canonical": "Hanabi",
+        "aliases": [],
+        "tier": "JetStream"
+      },
+      {
+        "canonical": "Patchwork Doodle",
+        "aliases": [],
+        "tier": "Interstellar"
+      },
+      {
+        "canonical": "Quacks of Quedlinburg",
+        "aliases": [
+          "Quacks"
+        ],
+        "tier": "JetStream"
       }
     ]
   },
@@ -11520,6 +11853,1778 @@
       },
       {
         "canonical": "Svaneti towers",
+        "aliases": [],
+        "tier": "Interstellar"
+      }
+    ]
+  },
+  {
+    "id": "disney-princesses",
+    "text": "Name a Disney princess",
+    "answers": [
+      {
+        "canonical": "Cinderella",
+        "aliases": [
+          "Princess Cinderella"
+        ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Ariel",
+        "aliases": [
+          "The Little Mermaid",
+          "Princess Ariel"
+        ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Belle",
+        "aliases": [
+          "Princess Belle"
+        ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Jasmine",
+        "aliases": [
+          "Princess Jasmine"
+        ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Snow White",
+        "aliases": [
+          "Princess Snow White"
+        ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Rapunzel",
+        "aliases": [
+          "Princess Rapunzel"
+        ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Aurora",
+        "aliases": [
+          "Sleeping Beauty",
+          "Briar Rose",
+          "Princess Aurora"
+        ],
+        "tier": "Breeze"
+      },
+      {
+        "canonical": "Mulan",
+        "aliases": [
+          "Fa Mulan",
+          "Princess Mulan"
+        ],
+        "tier": "Breeze"
+      },
+      {
+        "canonical": "Tiana",
+        "aliases": [
+          "Princess Tiana"
+        ],
+        "tier": "Breeze"
+      },
+      {
+        "canonical": "Pocahontas",
+        "aliases": [
+          "Princess Pocahontas"
+        ],
+        "tier": "Breeze"
+      },
+      {
+        "canonical": "Moana",
+        "aliases": [
+          "Princess Moana"
+        ],
+        "tier": "Breeze"
+      },
+      {
+        "canonical": "Elsa",
+        "aliases": [
+          "Queen Elsa",
+          "Princess Elsa"
+        ],
+        "tier": "Breeze"
+      },
+      {
+        "canonical": "Anna",
+        "aliases": [
+          "Princess Anna"
+        ],
+        "tier": "Breeze"
+      },
+      {
+        "canonical": "Merida",
+        "aliases": [
+          "Princess Merida"
+        ],
+        "tier": "Updraft"
+      },
+      {
+        "canonical": "Raya",
+        "aliases": [
+          "Princess Raya"
+        ],
+        "tier": "Updraft"
+      },
+      {
+        "canonical": "Sofia",
+        "aliases": [
+          "Sofia the First",
+          "Princess Sofia"
+        ],
+        "tier": "JetStream"
+      },
+      {
+        "canonical": "Vanellope",
+        "aliases": [
+          "Vanellope von Schweetz",
+          "Princess Vanellope"
+        ],
+        "tier": "JetStream"
+      },
+      {
+        "canonical": "Elena",
+        "aliases": [
+          "Elena of Avalor",
+          "Princess Elena"
+        ],
+        "tier": "JetStream"
+      },
+      {
+        "canonical": "Giselle",
+        "aliases": [
+          "Princess Giselle"
+        ],
+        "tier": "JetStream"
+      },
+      {
+        "canonical": "Kida",
+        "aliases": [
+          "Kidagakash",
+          "Princess Kida"
+        ],
+        "tier": "OneInACamillion"
+      },
+      {
+        "canonical": "Leia",
+        "aliases": [
+          "Leia Organa",
+          "Princess Leia"
+        ],
+        "tier": "OneInACamillion"
+      },
+      {
+        "canonical": "Tiger Lily",
+        "aliases": [
+          "Princess Tiger Lily"
+        ],
+        "tier": "OneInACamillion"
+      },
+      {
+        "canonical": "Kiara",
+        "aliases": [
+          "Princess Kiara"
+        ],
+        "tier": "OneInACamillion"
+      },
+      {
+        "canonical": "Melody",
+        "aliases": [
+          "Princess Melody"
+        ],
+        "tier": "OneInACamillion"
+      },
+      {
+        "canonical": "Eilonwy",
+        "aliases": [
+          "Princess Eilonwy"
+        ],
+        "tier": "Interstellar"
+      },
+      {
+        "canonical": "Atta",
+        "aliases": [
+          "Princess Atta"
+        ],
+        "tier": "Interstellar"
+      },
+      {
+        "canonical": "Dot",
+        "aliases": [
+          "Princess Dot"
+        ],
+        "tier": "Interstellar"
+      },
+      {
+        "canonical": "Amber",
+        "aliases": [
+          "Princess Amber"
+        ],
+        "tier": "Interstellar"
+      }
+    ]
+  },
+  {
+    "id": "green-vegetables",
+    "text": "Name a green vegetable",
+    "answers": [
+      {
+        "canonical": "Broccoli",
+        "aliases": [],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Spinach",
+        "aliases": [],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Lettuce",
+        "aliases": [],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Kale",
+        "aliases": [],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Peas",
+        "aliases": [
+          "Green peas"
+        ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Green beans",
+        "aliases": [
+          "String beans"
+        ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Cucumber",
+        "aliases": [],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Celery",
+        "aliases": [],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Zucchini",
+        "aliases": [
+          "Courgette"
+        ],
+        "tier": "Breeze"
+      },
+      {
+        "canonical": "Asparagus",
+        "aliases": [],
+        "tier": "Breeze"
+      },
+      {
+        "canonical": "Brussels sprouts",
+        "aliases": [
+          "Brussel sprouts"
+        ],
+        "tier": "Breeze"
+      },
+      {
+        "canonical": "Cabbage",
+        "aliases": [
+          "Green cabbage"
+        ],
+        "tier": "Breeze"
+      },
+      {
+        "canonical": "Green pepper",
+        "aliases": [
+          "Green bell pepper",
+          "Bell pepper"
+        ],
+        "tier": "Breeze"
+      },
+      {
+        "canonical": "Edamame",
+        "aliases": [],
+        "tier": "Breeze"
+      },
+      {
+        "canonical": "Bok choy",
+        "aliases": [
+          "Pak choi",
+          "Bok choi"
+        ],
+        "tier": "Breeze"
+      },
+      {
+        "canonical": "Arugula",
+        "aliases": [
+          "Rocket"
+        ],
+        "tier": "Breeze"
+      },
+      {
+        "canonical": "Artichoke",
+        "aliases": [],
+        "tier": "Breeze"
+      },
+      {
+        "canonical": "Okra",
+        "aliases": [],
+        "tier": "Breeze"
+      },
+      {
+        "canonical": "Green onion",
+        "aliases": [
+          "Scallion",
+          "Spring onion"
+        ],
+        "tier": "Breeze"
+      },
+      {
+        "canonical": "Romaine",
+        "aliases": [
+          "Romaine lettuce"
+        ],
+        "tier": "Breeze"
+      },
+      {
+        "canonical": "Avocado",
+        "aliases": [],
+        "tier": "Breeze"
+      },
+      {
+        "canonical": "Snap peas",
+        "aliases": [
+          "Sugar snap peas"
+        ],
+        "tier": "Updraft"
+      },
+      {
+        "canonical": "Snow peas",
+        "aliases": [],
+        "tier": "Updraft"
+      },
+      {
+        "canonical": "Collard greens",
+        "aliases": [
+          "Collards"
+        ],
+        "tier": "Updraft"
+      },
+      {
+        "canonical": "Swiss chard",
+        "aliases": [
+          "Chard"
+        ],
+        "tier": "Updraft"
+      },
+      {
+        "canonical": "Leek",
+        "aliases": [],
+        "tier": "Updraft"
+      },
+      {
+        "canonical": "Watercress",
+        "aliases": [
+          "Cress"
+        ],
+        "tier": "Updraft"
+      },
+      {
+        "canonical": "Broccolini",
+        "aliases": [],
+        "tier": "Updraft"
+      },
+      {
+        "canonical": "Broccoli rabe",
+        "aliases": [
+          "Rapini"
+        ],
+        "tier": "Updraft"
+      },
+      {
+        "canonical": "Fava beans",
+        "aliases": [
+          "Broad beans"
+        ],
+        "tier": "Updraft"
+      },
+      {
+        "canonical": "Lima beans",
+        "aliases": [],
+        "tier": "Updraft"
+      },
+      {
+        "canonical": "Jalapeno",
+        "aliases": [
+          "Green chili",
+          "Green chile"
+        ],
+        "tier": "Updraft"
+      },
+      {
+        "canonical": "Iceberg lettuce",
+        "aliases": [
+          "Iceberg"
+        ],
+        "tier": "Updraft"
+      },
+      {
+        "canonical": "Napa cabbage",
+        "aliases": [],
+        "tier": "Updraft"
+      },
+      {
+        "canonical": "Fennel",
+        "aliases": [],
+        "tier": "Updraft"
+      },
+      {
+        "canonical": "Pickle",
+        "aliases": [],
+        "tier": "Updraft"
+      },
+      {
+        "canonical": "Mustard greens",
+        "aliases": [],
+        "tier": "JetStream"
+      },
+      {
+        "canonical": "Turnip greens",
+        "aliases": [],
+        "tier": "JetStream"
+      },
+      {
+        "canonical": "Tomatillo",
+        "aliases": [],
+        "tier": "JetStream"
+      },
+      {
+        "canonical": "Endive",
+        "aliases": [],
+        "tier": "JetStream"
+      },
+      {
+        "canonical": "Escarole",
+        "aliases": [],
+        "tier": "JetStream"
+      },
+      {
+        "canonical": "Bitter melon",
+        "aliases": [
+          "Bitter gourd"
+        ],
+        "tier": "JetStream"
+      },
+      {
+        "canonical": "Chayote",
+        "aliases": [],
+        "tier": "JetStream"
+      },
+      {
+        "canonical": "Romanesco",
+        "aliases": [],
+        "tier": "JetStream"
+      },
+      {
+        "canonical": "Gai lan",
+        "aliases": [
+          "Chinese broccoli"
+        ],
+        "tier": "JetStream"
+      },
+      {
+        "canonical": "Kohlrabi",
+        "aliases": [],
+        "tier": "JetStream"
+      },
+      {
+        "canonical": "Butter lettuce",
+        "aliases": [
+          "Bibb lettuce"
+        ],
+        "tier": "JetStream"
+      },
+      {
+        "canonical": "Green tomato",
+        "aliases": [],
+        "tier": "JetStream"
+      },
+      {
+        "canonical": "Seaweed",
+        "aliases": [
+          "Nori",
+          "Kelp"
+        ],
+        "tier": "JetStream"
+      },
+      {
+        "canonical": "Sorrel",
+        "aliases": [],
+        "tier": "OneInACamillion"
+      },
+      {
+        "canonical": "Dandelion greens",
+        "aliases": [],
+        "tier": "OneInACamillion"
+      },
+      {
+        "canonical": "Purslane",
+        "aliases": [],
+        "tier": "OneInACamillion"
+      },
+      {
+        "canonical": "Nopales",
+        "aliases": [
+          "Cactus paddle",
+          "Nopal"
+        ],
+        "tier": "OneInACamillion"
+      },
+      {
+        "canonical": "Mache",
+        "aliases": [
+          "Lamb's lettuce",
+          "Corn salad"
+        ],
+        "tier": "OneInACamillion"
+      },
+      {
+        "canonical": "Fiddleheads",
+        "aliases": [
+          "Fiddlehead fern"
+        ],
+        "tier": "OneInACamillion"
+      },
+      {
+        "canonical": "Pea shoots",
+        "aliases": [],
+        "tier": "OneInACamillion"
+      },
+      {
+        "canonical": "Celtuce",
+        "aliases": [],
+        "tier": "OneInACamillion"
+      },
+      {
+        "canonical": "Tatsoi",
+        "aliases": [],
+        "tier": "OneInACamillion"
+      },
+      {
+        "canonical": "Mizuna",
+        "aliases": [],
+        "tier": "OneInACamillion"
+      },
+      {
+        "canonical": "Samphire",
+        "aliases": [
+          "Sea beans"
+        ],
+        "tier": "Interstellar"
+      },
+      {
+        "canonical": "Chinese long beans",
+        "aliases": [
+          "Yardlong beans"
+        ],
+        "tier": "Interstellar"
+      },
+      {
+        "canonical": "Moringa",
+        "aliases": [
+          "Drumstick leaves"
+        ],
+        "tier": "Interstellar"
+      },
+      {
+        "canonical": "Water spinach",
+        "aliases": [
+          "Kangkong"
+        ],
+        "tier": "Interstellar"
+      },
+      {
+        "canonical": "Malabar spinach",
+        "aliases": [],
+        "tier": "Interstellar"
+      },
+      {
+        "canonical": "Chaya",
+        "aliases": [],
+        "tier": "Interstellar"
+      }
+    ]
+  },
+  {
+    "id": "greek-gods",
+    "text": "Name a Greek god or goddess",
+    "answers": [
+      {
+        "canonical": "Zeus",
+        "aliases": [],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Poseidon",
+        "aliases": [],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Hades",
+        "aliases": [],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Athena",
+        "aliases": [
+          "Athene"
+        ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Aphrodite",
+        "aliases": [],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Apollo",
+        "aliases": [],
+        "tier": "Breeze"
+      },
+      {
+        "canonical": "Hera",
+        "aliases": [],
+        "tier": "Breeze"
+      },
+      {
+        "canonical": "Ares",
+        "aliases": [],
+        "tier": "Breeze"
+      },
+      {
+        "canonical": "Hermes",
+        "aliases": [],
+        "tier": "Breeze"
+      },
+      {
+        "canonical": "Artemis",
+        "aliases": [],
+        "tier": "Breeze"
+      },
+      {
+        "canonical": "Dionysus",
+        "aliases": [
+          "Dionysos"
+        ],
+        "tier": "Updraft"
+      },
+      {
+        "canonical": "Hephaestus",
+        "aliases": [
+          "Hephaistos"
+        ],
+        "tier": "Updraft"
+      },
+      {
+        "canonical": "Demeter",
+        "aliases": [],
+        "tier": "Updraft"
+      },
+      {
+        "canonical": "Persephone",
+        "aliases": [],
+        "tier": "Updraft"
+      },
+      {
+        "canonical": "Eros",
+        "aliases": [],
+        "tier": "Updraft"
+      },
+      {
+        "canonical": "Nike",
+        "aliases": [],
+        "tier": "Updraft"
+      },
+      {
+        "canonical": "Kronos",
+        "aliases": [
+          "Cronus",
+          "Cronos"
+        ],
+        "tier": "Updraft"
+      },
+      {
+        "canonical": "Gaia",
+        "aliases": [
+          "Gaea"
+        ],
+        "tier": "Updraft"
+      },
+      {
+        "canonical": "Hestia",
+        "aliases": [],
+        "tier": "Updraft"
+      },
+      {
+        "canonical": "Pan",
+        "aliases": [],
+        "tier": "JetStream"
+      },
+      {
+        "canonical": "Hecate",
+        "aliases": [
+          "Hekate"
+        ],
+        "tier": "JetStream"
+      },
+      {
+        "canonical": "Helios",
+        "aliases": [],
+        "tier": "JetStream"
+      },
+      {
+        "canonical": "Iris",
+        "aliases": [],
+        "tier": "JetStream"
+      },
+      {
+        "canonical": "Atlas",
+        "aliases": [],
+        "tier": "JetStream"
+      },
+      {
+        "canonical": "Prometheus",
+        "aliases": [],
+        "tier": "JetStream"
+      },
+      {
+        "canonical": "Rhea",
+        "aliases": [],
+        "tier": "JetStream"
+      },
+      {
+        "canonical": "Nyx",
+        "aliases": [],
+        "tier": "JetStream"
+      },
+      {
+        "canonical": "Hypnos",
+        "aliases": [],
+        "tier": "JetStream"
+      },
+      {
+        "canonical": "Thanatos",
+        "aliases": [],
+        "tier": "JetStream"
+      },
+      {
+        "canonical": "Morpheus",
+        "aliases": [],
+        "tier": "JetStream"
+      },
+      {
+        "canonical": "Nemesis",
+        "aliases": [],
+        "tier": "JetStream"
+      },
+      {
+        "canonical": "Selene",
+        "aliases": [],
+        "tier": "JetStream"
+      },
+      {
+        "canonical": "Eris",
+        "aliases": [],
+        "tier": "JetStream"
+      },
+      {
+        "canonical": "Hebe",
+        "aliases": [],
+        "tier": "JetStream"
+      },
+      {
+        "canonical": "Asclepius",
+        "aliases": [
+          "Asklepios"
+        ],
+        "tier": "JetStream"
+      },
+      {
+        "canonical": "Tyche",
+        "aliases": [],
+        "tier": "OneInACamillion"
+      },
+      {
+        "canonical": "Eos",
+        "aliases": [],
+        "tier": "OneInACamillion"
+      },
+      {
+        "canonical": "Oceanus",
+        "aliases": [
+          "Okeanos"
+        ],
+        "tier": "OneInACamillion"
+      },
+      {
+        "canonical": "Ouranos",
+        "aliases": [
+          "Uranus"
+        ],
+        "tier": "OneInACamillion"
+      },
+      {
+        "canonical": "Chaos",
+        "aliases": [],
+        "tier": "OneInACamillion"
+      },
+      {
+        "canonical": "Hyperion",
+        "aliases": [],
+        "tier": "OneInACamillion"
+      },
+      {
+        "canonical": "Themis",
+        "aliases": [],
+        "tier": "OneInACamillion"
+      },
+      {
+        "canonical": "Mnemosyne",
+        "aliases": [],
+        "tier": "OneInACamillion"
+      },
+      {
+        "canonical": "Boreas",
+        "aliases": [],
+        "tier": "OneInACamillion"
+      },
+      {
+        "canonical": "Zephyrus",
+        "aliases": [],
+        "tier": "OneInACamillion"
+      },
+      {
+        "canonical": "Aeolus",
+        "aliases": [],
+        "tier": "OneInACamillion"
+      },
+      {
+        "canonical": "Triton",
+        "aliases": [],
+        "tier": "OneInACamillion"
+      },
+      {
+        "canonical": "Harmonia",
+        "aliases": [],
+        "tier": "OneInACamillion"
+      },
+      {
+        "canonical": "Erebus",
+        "aliases": [],
+        "tier": "Interstellar"
+      },
+      {
+        "canonical": "Phanes",
+        "aliases": [],
+        "tier": "Interstellar"
+      },
+      {
+        "canonical": "Nereus",
+        "aliases": [],
+        "tier": "Interstellar"
+      },
+      {
+        "canonical": "Pontus",
+        "aliases": [],
+        "tier": "Interstellar"
+      },
+      {
+        "canonical": "Tartarus",
+        "aliases": [],
+        "tier": "Interstellar"
+      },
+      {
+        "canonical": "Ananke",
+        "aliases": [],
+        "tier": "Interstellar"
+      },
+      {
+        "canonical": "Hemera",
+        "aliases": [],
+        "tier": "Interstellar"
+      },
+      {
+        "canonical": "Aether",
+        "aliases": [],
+        "tier": "Interstellar"
+      },
+      {
+        "canonical": "Eileithyia",
+        "aliases": [],
+        "tier": "Interstellar"
+      },
+      {
+        "canonical": "Hygieia",
+        "aliases": [],
+        "tier": "Interstellar"
+      },
+      {
+        "canonical": "Nemea",
+        "aliases": [],
+        "tier": "Interstellar"
+      }
+    ]
+  },
+  {
+    "id": "cornell-colleges",
+    "text": "Name a college or school at Cornell",
+    "answers": [
+      {
+        "canonical": "College of Engineering",
+        "aliases": [
+          "Engineering",
+          "Cornell Engineering"
+        ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "College of Arts and Sciences",
+        "aliases": [
+          "Arts and Sciences",
+          "A&S",
+          "Arts"
+        ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "College of Agriculture and Life Sciences",
+        "aliases": [
+          "CALS",
+          "Agriculture and Life Sciences",
+          "Ag School"
+        ],
+        "tier": "Breeze"
+      },
+      {
+        "canonical": "Nolan School of Hotel Administration",
+        "aliases": [
+          "Hotel School",
+          "Hotel",
+          "Hotelie",
+          "Nolan"
+        ],
+        "tier": "Breeze"
+      },
+      {
+        "canonical": "School of Industrial and Labor Relations",
+        "aliases": [
+          "ILR",
+          "Industrial and Labor Relations"
+        ],
+        "tier": "Breeze"
+      },
+      {
+        "canonical": "Dyson School of Applied Economics and Management",
+        "aliases": [
+          "Dyson",
+          "AEM"
+        ],
+        "tier": "Breeze"
+      },
+      {
+        "canonical": "College of Human Ecology",
+        "aliases": [
+          "Human Ecology",
+          "HumEc",
+          "Hum Ec"
+        ],
+        "tier": "Updraft"
+      },
+      {
+        "canonical": "College of Architecture, Art, and Planning",
+        "aliases": [
+          "AAP",
+          "Architecture, Art, and Planning",
+          "Architecture"
+        ],
+        "tier": "Updraft"
+      },
+      {
+        "canonical": "SC Johnson College of Business",
+        "aliases": [
+          "College of Business",
+          "Business School",
+          "Business"
+        ],
+        "tier": "Updraft"
+      },
+      {
+        "canonical": "College of Veterinary Medicine",
+        "aliases": [
+          "Vet School",
+          "Vet",
+          "Veterinary Medicine"
+        ],
+        "tier": "Updraft"
+      },
+      {
+        "canonical": "Bowers College of Computing and Information Science",
+        "aliases": [
+          "Bowers",
+          "Bowers CIS",
+          "CIS",
+          "Computing and Information Science"
+        ],
+        "tier": "JetStream"
+      },
+      {
+        "canonical": "Law School",
+        "aliases": [
+          "Cornell Law",
+          "Law"
+        ],
+        "tier": "JetStream"
+      },
+      {
+        "canonical": "Johnson Graduate School of Management",
+        "aliases": [
+          "Johnson",
+          "Johnson School",
+          "MBA"
+        ],
+        "tier": "JetStream"
+      },
+      {
+        "canonical": "Brooks School of Public Policy",
+        "aliases": [
+          "Brooks",
+          "Public Policy",
+          "Brooks School"
+        ],
+        "tier": "OneInACamillion"
+      },
+      {
+        "canonical": "Weill Cornell Medicine",
+        "aliases": [
+          "Weill",
+          "Med School",
+          "Medical School",
+          "Weill Cornell"
+        ],
+        "tier": "OneInACamillion"
+      },
+      {
+        "canonical": "Graduate School",
+        "aliases": [
+          "Grad School"
+        ],
+        "tier": "OneInACamillion"
+      },
+      {
+        "canonical": "Cornell Tech",
+        "aliases": [],
+        "tier": "OneInACamillion"
+      }
+    ]
+  },
+  {
+    "id": "nfl-teams",
+    "text": "Name an NFL team",
+    "answers": [
+      {
+        "canonical": "Dallas Cowboys",
+        "aliases": [],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "New England Patriots",
+        "aliases": [
+          "Pats"
+        ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Green Bay Packers",
+        "aliases": [],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Kansas City Chiefs",
+        "aliases": [],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "San Francisco 49ers",
+        "aliases": [
+          "Niners",
+          "Forty Niners"
+        ],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Pittsburgh Steelers",
+        "aliases": [],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "New York Giants",
+        "aliases": [],
+        "tier": "Breeze"
+      },
+      {
+        "canonical": "Philadelphia Eagles",
+        "aliases": [],
+        "tier": "Breeze"
+      },
+      {
+        "canonical": "Chicago Bears",
+        "aliases": [],
+        "tier": "Breeze"
+      },
+      {
+        "canonical": "Buffalo Bills",
+        "aliases": [],
+        "tier": "Breeze"
+      },
+      {
+        "canonical": "Miami Dolphins",
+        "aliases": [],
+        "tier": "Breeze"
+      },
+      {
+        "canonical": "Denver Broncos",
+        "aliases": [],
+        "tier": "Breeze"
+      },
+      {
+        "canonical": "Baltimore Ravens",
+        "aliases": [],
+        "tier": "Breeze"
+      },
+      {
+        "canonical": "New York Jets",
+        "aliases": [],
+        "tier": "Breeze"
+      },
+      {
+        "canonical": "Seattle Seahawks",
+        "aliases": [],
+        "tier": "Breeze"
+      },
+      {
+        "canonical": "Las Vegas Raiders",
+        "aliases": [
+          "Oakland Raiders"
+        ],
+        "tier": "Breeze"
+      },
+      {
+        "canonical": "Detroit Lions",
+        "aliases": [],
+        "tier": "Updraft"
+      },
+      {
+        "canonical": "Los Angeles Rams",
+        "aliases": [
+          "St. Louis Rams"
+        ],
+        "tier": "Updraft"
+      },
+      {
+        "canonical": "Minnesota Vikings",
+        "aliases": [],
+        "tier": "Updraft"
+      },
+      {
+        "canonical": "New Orleans Saints",
+        "aliases": [],
+        "tier": "Updraft"
+      },
+      {
+        "canonical": "Cincinnati Bengals",
+        "aliases": [],
+        "tier": "Updraft"
+      },
+      {
+        "canonical": "Cleveland Browns",
+        "aliases": [],
+        "tier": "Updraft"
+      },
+      {
+        "canonical": "Atlanta Falcons",
+        "aliases": [],
+        "tier": "Updraft"
+      },
+      {
+        "canonical": "Tampa Bay Buccaneers",
+        "aliases": [
+          "Bucs"
+        ],
+        "tier": "Updraft"
+      },
+      {
+        "canonical": "Indianapolis Colts",
+        "aliases": [],
+        "tier": "JetStream"
+      },
+      {
+        "canonical": "Los Angeles Chargers",
+        "aliases": [
+          "San Diego Chargers"
+        ],
+        "tier": "JetStream"
+      },
+      {
+        "canonical": "Washington Commanders",
+        "aliases": [],
+        "tier": "JetStream"
+      },
+      {
+        "canonical": "Arizona Cardinals",
+        "aliases": [],
+        "tier": "JetStream"
+      },
+      {
+        "canonical": "Carolina Panthers",
+        "aliases": [],
+        "tier": "JetStream"
+      },
+      {
+        "canonical": "Houston Texans",
+        "aliases": [],
+        "tier": "JetStream"
+      },
+      {
+        "canonical": "Tennessee Titans",
+        "aliases": [],
+        "tier": "OneInACamillion"
+      },
+      {
+        "canonical": "Jacksonville Jaguars",
+        "aliases": [
+          "Jags"
+        ],
+        "tier": "OneInACamillion"
+      }
+    ]
+  },
+  {
+    "id": "mlb-teams",
+    "text": "Name an MLB team",
+    "answers": [
+      {
+        "canonical": "New York Yankees",
+        "aliases": [],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Boston Red Sox",
+        "aliases": [],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Los Angeles Dodgers",
+        "aliases": [],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Chicago Cubs",
+        "aliases": [],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "New York Mets",
+        "aliases": [],
+        "tier": "Breeze"
+      },
+      {
+        "canonical": "San Francisco Giants",
+        "aliases": [],
+        "tier": "Breeze"
+      },
+      {
+        "canonical": "St. Louis Cardinals",
+        "aliases": [],
+        "tier": "Breeze"
+      },
+      {
+        "canonical": "Atlanta Braves",
+        "aliases": [],
+        "tier": "Breeze"
+      },
+      {
+        "canonical": "Philadelphia Phillies",
+        "aliases": [],
+        "tier": "Breeze"
+      },
+      {
+        "canonical": "Houston Astros",
+        "aliases": [],
+        "tier": "Breeze"
+      },
+      {
+        "canonical": "Chicago White Sox",
+        "aliases": [],
+        "tier": "Updraft"
+      },
+      {
+        "canonical": "Toronto Blue Jays",
+        "aliases": [],
+        "tier": "Updraft"
+      },
+      {
+        "canonical": "Seattle Mariners",
+        "aliases": [],
+        "tier": "Updraft"
+      },
+      {
+        "canonical": "Detroit Tigers",
+        "aliases": [],
+        "tier": "Updraft"
+      },
+      {
+        "canonical": "Texas Rangers",
+        "aliases": [],
+        "tier": "Updraft"
+      },
+      {
+        "canonical": "Baltimore Orioles",
+        "aliases": [],
+        "tier": "Updraft"
+      },
+      {
+        "canonical": "San Diego Padres",
+        "aliases": [],
+        "tier": "Updraft"
+      },
+      {
+        "canonical": "Cleveland Guardians",
+        "aliases": [
+          "Cleveland Indians"
+        ],
+        "tier": "Updraft"
+      },
+      {
+        "canonical": "Minnesota Twins",
+        "aliases": [],
+        "tier": "JetStream"
+      },
+      {
+        "canonical": "Milwaukee Brewers",
+        "aliases": [],
+        "tier": "JetStream"
+      },
+      {
+        "canonical": "Cincinnati Reds",
+        "aliases": [],
+        "tier": "JetStream"
+      },
+      {
+        "canonical": "Pittsburgh Pirates",
+        "aliases": [],
+        "tier": "JetStream"
+      },
+      {
+        "canonical": "Arizona Diamondbacks",
+        "aliases": [
+          "Dbacks",
+          "D-backs"
+        ],
+        "tier": "JetStream"
+      },
+      {
+        "canonical": "Colorado Rockies",
+        "aliases": [],
+        "tier": "JetStream"
+      },
+      {
+        "canonical": "Los Angeles Angels",
+        "aliases": [],
+        "tier": "JetStream"
+      },
+      {
+        "canonical": "Kansas City Royals",
+        "aliases": [],
+        "tier": "JetStream"
+      },
+      {
+        "canonical": "Tampa Bay Rays",
+        "aliases": [],
+        "tier": "OneInACamillion"
+      },
+      {
+        "canonical": "Miami Marlins",
+        "aliases": [
+          "Florida Marlins"
+        ],
+        "tier": "OneInACamillion"
+      },
+      {
+        "canonical": "Washington Nationals",
+        "aliases": [
+          "Nats"
+        ],
+        "tier": "OneInACamillion"
+      },
+      {
+        "canonical": "Athletics",
+        "aliases": [
+          "Oakland Athletics",
+          "A's",
+          "Oakland A's"
+        ],
+        "tier": "OneInACamillion"
+      }
+    ]
+  },
+  {
+    "id": "greek-letters",
+    "text": "Name a letter of the Greek alphabet",
+    "answers": [
+      {
+        "canonical": "Alpha",
+        "aliases": [],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Beta",
+        "aliases": [],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Omega",
+        "aliases": [],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Delta",
+        "aliases": [],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Gamma",
+        "aliases": [],
+        "tier": "Breeze"
+      },
+      {
+        "canonical": "Pi",
+        "aliases": [],
+        "tier": "Breeze"
+      },
+      {
+        "canonical": "Sigma",
+        "aliases": [],
+        "tier": "Breeze"
+      },
+      {
+        "canonical": "Theta",
+        "aliases": [],
+        "tier": "Breeze"
+      },
+      {
+        "canonical": "Lambda",
+        "aliases": [],
+        "tier": "Updraft"
+      },
+      {
+        "canonical": "Epsilon",
+        "aliases": [],
+        "tier": "Updraft"
+      },
+      {
+        "canonical": "Zeta",
+        "aliases": [],
+        "tier": "Updraft"
+      },
+      {
+        "canonical": "Kappa",
+        "aliases": [],
+        "tier": "Updraft"
+      },
+      {
+        "canonical": "Phi",
+        "aliases": [],
+        "tier": "Updraft"
+      },
+      {
+        "canonical": "Mu",
+        "aliases": [],
+        "tier": "Updraft"
+      },
+      {
+        "canonical": "Chi",
+        "aliases": [],
+        "tier": "JetStream"
+      },
+      {
+        "canonical": "Psi",
+        "aliases": [],
+        "tier": "JetStream"
+      },
+      {
+        "canonical": "Tau",
+        "aliases": [],
+        "tier": "JetStream"
+      },
+      {
+        "canonical": "Rho",
+        "aliases": [],
+        "tier": "JetStream"
+      },
+      {
+        "canonical": "Eta",
+        "aliases": [],
+        "tier": "JetStream"
+      },
+      {
+        "canonical": "Iota",
+        "aliases": [],
+        "tier": "OneInACamillion"
+      },
+      {
+        "canonical": "Nu",
+        "aliases": [],
+        "tier": "OneInACamillion"
+      },
+      {
+        "canonical": "Xi",
+        "aliases": [],
+        "tier": "OneInACamillion"
+      },
+      {
+        "canonical": "Omicron",
+        "aliases": [],
+        "tier": "OneInACamillion"
+      },
+      {
+        "canonical": "Upsilon",
+        "aliases": [],
+        "tier": "Interstellar"
+      }
+    ]
+  },
+  {
+    "id": "shakespeare-plays",
+    "text": "Name a play by Shakespeare",
+    "answers": [
+      {
+        "canonical": "Romeo and Juliet",
+        "aliases": [],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Hamlet",
+        "aliases": [],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "Macbeth",
+        "aliases": [],
+        "tier": "Sand"
+      },
+      {
+        "canonical": "A Midsummer Night's Dream",
+        "aliases": [
+          "Midsummer"
+        ],
+        "tier": "Breeze"
+      },
+      {
+        "canonical": "Othello",
+        "aliases": [],
+        "tier": "Breeze"
+      },
+      {
+        "canonical": "King Lear",
+        "aliases": [
+          "Lear"
+        ],
+        "tier": "Breeze"
+      },
+      {
+        "canonical": "Julius Caesar",
+        "aliases": [],
+        "tier": "Breeze"
+      },
+      {
+        "canonical": "The Tempest",
+        "aliases": [],
+        "tier": "Breeze"
+      },
+      {
+        "canonical": "Much Ado About Nothing",
+        "aliases": [],
+        "tier": "Updraft"
+      },
+      {
+        "canonical": "Twelfth Night",
+        "aliases": [],
+        "tier": "Updraft"
+      },
+      {
+        "canonical": "The Merchant of Venice",
+        "aliases": [],
+        "tier": "Updraft"
+      },
+      {
+        "canonical": "The Taming of the Shrew",
+        "aliases": [],
+        "tier": "Updraft"
+      },
+      {
+        "canonical": "As You Like It",
+        "aliases": [],
+        "tier": "Updraft"
+      },
+      {
+        "canonical": "Antony and Cleopatra",
+        "aliases": [],
+        "tier": "Updraft"
+      },
+      {
+        "canonical": "Richard III",
+        "aliases": [],
+        "tier": "Updraft"
+      },
+      {
+        "canonical": "Henry V",
+        "aliases": [],
+        "tier": "JetStream"
+      },
+      {
+        "canonical": "Henry IV, Part 1",
+        "aliases": [
+          "Henry IV",
+          "1 Henry IV"
+        ],
+        "tier": "JetStream"
+      },
+      {
+        "canonical": "The Winter's Tale",
+        "aliases": [],
+        "tier": "JetStream"
+      },
+      {
+        "canonical": "The Comedy of Errors",
+        "aliases": [],
+        "tier": "JetStream"
+      },
+      {
+        "canonical": "Measure for Measure",
+        "aliases": [],
+        "tier": "JetStream"
+      },
+      {
+        "canonical": "Titus Andronicus",
+        "aliases": [],
+        "tier": "JetStream"
+      },
+      {
+        "canonical": "Richard II",
+        "aliases": [],
+        "tier": "JetStream"
+      },
+      {
+        "canonical": "The Merry Wives of Windsor",
+        "aliases": [],
+        "tier": "JetStream"
+      },
+      {
+        "canonical": "Coriolanus",
+        "aliases": [],
+        "tier": "JetStream"
+      },
+      {
+        "canonical": "Henry IV, Part 2",
+        "aliases": [
+          "2 Henry IV"
+        ],
+        "tier": "OneInACamillion"
+      },
+      {
+        "canonical": "All's Well That Ends Well",
+        "aliases": [],
+        "tier": "OneInACamillion"
+      },
+      {
+        "canonical": "Love's Labour's Lost",
+        "aliases": [
+          "Love's Labor's Lost"
+        ],
+        "tier": "OneInACamillion"
+      },
+      {
+        "canonical": "The Two Gentlemen of Verona",
+        "aliases": [],
+        "tier": "OneInACamillion"
+      },
+      {
+        "canonical": "Cymbeline",
+        "aliases": [],
+        "tier": "OneInACamillion"
+      },
+      {
+        "canonical": "Troilus and Cressida",
+        "aliases": [],
+        "tier": "OneInACamillion"
+      },
+      {
+        "canonical": "Pericles",
+        "aliases": [
+          "Pericles, Prince of Tyre"
+        ],
+        "tier": "OneInACamillion"
+      },
+      {
+        "canonical": "Henry VIII",
+        "aliases": [],
+        "tier": "OneInACamillion"
+      },
+      {
+        "canonical": "King John",
+        "aliases": [],
+        "tier": "OneInACamillion"
+      },
+      {
+        "canonical": "Timon of Athens",
+        "aliases": [],
+        "tier": "OneInACamillion"
+      },
+      {
+        "canonical": "Henry VI, Part 1",
+        "aliases": [
+          "Henry VI",
+          "1 Henry VI"
+        ],
+        "tier": "Interstellar"
+      },
+      {
+        "canonical": "Henry VI, Part 2",
+        "aliases": [
+          "2 Henry VI"
+        ],
+        "tier": "Interstellar"
+      },
+      {
+        "canonical": "Henry VI, Part 3",
+        "aliases": [
+          "3 Henry VI"
+        ],
+        "tier": "Interstellar"
+      },
+      {
+        "canonical": "The Two Noble Kinsmen",
         "aliases": [],
         "tier": "Interstellar"
       }

@@ -9089,6 +9089,7 @@
       {
         "canonical": "United States dollar",
         "aliases": [
+          "Dollar", "US dollar",
           "United States of America/Currency", "United States currency",
           "USD", "One american dollar", "Yankee Dollar", "Dollars US",
           "U.S. coin", "American currency", "US Dorra", "US cents",
@@ -9349,6 +9350,7 @@
       {
         "canonical": "Indian rupee",
         "aliases": [
+          "Rupee",
           "Indian silver rupee", "Indian Re", "Indian National Rupee",
           "Sicca rupee", "Indian currency", "Currency of India",
           "Zimbabwean rupee", "Bharat Rs", "Bharat Rupee", "Indian rupiah"
@@ -9458,6 +9460,7 @@
       {
         "canonical": "Swiss franc",
         "aliases": [
+          "Franc",
           "Schweizer Franken", "Franc suisse", "Franco svizzero",
           "Swiss Franken", "Currency of Switzerland"
         ],
@@ -9505,6 +9508,7 @@
       {
         "canonical": "Mexican peso",
         "aliases": [
+          "Peso",
           "MXN", "Currency of Mexico", "Coinage of Mexico",
           "Banknotes of Mexico", "Mexican Twenty Peso banknote",
           "Mexican Un Peso Coinage", "Mexican centavo", "New Mexican peso",

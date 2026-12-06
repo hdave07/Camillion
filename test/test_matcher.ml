@@ -159,6 +159,35 @@ let languages =
     e "Objective-C" [] Tier.JetStream;
   ]
 
+(* Answers that share a last word, for step 3 (the end of a longer name). *)
+let birds =
+  [
+    e "American robin" [] Tier.Sand;
+    e "Northern cardinal" [] Tier.Sand;
+    e "Mountain bluebird" [] Tier.JetStream;
+    e "Eastern bluebird" [] Tier.Updraft;
+    e "Cactus wren" [] Tier.Updraft;
+    e "Carolina wren" [] Tier.Updraft;
+    e "Mallard" [] Tier.Breeze;
+  ]
+
+let presidents =
+  [
+    e "Franklin D. Roosevelt" [ "FDR" ] Tier.Sand;
+    e "Theodore Roosevelt" [] Tier.Breeze;
+    e "John Adams" [] Tier.Updraft;
+    e "John Quincy Adams" [] Tier.Updraft;
+    e "Millard Fillmore" [] Tier.OneInACamillion;
+  ]
+
+let currencies =
+  [
+    e "United States dollar" [ "Dollar" ] Tier.Sand;
+    e "Australian dollar" [] Tier.Sand;
+    e "Canadian dollar" [] Tier.Breeze;
+    e "Japanese yen" [] Tier.Sand;
+  ]
+
 let show = function
   | None -> "None"
   | Some x -> "Some " ^ x.Matcher.name
@@ -210,6 +239,20 @@ let accepted_tests =
     accepts "C# spelled out" languages "C Sharp" "C#";
     accepts "hyphenated name" languages "objective c" "Objective-C";
     rejects "half a symbol is not enough" languages "c+";
+    accepts "end of a name" birds "robin" "American robin";
+    accepts "end of a name, any case" birds "CARDINAL" "Northern cardinal";
+    accepts "end of a name, plural" birds "robins" "American robin";
+    accepts "end of a name, one typo" birds "robbin" "American robin";
+    accepts "surname" presidents "Fillmore" "Millard Fillmore";
+    accepts "short end of a name (3 letters)" currencies "yen" "Japanese yen";
+    accepts "two share it: more common tier wins" presidents "Roosevelt"
+      "Franklin D. Roosevelt";
+    accepts "two share it: more common tier wins (birds)" birds "bluebird"
+      "Eastern bluebird";
+    accepts "alias beats many endings" currencies "dollar"
+      "United States dollar";
+    accepts "full name still exact" presidents "Theodore Roosevelt"
+      "Theodore Roosevelt";
     ( "returns the entry's tier" >:: fun _ ->
       match Matcher.match_answer disney "treasure planet" with
       | Some x -> assert_equal Tier.Interstellar x.Matcher.tier
@@ -230,6 +273,12 @@ let rejected_tests =
     rejects "only punctuation" disney "???";
     rejects "tie between two answers is ambiguous" lemon_melon "Lelon";
     rejects "empty answer list" [] "Frozen";
+    rejects "two share an ending in the same tier" presidents "Adams";
+    rejects "two birds share an ending in the same tier" birds "wren";
+    rejects "first word is not the end of a name" birds "American";
+    rejects "part of a word is not the end of a name" birds "bin";
+    rejects "three or more share an ending" cornell "Hall";
+    rejects "too short to be an ending" presidents "re";
   ]
 
 let suite =

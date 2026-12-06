@@ -83,6 +83,56 @@ let prompt_test (file, (p : Bank.prompt)) =
            (List.length failures)
            (String.concat "\n  " failures))
 
+(* Every prompt needs enough answers that it isn't a short fixed list
+   ("a color of the rainbow"), where guessing is too easy. *)
+let min_answers = 15
+
+let size_test (file, (p : Bank.prompt)) =
+  Printf.sprintf "%s: %s has %d+ answers" file p.id min_answers >:: fun _ ->
+  let n = List.length p.answers in
+  if n < min_answers then
+    assert_failure
+      (Printf.sprintf "%s has only %d answers; a prompt needs at least %d" p.id
+         n min_answers)
+
+(* Real rounds for many seeds: always seven prompts, never two on the same
+   topic. The seeds are every day of 2026 and 2027 plus 500 nine-digit
+   challenge seeds, the two kinds the browser sends. *)
+let round_size = 7
+
+let rounds_test prompts =
+  "real rounds: 7 prompts, no topic twice" >:: fun _ ->
+  let bank = List.map snd prompts in
+  let service = Service.create bank in
+  let by_id id = List.find (fun (p : Bank.prompt) -> p.id = id) bank in
+  let days =
+    List.concat_map
+      (fun year ->
+        List.concat_map
+          (fun month ->
+            List.init 31 (fun d -> Engine.seed_of_date ~year ~month ~day:(d + 1)))
+          (List.init 12 (fun m -> m + 1)))
+      [ 2026; 2027 ]
+  in
+  let seeds = days @ List.init 500 (fun i -> 100_000_000 + (i * 1_799_999)) in
+  List.iter
+    (fun seed ->
+      match Service.round service ~seed ~count:round_size with
+      | Error msg -> assert_failure (Printf.sprintf "seed %d: %s" seed msg)
+      | Ok r ->
+          let ps =
+            List.map (fun (v : Api.prompt_view) -> by_id v.id) r.prompts
+          in
+          assert_equal ~printer:string_of_int round_size (List.length ps);
+          let topics = List.concat_map Service.topics ps in
+          if List.length (List.sort_uniq compare topics) <> List.length topics
+          then
+            assert_failure
+              (Printf.sprintf "seed %d repeats a topic: %s" seed
+                 (String.concat ", "
+                    (List.map (fun (p : Bank.prompt) -> p.id) ps))))
+    seeds
+
 let suite =
   let prompts = real_prompts () in
   "bank audit"
@@ -90,4 +140,5 @@ let suite =
          assert_bool
            "no prompts loaded from data/bank (run dune test from the repo)"
            (prompts <> []) )
-       :: List.map prompt_test prompts
+       :: rounds_test prompts
+       :: (List.map prompt_test prompts @ List.map size_test prompts)
