@@ -26,9 +26,9 @@ desc: >
   lift your camel higher into the sky. The prompts come from Wikipedia lists,
   typos and missing accents still count, and the game keeps track of what
   players answer, so an answer that gets popular slowly becomes worth less.
-  Each part of the game had its own challenges from the scraping Wikipedia lists 
-  into prompts, building and validating the question bank, matching answers 
-  despite typos and accents, picking each day's round and scoring, and 
-  animating the camel's flight in the browser. Our favorite moment was when 
-  all the pieces finally came together completely and we could play a full 
+  Each part of the game had its own challenges like scraping Wikipedia lists
+  into prompts, building and validating the question bank, matching answers
+  despite typos and accents, picking each day's round and scoring, and
+  animating the camel's flight in the browser. Our favorite moment was when
+  all the pieces finally came together and we could play a full
   round from start to finish.
