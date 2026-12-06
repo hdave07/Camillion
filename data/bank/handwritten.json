@@ -4244,6 +4244,11 @@
         "tier": "Sand"
       },
       {
+        "canonical": "Carrom",
+        "aliases": [],
+        "tier": "JetStream"
+      },
+      {
         "canonical": "Monopoly",
         "aliases": [],
         "tier": "Sand"
