@@ -16,6 +16,7 @@ bug-reports: "https://github.com/hdave07/Camillion/issues"
 depends: [
   "ocaml" {>= "5.0"}
   "dune" {>= "3.0"}
+  "bisect_ppx"
   "yojson"
   "lwt"
   "lwt_ppx"

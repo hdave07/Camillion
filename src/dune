@@ -4,4 +4,6 @@
 (library
  (name camillion)
  (public_name camillion)
- (libraries yojson))
+ (libraries yojson)
+ (instrumentation
+  (backend bisect_ppx)))
