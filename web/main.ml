@@ -365,9 +365,11 @@ let update_vehicle ~miles ~balloons =
   set_html "balloons" (balloons_html ~fresh_from:!shown_balloons balloons);
   shown_balloons := max 0 (min max_balloons_shown balloons)
 
-(* A lift-off worth [miles] miles and [balloons] balloons. *)
-let update_scene ~miles ~balloons =
-  update_backdrop ~miles ();
+(* A lift-off worth [miles] miles and [balloons] balloons. The readout counts
+   [shown] miles (the round's running total) when given, while its zone is the
+   one the camel is in. *)
+let update_scene ?shown ~miles ~balloons () =
+  update_backdrop ?shown ~miles ();
   update_vehicle ~miles ~balloons
 
 (* Between prompts the camel comes back down to the sand: the sky and the
@@ -378,8 +380,8 @@ let update_scene ~miles ~balloons =
    so the two never overlap. *)
 let landing : unit Lwt.t ref = ref Lwt.return_unit
 
-let descend () =
-  update_backdrop ~miles:0 ();
+let descend ?shown () =
+  update_backdrop ?shown ~miles:0 ();
   landing :=
     (let* () = Lwt_js.sleep 1.7 in
      update_vehicle ~miles:0 ~balloons:0;
@@ -599,7 +601,8 @@ let rec play ~label ~total ~records round =
             | None -> 0
           in
           let* () = !landing in
-          update_scene ~miles:lift_miles ~balloons:gained;
+          update_scene ~shown:(Engine.altitude round) ~miles:lift_miles
+            ~balloons:gained ();
           let next_label =
             if Engine.current_prompt round = None then "See results"
             else "Next prompt"
@@ -612,7 +615,8 @@ let rec play ~label ~total ~records round =
           in
           (* Back to the sand for the next prompt; after the last one the camel
              stays up for the results screen. *)
-          if Engine.current_prompt round <> None && lift_miles > 0 then descend ();
+          if Engine.current_prompt round <> None && lift_miles > 0 then
+            descend ~shown:(Engine.altitude round) ();
           play ~label ~total ~records:(record :: records) round)
 
 (* ---------- Results: stats, share and what to do next ---------- *)
@@ -793,7 +797,7 @@ and play_round ~seed prompts =
   let total = List.length prompts in
   set_html "app" round_screen_html;
   reset_scene ();
-  update_scene ~miles:0 ~balloons:0;
+  update_scene ~miles:0 ~balloons:0 ();
   let* round, records =
     play ~label:(seed_label seed) ~total ~records:[] (Engine.start prompts)
   in
