@@ -39,14 +39,14 @@ opam switch create camillion 5.3.0
 eval $(opam env --switch=camillion --set-switch)
 ```
 
-Check it worked: `ocaml -version` should print `5.3.0`.
+Check that it worked: `ocaml -version` should print `5.3.0`.
 
 Every time you open a new terminal, run `eval $(opam env --switch=camillion --set-switch)` again
 (or `opam switch camillion` followed by `eval $(opam env)`).
 
 ## 3. Install system libraries
 
-The web server library (Dream) needs a few C libraries.
+The web server library (Dream) needs a some C libraries.
 
 **macOS** (with [Homebrew](https://brew.sh)):
 
@@ -70,8 +70,7 @@ opam install . --deps-only --with-test -y
 ```
 
 This reads `camillion.opam` and installs dune, yojson, lwt, dream,
-js_of_ocaml, cohttp-lwt-unix, lambdasoup, ounit2 and the rest. It can take
-10 to 20 minutes the first time.
+js_of_ocaml, cohttp-lwt-unix, lambdasoup, ounit2 and the rest. Please note that it can take 10 to 20 minutes the first time.
 
 ## 5. Build
 
@@ -80,7 +79,7 @@ make
 ```
 
 (`make` runs `dune build`.) It builds the core library, the server, the
-browser JavaScript, the scraper and the tests. No output means success.
+browser JavaScript, the scraper and the tests. No output means successful build.
 
 ## 6. Run the tests
 
@@ -103,7 +102,7 @@ holds `Makefile` and `dune-project`). The server reads the question bank from
 where you start it. From any other folder it stops with
 `Cannot open data/bank (run from the repo root)`.
 
-## 8. Try it
+## 8. To Try it
 
 Start the server:
 
