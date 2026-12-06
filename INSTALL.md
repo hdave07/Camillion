@@ -1,4 +1,4 @@
-# Installing O' Camillion
+# Installing Camillion
 
 These steps take you from a clean machine to a running game. Run every
 command in a terminal.
