@@ -11,13 +11,9 @@ Camillion is a daily trivia game inspired by [Krillion](https://krillion.io/) in
 
 ## Setup (once per machine)
 
-Requires OCaml 5.0 and opam.
-
-```sh
-brew install gmp libev pkgconf            # macOS system libraries for Dream
-eval $(opam env)
-opam install . --deps-only --with-test    # OCaml dependencies
-```
+See **[INSTALL.md](INSTALL.md)** for supported platforms, creating an opam
+switch, system libraries, installing the OCaml packages, and a first example
+to try.
 
 ## Build and test
 
