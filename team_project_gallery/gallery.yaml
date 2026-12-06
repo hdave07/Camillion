@@ -1,0 +1,34 @@
+group:
+  - name: Meira Chenicheri
+    netid: mc3227
+  - name: Harini Dave
+    netid: hsd43
+  - name: Saranya Pammi
+    netid: sp2654
+  - name: Roma Rangaswamy
+    netid: rr829
+  - name: Teju Vijay
+    netid: tv95
+
+# Set to true only if your team wants a public gallery entry.
+publish: false
+
+title: "O' Camillion"
+git-repo: "https://github.com/hdave07/Camillion"
+demo-video-url: "https://www.youtube.com/watch?v=REPLACE_ME"
+
+desc: >
+  O' Camillion is a daily trivia game, inspired by Krillion, where the rarest
+  correct answer wins.
+  Each day everyone gets the same seven prompts, like "name a chemical
+  element" or "name a Beatles song," and has 25 seconds to answer each one.
+  Common answers earn a single balloon, while rare ones add more balloons and
+  lift your camel higher into the sky. The prompts come from Wikipedia lists,
+  typos and missing accents still count, and the game keeps track of what
+  players answer, so an answer that gets popular slowly becomes worth less.
+  Each part of the game had its own challenges from the scraping Wikipedia lists 
+  into prompts, building and validating the question bank, matching answers 
+  despite typos and accents, picking each day's round and scoring, and 
+  animating the camel's flight in the browser. Our favorite moment was when 
+  all the pieces finally came together completely and we could play a full 
+  round from start to finish.
