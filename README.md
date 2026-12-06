@@ -1,4 +1,4 @@
-# 🐪 O' Camillion 🐪
+# 🐪 Camillion 🐪
 
 Authors:
 - Meira Chenicheri (mc3227)
