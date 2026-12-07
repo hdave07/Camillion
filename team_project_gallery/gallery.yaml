@@ -11,11 +11,11 @@ group:
     netid: tv95
 
 # Set to true only if your team wants a public gallery entry.
-publish: false
+publish: true
 
 title: "O' Camillion"
 git-repo: "https://github.com/hdave07/Camillion"
-demo-video-url: "https://www.youtube.com/watch?v=REPLACE_ME"
+demo-video-url: "https://youtu.be/EvSz5JGn1K0"
 
 desc: >
   O' Camillion is a daily trivia game, inspired by Krillion, where the rarest
