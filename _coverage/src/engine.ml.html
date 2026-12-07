@@ -171,36 +171,36 @@ type 'prompt t = {
   altitude : int;
 }
 
-let seed_of_date ~year ~month ~day = <span data-count="6">(</span>year * 10_000) + (month * 100) + day
+let seed_of_date ~year ~month ~day = <span data-count="750">(</span>year * 10_000) + (month * 100) + day
 
 let pick_prompts ~seed ~count ~prompt_id prompts =
-  <span data-count="19">l</span>et seen = Hashtbl.create (List.lengt<span data-count="19">h</span> prompts) in
-  <span data-count="19">l</span>et distinct =
+  <span data-count="1663">l</span>et seen = Hashtbl.create (List.lengt<span data-count="1663">h</span> prompts) in
+  <span data-count="1663">l</span>et distinct =
     List.filter
       (fun prompt -&gt;
-        <span data-count="84">l</span>et id = prompt_id prompt in
-        <span data-count="84">i</span>f Hashtbl.mem seen id then <span data-count="3">f</span>alse
-        else <span data-count="81">(</span>
+        <span data-count="64285">l</span>et id = prompt_id prompt in
+        <span data-count="64285">i</span>f Hashtbl.mem seen id then <span data-count="3">f</span>alse
+        else <span data-count="64282">(</span>
           Hashtbl.add seen id ();
-          <span data-count="81">t</span>rue))
+          <span data-count="64282">t</span>rue))
       prompts
-    |&gt; <span data-count="19">A</span>rray.of_list
+    |&gt; <span data-count="1663">A</span>rray.of_list
   in
-  <span data-count="19">l</span>et available = Array.length distinct in
-  <span data-count="19">i</span>f count &lt; 1 then <span data-count="2">E</span>rror "A round needs at least one prompt."
-  else <span data-count="17">i</span>f count &gt; available then
+  <span data-count="1663">l</span>et available = Array.length distinct in
+  <span data-count="1663">i</span>f count &lt; 1 then <span data-count="1">E</span>rror "A round needs at least one prompt."
+  else <span data-count="1662">i</span>f count &gt; available then
     <span data-count="1">E</span>rror
       (Printf.sprint<span data-count="1">f</span> "Requested %d prompts, but only %d are available." count
          available)
   else
-    <span data-count="16">l</span>et random = Random.State.make [| seed |] in
-    <span data-count="16">f</span>or i = 0 to count - 1 do
-      <span data-count="52">l</span>et j = i + Random.State.in<span data-count="52">t</span> random (available - i) in
+    <span data-count="1661">l</span>et random = Random.State.make [| seed |] in
+    <span data-count="1661">f</span>or i = 0 to count - 1 do
+      <span data-count="64262">l</span>et j = i + Random.State.in<span data-count="64262">t</span> random (available - i) in
       let prompt = distinct.(i) in
-      <span data-count="52">d</span>istinct.(i) &lt;- distinct.(j);
-      <span data-count="52">d</span>istinct.(j) &lt;- prompt
+      <span data-count="64262">d</span>istinct.(i) &lt;- distinct.(j);
+      <span data-count="64262">d</span>istinct.(j) &lt;- prompt
     done;
-    Ok (Array.to_lis<span data-count="16">t</span> (Array.su<span data-count="16">b</span> distinct 0 count))
+    Ok (Array.to_lis<span data-count="1661">t</span> (Array.su<span data-count="1661">b</span> distinct 0 count))
 
 let start prompts = <span data-count="2">{</span> remaining = prompts; altitude = 0 }
 

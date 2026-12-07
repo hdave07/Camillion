@@ -975,33 +975,33 @@ let latin_fold =
 (* [utf8_2 s i] is the code point of the two-byte UTF-8 sequence starting at
    byte [i], or [None] if bytes [i] and [i + 1] are not one. *)
 let utf8_2 s i =
-  <span data-count="330339">i</span>f i + 1 &gt;= String.lengt<span data-count="330339">h</span> s then <span data-count="1">N</span>one
+  <span data-count="301512">i</span>f i + 1 &gt;= String.lengt<span data-count="301512">h</span> s then <span data-count="1">N</span>one
   else
-    <span data-count="330338">l</span>et b0 = Char.cod<span data-count="330338">e</span> s.[i] and b1 = Char.cod<span data-count="330338">e</span> s.[i + 1] in
-    if b0 land 0xE0 = 0xC0 &amp;&amp; <span data-count="328350">b</span>1 land 0xC0 = 0x80 then
-      <span data-count="328350">S</span>ome (((b0 land 0x1F) lsl 6) lor (b1 land 0x3F))
-    else <span data-count="1988">N</span>one
+    <span data-count="301511">l</span>et b0 = Char.cod<span data-count="301511">e</span> s.[i] and b1 = Char.cod<span data-count="301511">e</span> s.[i + 1] in
+    if b0 land 0xE0 = 0xC0 &amp;&amp; <span data-count="299559">b</span>1 land 0xC0 = 0x80 then
+      <span data-count="299559">S</span>ome (((b0 land 0x1F) lsl 6) lor (b1 land 0x3F))
+    else <span data-count="1952">N</span>one
 
 (* What a three-byte character in the General Punctuation block, U+2000 to
    U+206F (UTF-8 [E2 80 xx] or [E2 81 xx]), becomes: curly apostrophes disappear
    like ['], dashes and the special spaces become a space, and anything else is
    dropped. *)
 let punctuation cp =
-  <span data-count="606">i</span>f cp = 0x201<span data-count="0">8</span> || cp = 0x201<span data-count="408">9</span> then <span data-count="408">"</span>"
-  else <span data-count="198">i</span>f
-    (cp &gt;= 0x2000 &amp;&amp; <span data-count="198">c</span>p &lt;= 0x200A<span data-count="0">)</span>
-    || (cp &gt;= 0x2010 &amp;&amp; <span data-count="198">c</span>p &lt;= 0x2015<span data-count="198">)</span>
+  <span data-count="597">i</span>f cp = 0x201<span data-count="0">8</span> || cp = 0x201<span data-count="407">9</span> then <span data-count="407">"</span>"
+  else <span data-count="190">i</span>f
+    (cp &gt;= 0x2000 &amp;&amp; <span data-count="190">c</span>p &lt;= 0x200A<span data-count="0">)</span>
+    || (cp &gt;= 0x2010 &amp;&amp; <span data-count="190">c</span>p &lt;= 0x2015<span data-count="190">)</span>
     || cp = 0x202<span data-count="0">F</span> || cp = 0x205<span data-count="0">F</span>
-  then <span data-count="198">"</span> "
+  then <span data-count="190">"</span> "
   else <span data-count="0">"</span>"
 
 (* ASCII symbols that change what an answer means are spelled out as words
    instead of being dropped, so "C++" and "C#" stay different from "C", and
    "50%" from "50". *)
 let ascii_symbol_word = function
-  | <span data-count="4350">'</span>&amp;' -&gt; "and"
-  | <span data-count="69">'</span>+' -&gt; "plus"
-  | <span data-count="24">'</span>#' -&gt; "sharp"
+  | <span data-count="3253">'</span>&amp;' -&gt; "and"
+  | <span data-count="275">'</span>+' -&gt; "plus"
+  | <span data-count="215">'</span>#' -&gt; "sharp"
   | <span data-count="1">'</span>@' -&gt; "at"
   | <span data-count="1">'</span>%' -&gt; "percent"
   | <span data-count="1">'</span>$' -&gt; "dollar"
@@ -1013,89 +1013,89 @@ let latin1_symbol_word = function
   | <span data-count="0">0</span>xA2 -&gt; Some "cent"
   | <span data-count="2">0</span>xA3 -&gt; Some "pound"
   | <span data-count="2">0</span>xA5 -&gt; Some "yen"
-  | <span data-count="738">0</span>xB0 -&gt; Some "degree"
-  | <span data-count="327919">_</span> -&gt; None
+  | <span data-count="730">0</span>xB0 -&gt; Some "degree"
+  | <span data-count="299136">_</span> -&gt; None
 
 (* Lowercase, fold accents, and map punctuation to spaces, all in one pass. *)
 let clean s =
-  <span data-count="4786607">l</span>et buf = Buffer.create (String.lengt<span data-count="4786607">h</span> s) in
-  <span data-count="4786607">l</span>et n = String.length s in
-  <span data-count="4786607">l</span>et rec go i =
-    <span data-count="75269302">i</span>f i &lt; n then
-      <span data-count="70482695">m</span>atch s.[i] with
-      | <span data-count="9643843">'</span>A' .. 'Z' | <span data-count="53642606">'</span>a' .. 'z' | <span data-count="10431">'</span>0' .. '9' -&gt;
-          Buffer.add_char buf (Char.lowercase_asci<span data-count="63296880">i</span> s.[i]);
-          <span data-count="63296880">g</span>o (i + 1)
-      | <span data-count="90748">'</span>\'' | <span data-count="254795">'</span>.' -&gt; go (i + 1)
-      | (<span data-count="4350">'</span>&amp;' | <span data-count="69">'</span>+' | <span data-count="24">'</span>#' | <span data-count="1">'</span>@' | <span data-count="1">'</span>%' | <span data-count="1">'</span>$') as c -&gt;
-          Buffer.add_string buf (" " ^ ascii_symbol_wor<span data-count="4446">d</span> c ^ " ");
-          <span data-count="4446">g</span>o (i + 1)
-      | <span data-count="608">'</span>\xE2' when i + 2 &lt; n &amp;&amp; <span data-count="608">s</span>.[i + 1] = '\x82' &amp;&amp; <span data-count="1">s</span>.[i + 2] = '\xAC' -&gt;
+  <span data-count="4762531">l</span>et buf = Buffer.create (String.lengt<span data-count="4762531">h</span> s) in
+  <span data-count="4762531">l</span>et n = String.length s in
+  <span data-count="4762531">l</span>et rec go i =
+    <span data-count="73209798">i</span>f i &lt; n then
+      <span data-count="68447267">m</span>atch s.[i] with
+      | <span data-count="9281130">'</span>A' .. 'Z' | <span data-count="52352569">'</span>a' .. 'z' | <span data-count="12550">'</span>0' .. '9' -&gt;
+          Buffer.add_char buf (Char.lowercase_asci<span data-count="61646249">i</span> s.[i]);
+          <span data-count="61646249">g</span>o (i + 1)
+      | <span data-count="89106">'</span>\'' | <span data-count="195384">'</span>.' -&gt; go (i + 1)
+      | (<span data-count="3253">'</span>&amp;' | <span data-count="275">'</span>+' | <span data-count="215">'</span>#' | <span data-count="1">'</span>@' | <span data-count="1">'</span>%' | <span data-count="1">'</span>$') as c -&gt;
+          Buffer.add_string buf (" " ^ ascii_symbol_wor<span data-count="3746">d</span> c ^ " ");
+          <span data-count="3746">g</span>o (i + 1)
+      | <span data-count="599">'</span>\xE2' when i + 2 &lt; n &amp;&amp; <span data-count="599">s</span>.[i + 1] = '\x82' &amp;&amp; <span data-count="1">s</span>.[i + 2] = '\xAC' -&gt;
           (* the euro sign, U+20AC *)
           <span data-count="1">B</span>uffer.add_string buf " euro ";
           <span data-count="1">g</span>o (i + 3)
-      | <span data-count="607">'</span>\xE2' when i + 2 &lt; n &amp;&amp; <span data-count="607">(</span>s.[i + 1] = '\x80<span data-count="606">'</span> || s.[i + 1] = '\x81<span data-count="0">'</span>) -&gt;
-          <span data-count="606">l</span>et cp =
+      | <span data-count="598">'</span>\xE2' when i + 2 &lt; n &amp;&amp; <span data-count="598">(</span>s.[i + 1] = '\x80<span data-count="597">'</span> || s.[i + 1] = '\x81<span data-count="0">'</span>) -&gt;
+          <span data-count="597">l</span>et cp =
             0x2000
-            lor ((Char.cod<span data-count="606">e</span> s.[i + 1] land 0x3F) lsl 6)
-            lor (Char.cod<span data-count="606">e</span> s.[i + 2] land 0x3F)
+            lor ((Char.cod<span data-count="597">e</span> s.[i + 1] land 0x3F) lsl 6)
+            lor (Char.cod<span data-count="597">e</span> s.[i + 2] land 0x3F)
           in
-          Buffer.add_string buf (punctuatio<span data-count="606">n</span> cp);
-          <span data-count="606">g</span>o (i + 3)
-      | <span data-count="6835219">c</span> when Char.cod<span data-count="6835219">e</span> c &gt;= 0x80 -&gt; <span data-count="330339">(</span>
+          Buffer.add_string buf (punctuatio<span data-count="597">n</span> cp);
+          <span data-count="597">g</span>o (i + 3)
+      | <span data-count="6512184">c</span> when Char.cod<span data-count="6512184">e</span> c &gt;= 0x80 -&gt; <span data-count="301512">(</span>
           match utf8_2 s i with
-          | <span data-count="60">S</span>ome 0xA0 -&gt;
+          | <span data-count="56">S</span>ome 0xA0 -&gt;
               (* non-breaking space *)
               Buffer.add_char buf ' ';
-              <span data-count="60">g</span>o (i + 2)
-          | <span data-count="328290">S</span>ome cp when latin1_symbol_wor<span data-count="328290">d</span> cp &lt;&gt; None -&gt;
-              <span data-count="371">l</span>et word = Option.value (latin1_symbol_wor<span data-count="371">d</span> cp) ~default:"" in
-              <span data-count="371">B</span>uffer.add_string buf (" " ^ word ^ " ");
-              <span data-count="371">g</span>o (i + 2)
-          | <span data-count="327919">S</span>ome cp when cp &gt;= 0xC0 &amp;&amp; <span data-count="327918">c</span>p &lt;= 0x17F -&gt;
-              <span data-count="326005">B</span>uffer.add_string buf latin_fold.(cp - 0xC0);
-              <span data-count="326005">g</span>o (i + 2)
-          | <span data-count="3903">_</span> -&gt; go (i + 1))
-      | <span data-count="6504880">_</span> -&gt;
+              <span data-count="56">g</span>o (i + 2)
+          | <span data-count="299503">S</span>ome cp when latin1_symbol_wor<span data-count="299503">d</span> cp &lt;&gt; None -&gt;
+              <span data-count="367">l</span>et word = Option.value (latin1_symbol_wor<span data-count="367">d</span> cp) ~default:"" in
+              <span data-count="367">B</span>uffer.add_string buf (" " ^ word ^ " ");
+              <span data-count="367">g</span>o (i + 2)
+          | <span data-count="299136">S</span>ome cp when cp &gt;= 0xC0 &amp;&amp; <span data-count="299135">c</span>p &lt;= 0x17F -&gt;
+              <span data-count="297246">B</span>uffer.add_string buf latin_fold.(cp - 0xC0);
+              <span data-count="297246">g</span>o (i + 2)
+          | <span data-count="3843">_</span> -&gt; go (i + 1))
+      | <span data-count="6210672">_</span> -&gt;
           Buffer.add_char buf ' ';
-          <span data-count="6504880">g</span>o (i + 1)
+          <span data-count="6210672">g</span>o (i + 1)
   in
   go 0;
-  <span data-count="4786607">B</span>uffer.contents buf
+  <span data-count="4762531">B</span>uffer.contents buf
 
 let ends_with ~suffix w =
-  <span data-count="47464768">l</span>et n = String.lengt<span data-count="47464768">h</span> w and k = String.lengt<span data-count="47464768">h</span> suffix in
-  n &gt;= k &amp;&amp; <span data-count="47464768">S</span>tring.su<span data-count="47464768">b</span> w (n - k) k = suffix
+  <span data-count="47323118">l</span>et n = String.lengt<span data-count="47323118">h</span> w and k = String.lengt<span data-count="47323118">h</span> suffix in
+  n &gt;= k &amp;&amp; <span data-count="47323118">S</span>tring.su<span data-count="47323118">b</span> w (n - k) k = suffix
 
 let singularize w =
-  <span data-count="4786599">l</span>et n = String.length w in
-  <span data-count="4786599">l</span>et chop k = <span data-count="304020">S</span>tring.sub w 0 (n - k) in
-  if n &lt;= 3 then <span data-count="413465">w</span>
-  else <span data-count="4373134">i</span>f ends_wit<span data-count="4373134">h</span> ~suffix:"ies" w &amp;&amp; <span data-count="16146">n</span> &gt; 4 then <span data-count="16096">c</span>ho<span data-count="16096">p</span> 3 ^ "y"
-  else <span data-count="4357038">i</span>f ends_with ~suffix:"ie" w then <span data-count="17307">c</span>ho<span data-count="17307">p</span> 2 ^ "y"
-  else <span data-count="4339731">i</span>f
+  <span data-count="4762523">l</span>et n = String.length w in
+  <span data-count="4762523">l</span>et chop k = <span data-count="304836">S</span>tring.sub w 0 (n - k) in
+  if n &lt;= 3 then <span data-count="403553">w</span>
+  else <span data-count="4358970">i</span>f ends_wit<span data-count="4358970">h</span> ~suffix:"ies" w &amp;&amp; <span data-count="16352">n</span> &gt; 4 then <span data-count="16306">c</span>ho<span data-count="16306">p</span> 3 ^ "y"
+  else <span data-count="4342664">i</span>f ends_with ~suffix:"ie" w then <span data-count="14936">c</span>ho<span data-count="14936">p</span> 2 ^ "y"
+  else <span data-count="4327728">i</span>f
     List.exists
-      (fun suffix -&gt; <span data-count="21695363">e</span>nds_with ~suffix w)
+      (fun suffix -&gt; <span data-count="21635084">e</span>nds_with ~suffix w)
       [ "ches"; "shes"; "xes"; "zes"; "sses" ]
-  then <span data-count="1356">c</span>hop 2
-  else <span data-count="4338375">i</span>f List.exists (fun suffix -&gt; <span data-count="12891612">e</span>nds_with ~suffix w) [ "ss"; "us"; "is" ]
-  then <span data-count="190754">w</span>
-  else <span data-count="4147621">i</span>f ends_with ~suffix:"s" w then <span data-count="269261">c</span>hop 1
-  else <span data-count="3878360">w</span>
+  then <span data-count="1530">c</span>hop 2
+  else <span data-count="4326198">i</span>f List.exists (fun suffix -&gt; <span data-count="12853416">e</span>nds_with ~suffix w) [ "ss"; "us"; "is" ]
+  then <span data-count="193214">w</span>
+  else <span data-count="4132984">i</span>f ends_with ~suffix:"s" w then <span data-count="272064">c</span>hop 1
+  else <span data-count="3860920">w</span>
 
 let rec drop_article = function
-  | <span data-count="69949">(</span><span data-count="57709">"</span>the" | <span data-count="9158">"</span>a" | <span data-count="3082">"</span>an") :: (_ :: _ as rest) -&gt; drop_article rest
-  | <span data-count="4786607">w</span>ords -&gt; words
+  | <span data-count="65611">(</span><span data-count="56877">"</span>the" | <span data-count="6900">"</span>a" | <span data-count="1834">"</span>an") :: (_ :: _ as rest) -&gt; drop_article rest
+  | <span data-count="4762531">w</span>ords -&gt; words
 
 let rec map_last f = function
   | <span data-count="8">[</span>] -&gt; []
-  | <span data-count="4786599">[</span> x ] -&gt; [ <span data-count="4786599">f</span> x ]
-  | <span data-count="5825438">x</span> :: rest -&gt; x :: map_las<span data-count="5825438">t</span> f rest
+  | <span data-count="4762523">[</span> x ] -&gt; [ <span data-count="4762523">f</span> x ]
+  | <span data-count="5568506">x</span> :: rest -&gt; x :: map_las<span data-count="5568506">t</span> f rest
 
 let normalize s =
-  <span data-count="4786607">c</span>lean s |&gt; <span data-count="4786607">S</span>tring.split_on_char ' '
-  |&gt; <span data-count="4786607">L</span>ist.filter (fun w -&gt; <span data-count="11301382">w</span> &lt;&gt; "")
-  |&gt; <span data-count="4786607">d</span>rop_article |&gt; <span data-count="4786607">m</span>ap_last singularize |&gt; <span data-count="4786607">S</span>tring.concat " "
+  <span data-count="4762531">c</span>lean s |&gt; <span data-count="4762531">S</span>tring.split_on_char ' '
+  |&gt; <span data-count="4762531">L</span>ist.filter (fun w -&gt; <span data-count="10981678">w</span> &lt;&gt; "")
+  |&gt; <span data-count="4762531">d</span>rop_article |&gt; <span data-count="4762531">m</span>ap_last singularize |&gt; <span data-count="4762531">S</span>tring.concat " "
 </code></pre>
       </div>
     </div>

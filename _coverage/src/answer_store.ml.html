@@ -55,41 +55,42 @@
 <a id="L31"></a><span > </span>
 <a id="L32"></a><span class="visited"> </span>
 <a id="L33"></a><span class="visited"> </span>
-<a id="L34"></a><span > </span>
-<a id="L35"></a><span class="visited"> </span>
+<a id="L34"></a><span class="visited"> </span>
+<a id="L35"></a><span > </span>
 <a id="L36"></a><span > </span>
 <a id="L37"></a><span > </span>
 <a id="L38"></a><span > </span>
 <a id="L39"></a><span > </span>
 <a id="L40"></a><span > </span>
-<a id="L41"></a><span > </span>
+<a id="L41"></a><span class="visited"> </span>
 <a id="L42"></a><span class="visited"> </span>
 <a id="L43"></a><span class="visited"> </span>
 <a id="L44"></a><span class="visited"> </span>
-<a id="L45"></a><span class="visited"> </span>
+<a id="L45"></a><span > </span>
 <a id="L46"></a><span > </span>
-<a id="L47"></a><span > </span>
-<a id="L48"></a><span class="visited"> </span>
+<a id="L47"></a><span class="visited"> </span>
+<a id="L48"></a><span > </span>
 <a id="L49"></a><span > </span>
-<a id="L50"></a><span > </span>
+<a id="L50"></a><span class="visited"> </span>
 <a id="L51"></a><span class="visited"> </span>
-<a id="L52"></a><span class="visited"> </span>
+<a id="L52"></a><span > </span>
 <a id="L53"></a><span > </span>
-<a id="L54"></a><span > </span>
+<a id="L54"></a><span class="visited"> </span>
 <a id="L55"></a><span class="visited"> </span>
 <a id="L56"></a><span class="visited"> </span>
 <a id="L57"></a><span class="visited"> </span>
 <a id="L58"></a><span class="visited"> </span>
-<a id="L59"></a><span class="visited"> </span>
-<a id="L60"></a><span > </span>
-<a id="L61"></a><span class="visited"> </span>
+<a id="L59"></a><span > </span>
+<a id="L60"></a><span class="visited"> </span>
+<a id="L61"></a><span > </span>
 <a id="L62"></a><span > </span>
 <a id="L63"></a><span > </span>
 <a id="L64"></a><span > </span>
-<a id="L65"></a><span > </span>
-<a id="L66"></a><span class="visited"> </span>
-<a id="L67"></a><span > </span>
-<a id="L68"></a><span class="visited"> </span>
+<a id="L65"></a><span class="visited"> </span>
+<a id="L66"></a><span > </span>
+<a id="L67"></a><span class="visited"> </span>
+<a id="L68"></a><span > </span>
+<a id="L69"></a><span class="visited"> </span>
 </pre>
       </div>
       <div id="text-layer">
@@ -162,6 +163,7 @@
 <a href="#L66">66</a>
 <a href="#L67">67</a>
 <a href="#L68">68</a>
+<a href="#L69">69</a>
 </pre>
 <pre><code class="ocaml">(* answer_store.ml
 
@@ -177,28 +179,27 @@ type t = int Smap.t Smap.t
 let empty = Smap.empty
 
 let answers_of t prompt_id =
-  <span data-count="613">O</span>ption.value (Smap.find_op<span data-count="613">t</span> prompt_id t) ~default:Smap.empty
+  <span data-count="211">O</span>ption.value (Smap.find_op<span data-count="211">t</span> prompt_id t) ~default:Smap.empty
 
 let count t ~prompt_id ~answer =
-  <span data-count="316">O</span>ption.value (Smap.find_op<span data-count="316">t</span> answer (answers_o<span data-count="316">f</span> t prompt_id)) ~default:0
+  <span data-count="108">O</span>ption.value (Smap.find_op<span data-count="108">t</span> answer (answers_o<span data-count="108">f</span> t prompt_id)) ~default:0
 
 let record t ~prompt_id ~answer =
-  <span data-count="265">l</span>et answers = answers_of t prompt_id in
-  <span data-count="265">S</span>map.add prompt_id
-    (Smap.ad<span data-count="265">d</span> answer (coun<span data-count="265">t</span> t ~prompt_id ~answer + 1) answers)
+  <span data-count="89">l</span>et answers = answers_of t prompt_id in
+  <span data-count="89">S</span>map.add prompt_id
+    (Smap.ad<span data-count="89">d</span> answer (coun<span data-count="89">t</span> t ~prompt_id ~answer + 1) answers)
     t
 
 let total t ~prompt_id =
-  <span data-count="28">S</span>map.fold (fun _ n acc -&gt; <span data-count="20">a</span>cc + n) (answers_o<span data-count="28">f</span> t prompt_id) 0
+  <span data-count="10">S</span>map.fold (fun _ n acc -&gt; <span data-count="8">a</span>cc + n) (answers_o<span data-count="10">f</span> t prompt_id) 0
 
 let to_json t =
   <span data-count="3">`</span>Assoc
     (Smap.bindings t
     |&gt; <span data-count="3">L</span>ist.ma<span data-count="3">p</span> (fun (prompt_id, answers) -&gt;
-           <span data-count="4">(</span> prompt_id,
-             `Assoc
-               (Smap.bindings answers |&gt; <span data-count="4">L</span>ist.ma<span data-count="4">p</span> (fun (a, n) -&gt; <span data-count="6">(</span>a, `Int n)))
-           )))
+        <span data-count="4">(</span> prompt_id,
+          `Assoc (Smap.bindings answers |&gt; <span data-count="4">L</span>ist.ma<span data-count="4">p</span> (fun (a, n) -&gt; <span data-count="6">(</span>a, `Int n)))
+        )))
 
 let ( let* ) = Result.bind
 
@@ -228,7 +229,9 @@ let of_json = function
                             more"
                            answer prompt_id))
                 t answers
-          | <span data-count="1">_</span> -&gt; Error (Printf.sprint<span data-count="1">f</span> "answers for %S must be an object" prompt_id))
+          | <span data-count="1">_</span> -&gt;
+              Error
+                (Printf.sprint<span data-count="1">f</span> "answers for %S must be an object" prompt_id))
         empty prompts
   | <span data-count="1">_</span> -&gt; Error "answer counts must be a JSON object"
 </code></pre>

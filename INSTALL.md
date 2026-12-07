@@ -46,7 +46,7 @@ Every time you open a new terminal, run `eval $(opam env --switch=camillion --se
 
 ## 3. Install system libraries
 
-The web server library (Dream) needs a some C libraries.
+The web server library (Dream) needs some C libraries.
 
 **macOS** (with [Homebrew](https://brew.sh)):
 
@@ -90,7 +90,7 @@ make test
 You should see a line of dots, one per test, ending with something like:
 
 ```
-Ran: 419 tests in: 2.91 seconds.
+Ran: 498 tests in: 3.70 seconds.
 OK
 ```
 
@@ -113,7 +113,7 @@ make serve
 It prints:
 
 ```
-Loaded 43 prompts from data/bank and saved answer counts from data/answers.json.
+Loaded 50 prompts from data/bank and saved answer counts from data/answers.json.
 Running at http://localhost:8080
 Type Ctrl+C to stop
 ```

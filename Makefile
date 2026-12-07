@@ -1,4 +1,4 @@
-.PHONY: default build test fmt serve play scrape clean
+.PHONY: default build test fmt serve scrape clean
 
 default: build
 
@@ -14,10 +14,6 @@ fmt:
 # Run the Dream server from the repo root (it serves web/static and the compiled JS).
 serve: build
 	dune exec server/main.exe
-
-# Terminal fallback version of the game.
-play: build
-	dune exec bin/main.exe
 
 # Offline scraper: writes data/bank/scraped.json.
 scrape: build

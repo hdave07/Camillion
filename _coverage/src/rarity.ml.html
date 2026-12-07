@@ -483,33 +483,33 @@ type answer_with_tier = {
 
     Returns [Error message] if any condition is violated. *)
 let validate (answers : answer_count list) : (unit, string) result =
-  <span data-count="21">l</span>et rec check_answers = function
-    | <span data-count="17">[</span>] -&gt; Ok ()
-    | <span data-count="76">a</span>nswer :: rest -&gt;
+  <span data-count="17">l</span>et rec check_answers = function
+    | <span data-count="13">[</span>] -&gt; Ok ()
+    | <span data-count="56">a</span>nswer :: rest -&gt;
         if answer.player_count &lt; 0 then <span data-count="1">E</span>rror "Player counts cannot be negative"
-        else <span data-count="75">i</span>f
-          Float.is_na<span data-count="75">n</span> answer.prior_shar<span data-count="0">e</span>
-          || Float.is_infinit<span data-count="75">e</span> answer.prior_shar<span data-count="0">e</span>
+        else <span data-count="55">i</span>f
+          Float.is_na<span data-count="55">n</span> answer.prior_shar<span data-count="0">e</span>
+          || Float.is_infinit<span data-count="55">e</span> answer.prior_shar<span data-count="0">e</span>
           || answer.prior_share &lt; 0.<span data-count="1">0</span> || answer.prior_share &gt; 1.<span data-count="1">0</span>
         then <span data-count="2">E</span>rror "Prior shares must be between 0 and 1"
-        else <span data-count="73">c</span>heck_answers rest
+        else <span data-count="53">c</span>heck_answers rest
   in
   match answers with
   | <span data-count="1">[</span>] -&gt; Error "Cannot blend an empty answer list"
-  | <span data-count="20">_</span> -&gt; (
+  | <span data-count="16">_</span> -&gt; (
       match check_answers answers with
       | <span data-count="3">E</span>rror message -&gt; Error message
-      | <span data-count="17">O</span>k () -&gt;
+      | <span data-count="13">O</span>k () -&gt;
           let total_share =
             List.fold_left
-              (fun total answer -&gt; <span data-count="73">t</span>otal +. answer.prior_share)
+              (fun total answer -&gt; <span data-count="53">t</span>otal +. answer.prior_share)
               0.0 answers
           in
-          <span data-count="17">i</span>f total_share &lt;= 0.0 then
+          <span data-count="13">i</span>f total_share &lt;= 0.0 then
             <span data-count="1">E</span>rror "Total Wikipedia prior share must be greater than 0"
-          else <span data-count="16">i</span>f abs_floa<span data-count="16">t</span> (total_share -. 1.0) &gt; 0.000001 then
+          else <span data-count="12">i</span>f abs_floa<span data-count="12">t</span> (total_share -. 1.0) &gt; 0.000001 then
             <span data-count="1">E</span>rror "Wikipedia prior shares must sum to 1"
-          else <span data-count="15">O</span>k ())
+          else <span data-count="11">O</span>k ())
 
 (** [blend answers] combines player answer counts with Wikipedia popularity data
     to calculate a blended count and frequency for each answer.
@@ -523,23 +523,23 @@ let validate (answers : answer_count list) : (unit, string) result =
     Returns [Ok results] if the inputs pass validation, or [Error message] if
     they are invalid. *)
 let blend (answers : answer_count list) : (blended_answer list, string) result =
-  <span data-count="21">m</span>atch validate answers with
+  <span data-count="17">m</span>atch validate answers with
   | <span data-count="6">E</span>rror message -&gt; Error message
-  | <span data-count="15">O</span>k () -&gt;
+  | <span data-count="11">O</span>k () -&gt;
       let total_players =
         List.fold_left
-          (fun total answer -&gt; <span data-count="69">t</span>otal + answer.player_count)
+          (fun total answer -&gt; <span data-count="49">t</span>otal + answer.player_count)
           0 answers
       in
-      <span data-count="15">l</span>et total_count = float_of_in<span data-count="15">t</span> total_players +. wikipedia_pseudo_count in
+      <span data-count="11">l</span>et total_count = float_of_in<span data-count="11">t</span> total_players +. wikipedia_pseudo_count in
       let results =
         List.map
           (fun answer -&gt;
-            <span data-count="69">l</span>et wikipedia_count =
+            <span data-count="49">l</span>et wikipedia_count =
               wikipedia_pseudo_count *. answer.prior_share
             in
             let blended_count =
-              float_of_in<span data-count="69">t</span> answer.player_count +. wikipedia_count
+              float_of_in<span data-count="49">t</span> answer.player_count +. wikipedia_count
             in
             {
               answer = answer.answer;
@@ -548,18 +548,18 @@ let blend (answers : answer_count list) : (blended_answer list, string) result =
             })
           answers
       in
-      <span data-count="15">O</span>k results
+      <span data-count="11">O</span>k results
 
 (** [tier_for_percentile percentile] determines the rarity tier for an answer
     based on its percentile among all answers.
 
     Answers are ranked from most common to rarest. *)
 let tier_for_percentile percentile =
-  <span data-count="82">i</span>f percentile &lt; 0.20 then <span data-count="16">T</span>ier.Sand
-  else <span data-count="66">i</span>f percentile &lt; 0.40 then <span data-count="17">T</span>ier.Breeze
-  else <span data-count="49">i</span>f percentile &lt; 0.60 then <span data-count="16">T</span>ier.Updraft
-  else <span data-count="33">i</span>f percentile &lt; 0.80 then <span data-count="16">T</span>ier.JetStream
-  else <span data-count="17">i</span>f percentile &lt; 0.95 then <span data-count="15">T</span>ier.OneInACamillion
+  <span data-count="62">i</span>f percentile &lt; 0.20 then <span data-count="12">T</span>ier.Sand
+  else <span data-count="50">i</span>f percentile &lt; 0.40 then <span data-count="13">T</span>ier.Breeze
+  else <span data-count="37">i</span>f percentile &lt; 0.60 then <span data-count="12">T</span>ier.Updraft
+  else <span data-count="25">i</span>f percentile &lt; 0.80 then <span data-count="12">T</span>ier.JetStream
+  else <span data-count="13">i</span>f percentile &lt; 0.95 then <span data-count="11">T</span>ier.OneInACamillion
   else <span data-count="2">T</span>ier.Interstellar
 
 (** [assign_tiers answers] assigns a rarity tier to each blended answer.
@@ -574,38 +574,38 @@ let tier_for_percentile percentile =
     input list is empty. *)
 let assign_tiers (answers : blended_answer list) :
     (answer_with_tier list, string) result =
-  <span data-count="16">m</span>atch answers with
+  <span data-count="12">m</span>atch answers with
   | <span data-count="1">[</span>] -&gt; Error "Cannot assign tiers to an empty answer list"
-  | <span data-count="15">_</span> -&gt;
+  | <span data-count="11">_</span> -&gt;
       let total = List.length answers in
 
       (* Keep track of original positions so we can restore input order. *)
-      <span data-count="15">l</span>et indexed_answers =
-        List.mapi (fun index answer -&gt; <span data-count="84">(</span>index, answer)) answers
+      <span data-count="11">l</span>et indexed_answers =
+        List.mapi (fun index answer -&gt; <span data-count="64">(</span>index, answer)) answers
       in
 
       (* Sort from most common to rarest. *)
-      <span data-count="15">l</span>et sorted_answers =
+      <span data-count="11">l</span>et sorted_answers =
         List.stable_sort
           (fun (_, (left : blended_answer)) (_, (right : blended_answer)) -&gt;
-            <span data-count="135">F</span>loat.compare right.frequency left.frequency)
+            <span data-count="107">F</span>loat.compare right.frequency left.frequency)
           indexed_answers
       in
 
       (* Assign one tier to each group of answers with equal frequencies. *)
-      <span data-count="15">l</span>et rec assign_groups start (sorted : (int * blended_answer) list) :
+      <span data-count="11">l</span>et rec assign_groups start (sorted : (int * blended_answer) list) :
           (int * answer_with_tier) list =
-        <span data-count="97">m</span>atch sorted with
-        | <span data-count="15">[</span>] -&gt; []
-        | <span data-count="82">(</span>first_index, first_answer) :: rest -&gt;
+        <span data-count="73">m</span>atch sorted with
+        | <span data-count="11">[</span>] -&gt; []
+        | <span data-count="62">(</span>first_index, first_answer) :: rest -&gt;
             let rec collect_ties (frequency : float)
                 (group : (int * blended_answer) list)
                 (remaining : (int * blended_answer) list) :
                 (int * blended_answer) list * (int * blended_answer) list =
-              <span data-count="84">m</span>atch remaining with
-              | <span data-count="69">(</span>index, answer) :: tail when answer.frequency = frequency -&gt;
+              <span data-count="64">m</span>atch remaining with
+              | <span data-count="53">(</span>index, answer) :: tail when answer.frequency = frequency -&gt;
                   <span data-count="2">c</span>ollect_ties frequency ((index, answer) :: group) tail
-              | <span data-count="82">_</span> -&gt; (List.re<span data-count="82">v</span> group, remaining)
+              | <span data-count="62">_</span> -&gt; (List.re<span data-count="62">v</span> group, remaining)
             in
 
             let group, remaining =
@@ -614,18 +614,18 @@ let assign_tiers (answers : blended_answer list) :
                 rest
             in
 
-            <span data-count="82">l</span>et group_end = start + List.lengt<span data-count="82">h</span> group in
+            <span data-count="62">l</span>et group_end = start + List.lengt<span data-count="62">h</span> group in
 
             let percentile =
-              float_of_in<span data-count="82">t</span> (start + group_end) /. (2.0 *. float_of_in<span data-count="82">t</span> total)
+              float_of_in<span data-count="62">t</span> (start + group_end) /. (2.0 *. float_of_in<span data-count="62">t</span> total)
             in
 
             let tier = tier_for_percentile percentile in
 
-            <span data-count="82">l</span>et assigned : (int * answer_with_tier) list =
-              List.ma<span data-count="82">p</span>
+            <span data-count="62">l</span>et assigned : (int * answer_with_tier) list =
+              List.ma<span data-count="62">p</span>
                 (fun (index, (answer : blended_answer)) -&gt;
-                  <span data-count="84">(</span> index,
+                  <span data-count="64">(</span> index,
                     ({
                        answer = answer.answer;
                        blended_count = answer.blended_count;
@@ -636,17 +636,17 @@ let assign_tiers (answers : blended_answer list) :
                 group
             in
 
-            assigned @ assign_group<span data-count="82">s</span> group_end remaining
+            assigned @ assign_group<span data-count="62">s</span> group_end remaining
       in
 
       let assigned = assign_groups 0 sorted_answers in
 
       (* Restore the original order of the answers. *)
-      <span data-count="15">l</span>et original_order =
-        List.sort (fun (left, _) (right, _) -&gt; <span data-count="141">c</span>ompare left right) assigned
+      <span data-count="11">l</span>et original_order =
+        List.sort (fun (left, _) (right, _) -&gt; <span data-count="109">c</span>ompare left right) assigned
       in
 
-      <span data-count="15">O</span>k (List.ma<span data-count="15">p</span> snd original_order)
+      <span data-count="11">O</span>k (List.ma<span data-count="11">p</span> snd original_order)
 </code></pre>
       </div>
     </div>

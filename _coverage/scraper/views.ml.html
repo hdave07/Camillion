@@ -18,9 +18,9 @@
       <h2>95.16%</h2>
     </div>
     <div id="navbar">
-      <span class="unvisited" style="bottom:44.79%"></span>
-      <span class="unvisited" style="bottom:3.07%"></span>
-      <span class="unvisited" style="bottom:1.23%"></span>
+      <span class="unvisited" style="bottom:46.67%"></span>
+      <span class="unvisited" style="bottom:4.24%"></span>
+      <span class="unvisited" style="bottom:2.42%"></span>
     </div>
     <div id="report">
       <div id="lines-layer">
@@ -93,14 +93,14 @@
 <a id="L66"></a><span > </span>
 <a id="L67"></a><span > </span>
 <a id="L68"></a><span > </span>
-<a id="L69"></a><span > </span>
-<a id="L70"></a><span class="visited"> </span>
-<a id="L71"></a><span > </span>
-<a id="L72"></a><span class="visited"> </span>
-<a id="L73"></a><span > </span>
+<a id="L69"></a><span class="visited"> </span>
+<a id="L70"></a><span > </span>
+<a id="L71"></a><span class="visited"> </span>
+<a id="L72"></a><span > </span>
+<a id="L73"></a><span class="visited"> </span>
 <a id="L74"></a><span class="visited"> </span>
 <a id="L75"></a><span > </span>
-<a id="L76"></a><span class="visited"> </span>
+<a id="L76"></a><span > </span>
 <a id="L77"></a><span > </span>
 <a id="L78"></a><span > </span>
 <a id="L79"></a><span > </span>
@@ -109,21 +109,21 @@
 <a id="L82"></a><span > </span>
 <a id="L83"></a><span > </span>
 <a id="L84"></a><span > </span>
-<a id="L85"></a><span > </span>
+<a id="L85"></a><span class="visited"> </span>
 <a id="L86"></a><span > </span>
 <a id="L87"></a><span class="visited"> </span>
-<a id="L88"></a><span > </span>
+<a id="L88"></a><span class="unvisited"> </span>
 <a id="L89"></a><span class="visited"> </span>
-<a id="L90"></a><span class="unvisited"> </span>
+<a id="L90"></a><span > </span>
 <a id="L91"></a><span class="visited"> </span>
-<a id="L92"></a><span > </span>
-<a id="L93"></a><span class="visited"> </span>
-<a id="L94"></a><span class="visited"> </span>
+<a id="L92"></a><span class="visited"> </span>
+<a id="L93"></a><span > </span>
+<a id="L94"></a><span > </span>
 <a id="L95"></a><span > </span>
-<a id="L96"></a><span > </span>
-<a id="L97"></a><span > </span>
-<a id="L98"></a><span class="visited"> </span>
-<a id="L99"></a><span class="visited"> </span>
+<a id="L96"></a><span class="visited"> </span>
+<a id="L97"></a><span class="visited"> </span>
+<a id="L98"></a><span > </span>
+<a id="L99"></a><span > </span>
 <a id="L100"></a><span > </span>
 <a id="L101"></a><span > </span>
 <a id="L102"></a><span > </span>
@@ -135,14 +135,14 @@
 <a id="L108"></a><span > </span>
 <a id="L109"></a><span > </span>
 <a id="L110"></a><span > </span>
-<a id="L111"></a><span > </span>
-<a id="L112"></a><span > </span>
+<a id="L111"></a><span class="visited"> </span>
+<a id="L112"></a><span class="visited"> </span>
 <a id="L113"></a><span class="visited"> </span>
 <a id="L114"></a><span class="visited"> </span>
-<a id="L115"></a><span class="visited"> </span>
-<a id="L116"></a><span class="visited"> </span>
-<a id="L117"></a><span > </span>
-<a id="L118"></a><span class="visited"> </span>
+<a id="L115"></a><span > </span>
+<a id="L116"></a><span > </span>
+<a id="L117"></a><span class="visited"> </span>
+<a id="L118"></a><span > </span>
 <a id="L119"></a><span class="visited"> </span>
 <a id="L120"></a><span class="visited"> </span>
 <a id="L121"></a><span > </span>
@@ -187,7 +187,9 @@
 <a id="L160"></a><span > </span>
 <a id="L161"></a><span class="unvisited"> </span>
 <a id="L162"></a><span class="visited"> </span>
-<a id="L163"></a><span class="visited"> </span>
+<a id="L163"></a><span > </span>
+<a id="L164"></a><span class="visited"> </span>
+<a id="L165"></a><span > </span>
 </pre>
       </div>
       <div id="text-layer">
@@ -355,6 +357,8 @@
 <a href="#L161">161</a>
 <a href="#L162">162</a>
 <a href="#L163">163</a>
+<a href="#L164">164</a>
+<a href="#L165">165</a>
 </pre>
 <pre><code class="ocaml">(* views.ml
 
@@ -419,29 +423,27 @@ let page_views (json : Yojson.Basic.t) : (string * int) list =
       <span data-count="35">(</span>title, views))
     pages
 
-(** [read_views body] is [Ok (views, next)] where [views] is [page_views] of
-    the MediaWiki response [body] and [next] is [Wiki_api.continue_params] of
-    it. It is [Error msg] if [body] is not valid JSON or not a query
-    response. *)
+(** [read_views body] is [Ok (views, next)] where [views] is [page_views] of the
+    MediaWiki response [body] and [next] is [Wiki_api.continue_params] of it. It
+    is [Error msg] if [body] is not valid JSON or not a query response. *)
 let read_views (body : string) :
     ((string * int) list * (string * string) list option, string) result =
   <span data-count="21">t</span>ry
     let json = Yojson.Basic.from_string body in
     <span data-count="18">O</span>k (page_view<span data-count="16">s</span> json, Wiki_api.continue_param<span data-count="18">s</span> json)
   with
-  | <span data-count="3">Y</span>ojson.Json_error msg -&gt;
-      Error ("unexpected page views API response: " ^ msg)
+  | <span data-count="3">Y</span>ojson.Json_error msg -&gt; Error ("unexpected page views API response: " ^ msg)
   | <span data-count="2">T</span>ype_error (msg, _) -&gt; Error ("unexpected page views API response: " ^ msg)
 
 (** [fetch_views titles] is a promise of [Ok views], the [(title, views)] pairs
-    the page views API gives for [titles], following ["continue"] until the
-    last response. It is [Error msg] if any request fails or any response
-    cannot be read. Requires: [titles] has between 1 and [Wiki_api.batch_size]
-    elements. *)
+    the page views API gives for [titles], following ["continue"] until the last
+    response. It is [Error msg] if any request fails or any response cannot be
+    read. Requires: [titles] has between 1 and [Wiki_api.batch_size] elements.
+*)
 let fetch_views (titles : string list) :
     ((string * int) list, string) result Lwt.t =
-  (* [continue]: extra parameters for the next request ([] at first).
-     [so_far]: every (title, views) pair collected so far. *)
+  (* [continue]: extra parameters for the next request ([] at first). [so_far]:
+     every (title, views) pair collected so far. *)
   <span data-count="4">l</span>et rec loop continue so_far =
     (* download the page (or read it from the cache) and wait for it *)
     <span data-count="6">m</span>atch%lwt <span data-count="6">F</span>etch.fetch (views_ur<span data-count="6">l</span> continue titles) with
@@ -473,7 +475,9 @@ let fetch_all_views (titles : string list) :
     | <span data-count="2">[</span>] -&gt; Lwt.return (Ok so_far) (* no batches left: done *)
     | <span data-count="2">g</span>roup :: rest -&gt; (
         (* fetch one batch, wait for it, then do the rest *)
-        match%lwt <span data-count="2">f</span>etch_views group with
+        match%lwt
+          <span data-count="2">f</span>etch_views group
+        with
         | <span data-count="1">E</span>rror msg -&gt; Lwt.return (Error msg) (* a batch failed: stop *)
         | <span data-count="1">O</span>k views -&gt; loop rest (so_far @ views))
   in
@@ -489,10 +493,10 @@ let views_of (views : (string * int) list) (title : string) : int =
     (fun total (page, n) -&gt; <span data-count="12">i</span>f page = title then <span data-count="3">t</span>otal + n else <span data-count="9">t</span>otal)
     0 views
 
-(** [tiers_from_views views] is one starting tier per answer in [views]
-    (pairs of an answer and its page views), in the same order, from
-    Rarity's cutoffs: more views means a more common tier. Every answer is
-    [Sand] if there are no views or Rarity rejects the input. *)
+(** [tiers_from_views views] is one starting tier per answer in [views] (pairs
+    of an answer and its page views), in the same order, from Rarity's cutoffs:
+    more views means a more common tier. Every answer is [Sand] if there are no
+    views or Rarity rejects the input. *)
 let tiers_from_views (views : (string * int) list) : Camillion.Tier.t list =
   (* total views in this prompt *)
   <span data-count="8">l</span>et total = List.fold_left (fun sum (_, v) -&gt; <span data-count="36">s</span>um + v) 0 views in
@@ -518,7 +522,9 @@ let tiers_from_views (views : (string * int) list) : Camillion.Tier.t list =
         match Camillion.Rarity.assign_tiers blended with
         | <span data-count="0">E</span>rror _ -&gt; all_sand
         | <span data-count="6">O</span>k tiered -&gt;
-            List.map (fun (r : Camillion.Rarity.answer_with_tier) -&gt; <span data-count="33">r</span>.tier) tiered)
+            List.map
+              (fun (r : Camillion.Rarity.answer_with_tier) -&gt; <span data-count="33">r</span>.tier)
+              tiered)
 </code></pre>
       </div>
     </div>
