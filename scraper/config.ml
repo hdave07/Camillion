@@ -98,8 +98,6 @@ let sources : source list =
       "List_of_U.S._state_flowers" 0 1;
     table_source "wiki-nba-champions" "Name a team that has won an NBA title"
       "List_of_NBA_champions" 2 0;
-    table_source "wiki-physicists" "Name a Nobel Prize-winning physicist"
-      "List_of_Nobel_laureates_in_Physics" 0 2;
     table_source "wiki-christmas-movies" "Name a Christmas movie"
       "List_of_Christmas_films" 0 0;
     table_source "wiki-heritage-sites" "Name a U.S. World Heritage Site"

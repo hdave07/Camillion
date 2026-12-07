@@ -164,8 +164,8 @@ let test_ids_start_with_wiki _ =
         (String.length id > 5 && String.sub id 0 5 = "wiki-"))
     ids
 
-let test_at_least_30_sources _ =
-  assert_bool "fewer than 30 sources" (List.length Config.sources >= 30)
+let test_at_least_29_sources _ =
+  assert_bool "fewer than 29 sources" (List.length Config.sources >= 29)
 
 let suite =
   "parse"
@@ -182,5 +182,5 @@ let suite =
          "no answers is an error" >:: test_no_answers_is_error;
          "config ids are distinct" >:: test_ids_distinct;
          "config ids start with wiki-" >:: test_ids_start_with_wiki;
-         "config has 30+ sources" >:: test_at_least_30_sources;
+         "config has 29+ sources" >:: test_at_least_29_sources;
        ]
