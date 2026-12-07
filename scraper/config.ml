@@ -1,10 +1,10 @@
-(* The prompts the built by scraper, and where on Wikipedia each one's answers
+(* The prompts built by the scraper, and where on Wikipedia each one's answers
    come from. To add a prompt, add a record to [sources]; no other code should
    need change *)
 
 (** [extractor] describes how to find the answers on a Wikipedia page.
 
-    Only [Table] exists for MS2. Other page layouts can be supported later by
+    Only [Table] exists so far. Other page layouts can be supported later by
     adding a case (ex. [Selector of string] for bullet lists,
     [Category of string] article in Wikipedia category). The compiler will then
     point to every [match] that must handle the new case. *)
