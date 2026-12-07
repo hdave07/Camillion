@@ -29,9 +29,9 @@
   lwt
   lwt_ppx
   dream
-  brr
   js_of_ocaml
   js_of_ocaml-lwt
+  js_of_ocaml-ppx
   cohttp-lwt-unix
   lambdasoup
   (ounit2 :with-test)))

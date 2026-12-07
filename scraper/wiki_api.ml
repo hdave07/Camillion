@@ -1,11 +1,9 @@
-(* wiki_api.ml WORK IN PROGRESS, not used by main.ml yet and still under review.
-   Not part of MS2.
+(* wiki_api.ml
 
-   Done: requests to Wikipedia's redirects API (batches of 50 titles, following
-   "continue"), reading the real article title and its redirects from the JSON.
-
-   Later (MS3): filter redirects into aliases, fetch page views, and turn views
-   into tiers. *)
+   Requests to Wikipedia's redirects API (batches of 50 titles, following
+   "continue"), reading each answer's real article title and its redirects from
+   the JSON. main.ml turns the redirects into aliases (with Alias), and Views
+   reuses the batching and "continue" helpers here. *)
 
 open Yojson.Basic.Util
 
