@@ -155,6 +155,14 @@ let scene_tests =
             rz "one interstellar alone is not space" ~prompts:3 100 "Jet stream";
             rz "space with longer rounds" ~prompts:5 200 "Space";
             rz "nothing" ~prompts:3 0 "Desert";
+            rz "seven sand answers" ~prompts:7 28 "Desert";
+            rz "seven prompts just under open sky" ~prompts:7 55 "Desert";
+            rz "seven prompts open sky from 56" ~prompts:7 56 "Open sky";
+            rz "seven prompts just under jet stream" ~prompts:7 139 "Open sky";
+            rz "seven prompts jet stream from 140" ~prompts:7 140 "Jet stream";
+            rz "seven prompts just under space" ~prompts:7 279 "Jet stream";
+            rz "seven prompts space from 280" ~prompts:7 280 "Space";
+            rz "one interstellar alone, seven prompts" ~prompts:7 100 "Open sky";
             ( "scene miles caps at 100" >:: fun _ ->
               assert_equal 100 (Present.round_scene_miles ~prompts:3 300) );
           ]);
