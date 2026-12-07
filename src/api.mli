@@ -14,9 +14,7 @@
    "Chad", "tier": "updraft", "balloons": 3, "miles": 16} or: {"result":
    "no_match"} or: {"result": "timed_out"} errors: HTTP 400 (bad JSON, a missing
    field, or an invalid time) or 404 (unknown prompt_id), with {"error":
-   "<message>"}
-
-   See docs/ARCHITECTURE.md, section 5.2. *)
+   "<message>"} *)
 
 type prompt_view = {
   id : string;

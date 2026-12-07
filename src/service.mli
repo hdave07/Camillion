@@ -2,10 +2,9 @@
 
    Owner: Teju (primary), Meira (secondary)
 
-   What the two endpoints do, without Dream or any IO: given the loaded question
-   bank, build a round and judge an answer. The server only reads the bank
-   files, calls these functions, and sends the result. Everything here can be
-   tested with OUnit. *)
+   What the 2 endpoints do: given the loaded question bank, build a round, and
+   judge answer. The server only reads the bank files, calls these functions,
+   and sends the result. Everything here can be tested with OUnit. *)
 
 type t
 (** A question bank ready to serve rounds and judge answers. *)

@@ -2,10 +2,9 @@
 
    Owner: Teju (primary), Meira (secondary)
 
-   Normalizes raw player input: case, accents, punctuation, plurals.
-
-   This normalizer is used on both the player's input and the answers in the
-   same form. *)
+   Normalizes raw player input: case, accents, punctuation, plurals. This
+   normalizer is used on both the player's input and the answers in the same
+   form. *)
 
 val normalize : string -> string
 (** [normalize s] returns a standard form of [s] according to the following

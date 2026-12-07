@@ -2,9 +2,7 @@
 
    Owner: Saranya (primary), Teju (secondary)
 
-   Implementation of Engine.
-
-   See docs/ARCHITECTURE.md. *)
+   Implementation of Engine. *)
 
 type 'prompt t = {
   remaining : 'prompt list;

@@ -2,9 +2,7 @@
 
    Owner: Saranya (primary), Teju (secondary)
 
-   Implementation of Scoring.
-
-   See docs/ARCHITECTURE.md. *)
+   Implementation of Scoring. *)
 
 type outcome =
   | Correct of Tier.t

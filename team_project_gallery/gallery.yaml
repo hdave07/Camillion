@@ -13,12 +13,12 @@ group:
 # Set to true only if your team wants a public gallery entry.
 publish: true
 
-title: "O' Camillion"
+title: "Camillion"
 git-repo: "https://github.com/hdave07/Camillion"
 demo-video-url: "https://youtu.be/EvSz5JGn1K0"
 
 desc: >
-  O' Camillion is a daily trivia game, inspired by Krillion, where the rarest
+  Camillion is a daily trivia game, inspired by Krillion, where the rarest
   correct answer wins.
   Each day everyone gets the same seven prompts, like "name a chemical
   element" or "name a Beatles song," and has 25 seconds to answer each one.

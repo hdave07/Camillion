@@ -7,17 +7,16 @@
    data/answers.json, then serves the endpoints below.
 
    GET /api/round: a round of seven prompts (ids and text, never answers),
-   picked by Engine with ?seed=<int>, or with today's date if no seed is given.
+   picked by Engine with ?seed=<int>, or with today's date if no specific seed
+   is provided.
 
    POST /api/answer: raw text and the time taken; replies with the matched
-   answer's tier, balloons and miles. Every answer accepted in time is counted
-   and saved, and once a day the tiers are recomputed from those counts with
-   Rarity, so scores stay the same within a day.
+   answer's tier, balloons, and miles. Every answer that's accepted within the
+   time limit is counted and saved. Once a day the tiers are recomputed from
+   those counts with Rarity, so scores stay stable within a day.
 
-   It also serves the page at /, files under /static/, and the compiled front
-   end (/main.js = _build/default/web/main.bc.js). The request and response
-   logic lives in Service (src/service.ml), where it is tested; this file only
-   does the file reading and writing and the HTTP.
+   The request and response logic lives in Service (src/service.ml), where it is
+   tested; this file only does the file reading and writing and the HTTP.
 
    Run from the repo root with `make serve`, then open http://localhost:8080. *)
 

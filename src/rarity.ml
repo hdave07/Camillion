@@ -2,9 +2,7 @@
 
    Owner: Roma (primary), Harini (secondary)
 
-   Combines player answer counts with wikipedia page views
-
-   See docs/ARCHITECTURE.md. *)
+   Combines player answer counts with wikipedia page views. *)
 
 (** Number of imaginary player responses contributed by Wikipedia. Each prompt
     receives a total of 10 Wikipedia pseudo-counts. *)

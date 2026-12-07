@@ -2,9 +2,7 @@
 
    Owner: shared (agreed by whole team)
 
-   Implementation of Tier.
-
-   See docs/ARCHITECTURE.md. *)
+   Implementation of Tier. *)
 type t =
   | Sand
   | Breeze
