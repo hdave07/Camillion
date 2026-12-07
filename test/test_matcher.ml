@@ -188,6 +188,14 @@ let currencies =
     e "Japanese yen" [] Tier.Sand;
   ]
 
+(* A real name ending in the input beats a typo of a different answer. *)
+let nintendo =
+  [
+    e "Wario" [] Tier.Updraft;
+    e "Paper Mario" [] Tier.Breeze;
+    e "Dr. Mario" [] Tier.Interstellar;
+  ]
+
 let show = function
   | None -> "None"
   | Some x -> "Some " ^ x.Matcher.name
@@ -253,6 +261,12 @@ let accepted_tests =
       "United States dollar";
     accepts "full name still exact" presidents "Theodore Roosevelt"
       "Theodore Roosevelt";
+    accepts "end of a name beats a typo of another answer" nintendo "mario"
+      "Paper Mario";
+    accepts "end of a name beats a typo, one name"
+      [ e "Wario" [] Tier.Updraft; e "Dr. Mario" [] Tier.Interstellar ]
+      "mario" "Dr. Mario";
+    accepts "a typo still works" nintendo "warrio" "Wario";
     ( "returns the entry's tier" >:: fun _ ->
       match Matcher.match_answer disney "treasure planet" with
       | Some x -> assert_equal Tier.Interstellar x.Matcher.tier

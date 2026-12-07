@@ -127,6 +127,17 @@ let match_answer entries raw =
             (fun e -> Option.map (fun d -> (d, e)) (fuzzy_distance input e))
             entries
         in
+        (* If [input] is exactly the end of some answer's own name ("mario"
+           in "Paper Mario"), that is what the player typed on purpose: a typo
+           match to a different answer ("Wario") must not win, so go to step
+           3. Only names count here, not aliases, which can be noisy. *)
+        let exact_ending =
+          List.exists
+            (fun e ->
+              ending_distance input { e with aliases = [] } = Some 0)
+            entries
+        in
         match fuzzy with
         | [] -> ending_match entries input
+        | _ when exact_ending -> ending_match entries input
         | _ -> closest fuzzy)
