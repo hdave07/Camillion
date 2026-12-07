@@ -91,7 +91,8 @@ let round_scene_miles ~prompts total =
   in
   int_of_float (scaled +. 1e-9)
 
-let round_zone_name ~prompts total = zone_name (round_scene_miles ~prompts total)
+let round_zone_name ~prompts total =
+  zone_name (round_scene_miles ~prompts total)
 
 let ground_visibility miles =
   Float.max 0. (1. -. (float_of_int (max 0 miles) /. 16.))

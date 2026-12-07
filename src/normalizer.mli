@@ -18,11 +18,11 @@ val normalize : string -> string
     - Other non-ASCII characters are dropped.
     - Apostrophes and periods are removed (ex. "O'Neill" -> "oneill", "U.S.A."
       -> "usa").
-    - Symbols that change what an answer means are spelled out as words, so
-      they are never lost: ["&"] -> "and", ["+"] -> "plus", ["#"] -> "sharp",
-      ["@"] -> "at", ["%"] -> "percent", ["$"] -> "dollar", the euro, pound,
-      yen, cent and degree signs -> "euro", "pound", "yen", "cent", "degree"
-      (ex. "C++" -> "c plus plus", "C#" -> "c sharp", so neither equals "C").
+    - Symbols that change what an answer means are spelled out as words, so they
+      are never lost: ["&"] -> "and", ["+"] -> "plus", ["#"] -> "sharp", ["@"]
+      -> "at", ["%"] -> "percent", ["$"] -> "dollar", the euro, pound, yen, cent
+      and degree signs -> "euro", "pound", "yen", "cent", "degree" (ex. "C++" ->
+      "c plus plus", "C#" -> "c sharp", so neither equals "C").
     - Every other non-letter, non-digit character becomes a space.
     - Multiple consecutive spaces collapse to one, with no leading or trailing
       space.

@@ -61,29 +61,27 @@ let page_views (json : Yojson.Basic.t) : (string * int) list =
       (title, views))
     pages
 
-(** [read_views body] is [Ok (views, next)] where [views] is [page_views] of
-    the MediaWiki response [body] and [next] is [Wiki_api.continue_params] of
-    it. It is [Error msg] if [body] is not valid JSON or not a query
-    response. *)
+(** [read_views body] is [Ok (views, next)] where [views] is [page_views] of the
+    MediaWiki response [body] and [next] is [Wiki_api.continue_params] of it. It
+    is [Error msg] if [body] is not valid JSON or not a query response. *)
 let read_views (body : string) :
     ((string * int) list * (string * string) list option, string) result =
   try
     let json = Yojson.Basic.from_string body in
     Ok (page_views json, Wiki_api.continue_params json)
   with
-  | Yojson.Json_error msg ->
-      Error ("unexpected page views API response: " ^ msg)
+  | Yojson.Json_error msg -> Error ("unexpected page views API response: " ^ msg)
   | Type_error (msg, _) -> Error ("unexpected page views API response: " ^ msg)
 
 (** [fetch_views titles] is a promise of [Ok views], the [(title, views)] pairs
-    the page views API gives for [titles], following ["continue"] until the
-    last response. It is [Error msg] if any request fails or any response
-    cannot be read. Requires: [titles] has between 1 and [Wiki_api.batch_size]
-    elements. *)
+    the page views API gives for [titles], following ["continue"] until the last
+    response. It is [Error msg] if any request fails or any response cannot be
+    read. Requires: [titles] has between 1 and [Wiki_api.batch_size] elements.
+*)
 let fetch_views (titles : string list) :
     ((string * int) list, string) result Lwt.t =
-  (* [continue]: extra parameters for the next request ([] at first).
-     [so_far]: every (title, views) pair collected so far. *)
+  (* [continue]: extra parameters for the next request ([] at first). [so_far]:
+     every (title, views) pair collected so far. *)
   let rec loop continue so_far =
     (* download the page (or read it from the cache) and wait for it *)
     match%lwt Fetch.fetch (views_url continue titles) with
@@ -115,7 +113,9 @@ let fetch_all_views (titles : string list) :
     | [] -> Lwt.return (Ok so_far) (* no batches left: done *)
     | group :: rest -> (
         (* fetch one batch, wait for it, then do the rest *)
-        match%lwt fetch_views group with
+        match%lwt
+          fetch_views group
+        with
         | Error msg -> Lwt.return (Error msg) (* a batch failed: stop *)
         | Ok views -> loop rest (so_far @ views))
   in
@@ -131,10 +131,10 @@ let views_of (views : (string * int) list) (title : string) : int =
     (fun total (page, n) -> if page = title then total + n else total)
     0 views
 
-(** [tiers_from_views views] is one starting tier per answer in [views]
-    (pairs of an answer and its page views), in the same order, from
-    Rarity's cutoffs: more views means a more common tier. Every answer is
-    [Sand] if there are no views or Rarity rejects the input. *)
+(** [tiers_from_views views] is one starting tier per answer in [views] (pairs
+    of an answer and its page views), in the same order, from Rarity's cutoffs:
+    more views means a more common tier. Every answer is [Sand] if there are no
+    views or Rarity rejects the input. *)
 let tiers_from_views (views : (string * int) list) : Camillion.Tier.t list =
   (* total views in this prompt *)
   let total = List.fold_left (fun sum (_, v) -> sum + v) 0 views in
@@ -160,4 +160,6 @@ let tiers_from_views (views : (string * int) list) : Camillion.Tier.t list =
         match Camillion.Rarity.assign_tiers blended with
         | Error _ -> all_sand
         | Ok tiered ->
-            List.map (fun (r : Camillion.Rarity.answer_with_tier) -> r.tier) tiered)
+            List.map
+              (fun (r : Camillion.Rarity.answer_with_tier) -> r.tier)
+              tiered)

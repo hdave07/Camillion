@@ -62,8 +62,8 @@ let fuzzy_distance input e =
         | _ -> Some dist)
     None (keys e)
 
-(* Best entry among [(dist, e)] pairs: the smallest distance wins, and a tie
-   for the smallest distance is ambiguous. *)
+(* Best entry among [(dist, e)] pairs: the smallest distance wins, and a tie for
+   the smallest distance is ambiguous. *)
 let closest candidates =
   match List.stable_sort (fun (d1, _) (d2, _) -> compare d1 d2) candidates with
   | [] -> None
@@ -85,13 +85,13 @@ let ending_distance input e =
     (fun acc k ->
       match last_words n k with
       | None -> acc
-      | Some tail ->
+      | Some tail -> (
           let dist = edit_distance input tail in
           if dist > max_typos tail then acc
           else
             match acc with
             | Some best when best <= dist -> acc
-            | _ -> Some dist)
+            | _ -> Some dist))
     None (keys e)
 
 (* Step 3: [input] is the end of a longer name ("robin", "roosevelt"). One
@@ -106,9 +106,7 @@ let ending_match entries input =
         (fun e -> Option.map (fun d -> (d, e)) (ending_distance input e))
         entries
     in
-    let best =
-      List.fold_left (fun m (d, _) -> min m d) max_int candidates
-    in
+    let best = List.fold_left (fun m (d, _) -> min m d) max_int candidates in
     match List.filter (fun (d, _) -> d = best) candidates with
     | [ (_, e) ] -> Some e
     | [ (_, a); (_, b) ] ->

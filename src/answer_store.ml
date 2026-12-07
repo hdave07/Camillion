@@ -30,10 +30,9 @@ let to_json t =
   `Assoc
     (Smap.bindings t
     |> List.map (fun (prompt_id, answers) ->
-           ( prompt_id,
-             `Assoc
-               (Smap.bindings answers |> List.map (fun (a, n) -> (a, `Int n)))
-           )))
+        ( prompt_id,
+          `Assoc (Smap.bindings answers |> List.map (fun (a, n) -> (a, `Int n)))
+        )))
 
 let ( let* ) = Result.bind
 
@@ -63,6 +62,8 @@ let of_json = function
                             more"
                            answer prompt_id))
                 t answers
-          | _ -> Error (Printf.sprintf "answers for %S must be an object" prompt_id))
+          | _ ->
+              Error
+                (Printf.sprintf "answers for %S must be an object" prompt_id))
         empty prompts
   | _ -> Error "answer counts must be a JSON object"

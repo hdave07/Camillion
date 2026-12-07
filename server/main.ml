@@ -2,8 +2,8 @@
 
    Owner: Teju (primary), Meira (secondary)
 
-   Dream server. At startup it reads every .json file in data/bank/ through
-   Bank (reporting any malformed entries) and the saved answer counts in
+   Dream server. At startup it reads every .json file in data/bank/ through Bank
+   (reporting any malformed entries) and the saved answer counts in
    data/answers.json, then serves the endpoints below.
 
    GET /api/round: a round of seven prompts (ids and text, never answers),
@@ -72,8 +72,8 @@ let load_store () =
   if not (Sys.file_exists answers_file) then Answer_store.empty
   else
     let fail msg =
-      Printf.eprintf "%s: could not read it (%s); moved to %s.bad\n" answers_file
-        msg answers_file;
+      Printf.eprintf "%s: could not read it (%s); moved to %s.bad\n"
+        answers_file msg answers_file;
       Sys.rename answers_file (answers_file ^ ".bad");
       Answer_store.empty
     in
@@ -149,12 +149,7 @@ let () =
     exit 1);
   let store = load_store () in
   let state =
-    {
-      bank;
-      store;
-      service = Service.retier bank store;
-      day = today_seed ();
-    }
+    { bank; store; service = Service.retier bank store; day = today_seed () }
   in
   Printf.printf "Loaded %d prompts from %s and saved answer counts from %s.\n%!"
     (Service.prompt_count bank)

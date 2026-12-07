@@ -40,7 +40,8 @@ let count_tests =
       (Answer_store.count sample ~prompt_id:"fruit" ~answer:"Mango");
     int_test "unknown prompt" 0
       (Answer_store.count sample ~prompt_id:"planet" ~answer:"Apple");
-    int_test "total for a prompt" 3 (Answer_store.total sample ~prompt_id:"fruit");
+    int_test "total for a prompt" 3
+      (Answer_store.total sample ~prompt_id:"fruit");
     int_test "prompts are counted separately" 1
       (Answer_store.total sample ~prompt_id:"cornell");
     int_test "same answer name, different prompt" 0
@@ -48,7 +49,10 @@ let count_tests =
   ]
 
 let parse s = Yojson.Safe.from_string s
-let is_error = function Ok _ -> false | Error _ -> true
+
+let is_error = function
+  | Ok _ -> false
+  | Error _ -> true
 
 let json_tests =
   [
@@ -63,7 +67,8 @@ let json_tests =
       match Answer_store.of_json (Answer_store.to_json sample) with
       | Error msg -> assert_failure msg
       | Ok s ->
-          assert_equal 2 (Answer_store.count s ~prompt_id:"fruit" ~answer:"Apple");
+          assert_equal 2
+            (Answer_store.count s ~prompt_id:"fruit" ~answer:"Apple");
           assert_equal 1
             (Answer_store.count s ~prompt_id:"cornell" ~answer:"Olin Library");
           assert_equal 3 (Answer_store.total s ~prompt_id:"fruit") );
@@ -72,11 +77,11 @@ let json_tests =
       | Error msg -> assert_failure msg
       | Ok s ->
           let s = Answer_store.record s ~prompt_id:"fruit" ~answer:"Apple" in
-          assert_equal 6 (Answer_store.count s ~prompt_id:"fruit" ~answer:"Apple")
-    );
+          assert_equal 6
+            (Answer_store.count s ~prompt_id:"fruit" ~answer:"Apple") );
     ( "not an object" >:: fun _ ->
-      assert_bool "should be Error" (is_error (Answer_store.of_json (parse "[1]")))
-    );
+      assert_bool "should be Error"
+        (is_error (Answer_store.of_json (parse "[1]"))) );
     ( "answers not an object" >:: fun _ ->
       assert_bool "should be Error"
         (is_error (Answer_store.of_json (parse {|{"fruit":["Apple"]}|}))) );

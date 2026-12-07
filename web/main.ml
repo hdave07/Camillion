@@ -80,7 +80,8 @@ let now () = Js.to_float (new%js Js.date_now)##getTime /. 1000.
 
 (* Today's seed, the date as one number (20261204 for 4 Dec 2026). The browser
    always sends its seed explicitly, so the seed shown at the end of a round is
-   exactly the one the server used, and any past day's round has its own seed. *)
+   exactly the one the server used, and any past day's round has its own
+   seed. *)
 let daily_seed () =
   let d = new%js Js.date_now in
   (d##getFullYear * 10000) + ((d##getMonth + 1) * 100) + d##getDate
@@ -96,12 +97,11 @@ let valid_date y m d =
   in
   y >= 2000 && m >= 1 && m <= 12 && d >= 1 && d <= days
 
-(* A seed typed by the player. Two kinds are accepted:
-   - a day, as 2026-12-03 or 20261203: it must be a real date that is today or
-     earlier, since a day that has not happened yet has no round to play;
-   - a challenge seed from a shared result, which is always nine digits (see
-     [fresh_seed]), so it can never be mistaken for a date.
-   Anything else is an [Error] with the message to show. *)
+(* A seed typed by the player. Two kinds are accepted: - a day, as 2026-12-03 or
+   20261203: it must be a real date that is today or earlier, since a day that
+   has not happened yet has no round to play; - a challenge seed from a shared
+   result, which is always nine digits (see [fresh_seed]), so it can never be
+   mistaken for a date. Anything else is an [Error] with the message to show. *)
 let seed_of_text text =
   let digits = Buffer.create 9 in
   let valid = ref true in
@@ -122,12 +122,14 @@ let seed_of_text text =
         let y = n / 10000 and m = n / 100 mod 100 and d = n mod 100 in
         if not (valid_date y m d) then bad
         else if n > daily_seed () then
-          Error "That day hasn't happened yet. Type today's date or an earlier one."
+          Error
+            "That day hasn't happened yet. Type today's date or an earlier one."
         else Ok n
     | 9 -> Ok (int_of_string digits)
     | _ -> bad
 
-(* Heading for a round: today's is the daily one, any other seed shows itself. *)
+(* Heading for a round: today's is the daily one, any other seed shows
+   itself. *)
 let seed_label seed =
   if seed = daily_seed () then "Daily" else Printf.sprintf "Seed %d" seed
 
@@ -220,8 +222,8 @@ let stage_sprite = function
         "A pixel camel riding a hot-air balloon basket" )
   | Rocket -> ("/static/img/camel-rocket.svg", "A pixel camel riding a rocket")
 
-(* Balloons are tied in bunches of [bunch_size], up to [max_bunches] bunches side
-   by side; any more show as a "+N" tag. *)
+(* Balloons are tied in bunches of [bunch_size], up to [max_bunches] bunches
+   side by side; any more show as a "+N" tag. *)
 let bunch_size = 7
 let max_bunches = 3
 let max_balloons_shown = bunch_size * max_bunches
@@ -232,7 +234,12 @@ let balloon_colours = [| "red"; "gold"; "blue"; "green"; "purple"; "pink" |]
    bunch of any size looks round. The strings meet at the knot below. *)
 let bunch_slots =
   [|
-    (9., 10.); (4., 8.); (14., 8.); (0., 12.5); (18., 12.5); (6.5, 1.5);
+    (9., 10.);
+    (4., 8.);
+    (14., 8.);
+    (0., 12.5);
+    (18., 12.5);
+    (6.5, 1.5);
     (11.5, 0.);
   |]
 
@@ -383,9 +390,9 @@ let landing : unit Lwt.t ref = ref Lwt.return_unit
 let descend ?shown () =
   update_backdrop ?shown ~miles:0 ();
   landing :=
-    (let* () = Lwt_js.sleep 1.7 in
-     update_vehicle ~miles:0 ~balloons:0;
-     Lwt.return_unit)
+    let* () = Lwt_js.sleep 1.7 in
+    update_vehicle ~miles:0 ~balloons:0;
+    Lwt.return_unit
 
 (* Called when a new round's screen is built: the scene starts on the ground
    with the first stage and no balloons. *)
@@ -435,7 +442,8 @@ let start_screen_html () =
     </div>
   </form>
   <p class="hint">Type a date as YYYY-MM-DD (or 20261203) to play that day&rsquo;s
-  round. Today&rsquo;s is |} ^ string_of_int (daily_seed ())
+  round. Today&rsquo;s is |}
+  ^ string_of_int (daily_seed ())
   ^ {|, and future days aren&rsquo;t available. You can also paste the
   nine-digit seed from a shared challenge.</p>
   <p id="start-status" class="status" aria-live="polite"></p>
@@ -495,13 +503,14 @@ let rec wait_for_answer ~start =
 
 (* Whichever finishes first wins; [Lwt.pick] cancels the other. *)
 let ask ~start = Lwt.pick [ countdown ~start; wait_for_answer ~start ]
+
 (* Messages about an answer appear on the camel scene, so the answer panel keeps
    the same size from one prompt to the next. *)
 let show_feedback html = set_html "toast" html
 
 (* The panel's one button doubles as the way forward: "Lift off" while a prompt
-   is open, then "Next prompt" (or "Try again") in the same place. Plays
-   [label] on the button, waits for a click, then puts "Lift off" back. *)
+   is open, then "Next prompt" (or "Try again") in the same place. Plays [label]
+   on the button, waits for a click, then puts "Lift off" back. *)
 let wait_for_button label =
   set_text "submit" label;
   set_attr "submit" "type" "button";
@@ -551,16 +560,17 @@ type record = {
 }
 
 (* Plays the prompts one at a time. Each prompt is its own lift-off: the camel
-   rises by that answer alone and comes back to the sand before the next
-   prompt, while the round's total still adds up in [round]. [records] are the
-   results so far, latest first. *)
+   rises by that answer alone and comes back to the sand before the next prompt,
+   while the round's total still adds up in [round]. [records] are the results
+   so far, latest first. *)
 let rec play ~label ~total ~records round =
   match Engine.current_prompt round with
   | None -> Lwt.return (round, List.rev records)
   | Some (prompt : Api.prompt_view) -> (
       set_text "progress"
         (Printf.sprintf "%s \u{00B7} %d/%d \u{00B7} %d mi" label
-           (List.length records + 1) total (Engine.altitude round));
+           (List.length records + 1)
+           total (Engine.altitude round));
       set_text "prompt" prompt.Api.text;
       show_feedback "";
       (answer_input ())##.value := Js.string "";
@@ -610,9 +620,7 @@ let rec play ~label ~total ~records round =
           show_feedback (outcome_html ~answer ~balloons:gained outcome);
           let* () = wait_for_button next_label in
           show_feedback "";
-          let record =
-            { outcome; answer; seconds = elapsed_seconds; gained }
-          in
+          let record = { outcome; answer; seconds = elapsed_seconds; gained } in
           (* Back to the sand for the next prompt; after the last one the camel
              stays up for the results screen. *)
           if Engine.current_prompt round <> None && lift_miles > 0 then
@@ -652,7 +660,9 @@ let stats_html records =
     List.length
       (List.filter
          (fun r ->
-           match r.outcome with Scoring.Correct _ -> true | _ -> false)
+           match r.outcome with
+           | Scoring.Correct _ -> true
+           | _ -> false)
          records)
   in
   let balloons = List.fold_left (fun sum r -> sum + r.gained) 0 records in
@@ -767,7 +777,9 @@ let rec choose_round () =
     let* event = Lwt_js_events.submit (seed_form ()) in
     Dom.preventDefault event;
     Lwt.return
-      (match seed_of_text (String.trim (Js.to_string (seed_input ())##.value)) with
+      (match
+         seed_of_text (String.trim (Js.to_string (seed_input ())##.value))
+       with
       | Ok seed -> Ok seed
       | Error message -> Error message)
   in

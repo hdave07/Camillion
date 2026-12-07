@@ -75,7 +75,8 @@ let json_to_tier (field : string) : Tier.t option =
 let answer_keys (answer : answer) : string list =
   List.map Normalizer.normalize (answer.canonical :: answer.aliases)
 
-(** [has_duplicate values] reports whether [values] contains repeated entries. *)
+(** [has_duplicate values] reports whether [values] contains repeated entries.
+*)
 let has_duplicate values =
   let rec check seen = function
     | [] -> false
@@ -113,50 +114,55 @@ let parse_prompt (json : Yojson.Basic.t) (location : string) :
   match (get_string json "id", get_string json "text", json) with
   | Some id, Some text, `Assoc fields -> (
       if String.trim id = "" || String.trim text = "" then
-        (None, [ { location; message = "Prompt id and text must not be empty" } ])
+        ( None,
+          [ { location; message = "Prompt id and text must not be empty" } ] )
       else
-      match List.assoc_opt "answers" fields with
-      | Some (`List answer_jsons) ->
-          let rec parse_answers remaining index valid_answers used_keys errors =
-            match remaining with
-            | [] -> (List.rev valid_answers, List.rev errors)
-            | answer_json :: rest -> (
-                match parse_answer answer_json with
-                | Ok answer ->
-                    let keys = answer_keys answer in
-                    if List.exists (fun key -> List.mem key used_keys) keys then
+        match List.assoc_opt "answers" fields with
+        | Some (`List answer_jsons) ->
+            let rec parse_answers remaining index valid_answers used_keys errors
+                =
+              match remaining with
+              | [] -> (List.rev valid_answers, List.rev errors)
+              | answer_json :: rest -> (
+                  match parse_answer answer_json with
+                  | Ok answer ->
+                      let keys = answer_keys answer in
+                      if List.exists (fun key -> List.mem key used_keys) keys
+                      then
+                        let answer_error =
+                          {
+                            location =
+                              location ^ ".answers[" ^ string_of_int index ^ "]";
+                            message = "Duplicate answer or alias";
+                          }
+                        in
+                        parse_answers rest (index + 1) valid_answers used_keys
+                          (answer_error :: errors)
+                      else
+                        parse_answers rest (index + 1) (answer :: valid_answers)
+                          (keys @ used_keys) errors
+                  | Error message ->
                       let answer_error =
                         {
                           location =
                             location ^ ".answers[" ^ string_of_int index ^ "]";
-                          message = "Duplicate answer or alias";
+                          message;
                         }
                       in
                       parse_answers rest (index + 1) valid_answers used_keys
-                        (answer_error :: errors)
-                    else
-                      parse_answers rest (index + 1) (answer :: valid_answers)
-                        (keys @ used_keys) errors
-                | Error message ->
-                    let answer_error =
-                      {
-                        location =
-                          location ^ ".answers[" ^ string_of_int index ^ "]";
-                        message;
-                      }
-                    in
-                    parse_answers rest (index + 1) valid_answers used_keys
-                      (answer_error :: errors))
-          in
-          let answers, answer_errors = parse_answers answer_jsons 0 [] [] [] in
-          if answers = [] then
+                        (answer_error :: errors))
+            in
+            let answers, answer_errors =
+              parse_answers answer_jsons 0 [] [] []
+            in
+            if answers = [] then
+              ( None,
+                answer_errors
+                @ [ { location; message = "Prompt has no valid answers" } ] )
+            else (Some { id; text; answers }, answer_errors)
+        | _ ->
             ( None,
-              answer_errors
-              @ [ { location; message = "Prompt has no valid answers" } ] )
-          else (Some { id; text; answers }, answer_errors)
-      | _ ->
-          (None, [ { location; message = "Missing or invalid answers field" } ])
-      )
+              [ { location; message = "Missing or invalid answers field" } ] ))
   | _ ->
       (None, [ { location; message = "Missing or invalid prompt id or text" } ])
 

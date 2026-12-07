@@ -64,11 +64,12 @@ let setup_tests =
     );
   ]
 
-(* Prompts on the same topic: two country prompts (one group), and two
-   prompts with the same text under different ids. *)
+(* Prompts on the same topic: two country prompts (one group), and two prompts
+   with the same text under different ids. *)
 let topic_bank =
   [
-    prompt "wiki-africa" "Name a country in Africa" [ answer "Chad" [] Tier.Sand ];
+    prompt "wiki-africa" "Name a country in Africa"
+      [ answer "Chad" [] Tier.Sand ];
     prompt "wiki-asia" "Name a country in Asia" [ answer "Laos" [] Tier.Sand ];
     prompt "fruit" "Name a fruit" [ answer "Apple" [] Tier.Sand ];
     prompt "fruit-2" "  name a FRUIT! " [ answer "Pear" [] Tier.Sand ];
@@ -93,19 +94,18 @@ let round_tests =
       done );
     ( "same text never in one round" >:: fun _ ->
       for seed = 1 to 200 do
-        assert_bool "fruit twice" (not (both "fruit" "fruit-2" (topic_round seed)))
+        assert_bool "fruit twice"
+          (not (both "fruit" "fruit-2" (topic_round seed)))
       done );
     ( "fewer prompts when topics run out" >:: fun _ ->
       (* 5 prompts but only 3 topics: countries, fruit, Bond *)
       assert_equal ~printer:string_of_int 3 (List.length (topic_round 1)) );
     ( "topics: group and normalized text" >:: fun _ ->
-      assert_equal
-        ~printer:(String.concat "; ")
+      assert_equal ~printer:(String.concat "; ")
         [ "text: name a country in africa"; "countries" ]
         (Service.topics (List.hd topic_bank)) );
     ( "topics: no group, text only" >:: fun _ ->
-      assert_equal
-        ~printer:(String.concat "; ")
+      assert_equal ~printer:(String.concat "; ")
         [ "text: name a james bond film" ]
         (Service.topics (List.nth topic_bank 4)) );
     ( "asked-for number of prompts" >:: fun _ ->

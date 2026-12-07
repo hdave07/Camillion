@@ -16,8 +16,7 @@ open Scraper
 (** [pairs ps] is a readable form of the [(title, views)] pairs [ps]. *)
 let pairs (ps : (string * int) list) : string =
   "["
-  ^ String.concat "; "
-      (List.map (fun (t, n) -> t ^ ": " ^ string_of_int n) ps)
+  ^ String.concat "; " (List.map (fun (t, n) -> t ^ ": " ^ string_of_int n) ps)
   ^ "]"
 
 (** [json s] is the JSON value written in [s]. *)
@@ -31,8 +30,8 @@ let query_param (url : string) (key : string) : string =
   | None -> ""
 
 (** [response] is one page views response for "Hydrogen", "Ununennium" and
-    "Ivory Coast": Hydrogen has a [null] day, Ununennium has views on every
-    day, Ivory Coast has no ["pageviews"] yet, and more results remain. *)
+    "Ivory Coast": Hydrogen has a [null] day, Ununennium has views on every day,
+    Ivory Coast has no ["pageviews"] yet, and more results remain. *)
 let response =
   {|{
   "continue": { "pvicontinue": "2", "continue": "||" },
@@ -45,24 +44,23 @@ let response =
   ] }
 }|}
 
-(** [last_response] is the final response (no ["continue"]), now listing
-    Ivory Coast's views. *)
+(** [last_response] is the final response (no ["continue"]), now listing Ivory
+    Coast's views. *)
 let last_response =
   {|{ "query": { "pages": [
     { "pageid": 3, "ns": 0, "title": "Ivory Coast",
       "pageviews": { "2026-12-01": 3000, "2026-12-02": null } }
   ] } }|}
 
-(** [read body] is the views and continue parameters in [body]. Fails the
-    test if [body] cannot be read. *)
-let read (body : string) : (string * int) list * (string * string) list option
-    =
+(** [read body] is the views and continue parameters in [body]. Fails the test
+    if [body] cannot be read. *)
+let read (body : string) : (string * int) list * (string * string) list option =
   match Views.read_views body with
   | Ok result -> result
   | Error msg -> assert_failure msg
 
-(** [both] is every pair from [response] then [last_response], as
-    [fetch_views] joins them. *)
+(** [both] is every pair from [response] then [last_response], as [fetch_views]
+    joins them. *)
 let both () : (string * int) list =
   let first, _ = read response in
   let second, _ = read last_response in
@@ -98,14 +96,16 @@ let total_tests =
       (* 471 + 517 *)
       assert_equal ~printer:string_of_int 988
         (Views.total_views
-           (json {|{"title": "Ununennium",
+           (json
+              {|{"title": "Ununennium",
                     "pageviews": {"2026-12-01": 471, "2026-12-02": 517}}|}))
     );
     ( "a null day adds 0" >:: fun _ ->
       (* 1514 + 1715 + 0 *)
       assert_equal ~printer:string_of_int 3229
         (Views.total_views
-           (json {|{"title": "Hydrogen",
+           (json
+              {|{"title": "Hydrogen",
                     "pageviews": {"2026-12-01": 1514, "2026-12-02": 1715,
                                   "2026-12-03": null}}|}))
     );
@@ -164,8 +164,8 @@ let read_tests =
 let views_of_tests =
   [
     ( "views_of a title listed once" >:: fun _ ->
-      assert_equal ~printer:string_of_int 988 (Views.views_of (both ()) "Ununennium")
-    );
+      assert_equal ~printer:string_of_int 988
+        (Views.views_of (both ()) "Ununennium") );
     ( "views_of adds up a title listed twice" >:: fun _ ->
       (* 0 from the first response + 3000 from the last *)
       assert_equal ~printer:string_of_int 3000
@@ -178,8 +178,8 @@ let views_of_tests =
   ]
 
 (** [cache url body] saves [body] as the cached download of [url], so that
-    [Fetch.fetch url] reads it instead of using the network. The cache folder
-    is made inside the test's own folder if it does not exist. *)
+    [Fetch.fetch url] reads it instead of using the network. The cache folder is
+    made inside the test's own folder if it does not exist. *)
 let cache (url : string) (body : string) : unit =
   if not (Sys.file_exists "data") then Sys.mkdir "data" 0o755;
   if not (Sys.file_exists Fetch.cache_dir) then Sys.mkdir Fetch.cache_dir 0o755;
@@ -240,17 +240,17 @@ let tier_str (t : Camillion.Tier.t) : string =
 let tiers (ts : Camillion.Tier.t list) : string =
   "[" ^ String.concat "; " (List.map tier_str ts) ^ "]"
 
-(** [check_tiers name views expected] is a test that [tiers_from_views views]
-    is [expected]. *)
+(** [check_tiers name views expected] is a test that [tiers_from_views views] is
+    [expected]. *)
 let check_tiers (name : string) (views : (string * int) list)
     (expected : Camillion.Tier.t list) : test =
   name >:: fun _ ->
   assert_equal ~printer:tiers expected (Views.tiers_from_views views)
 
 (* Expected tiers, by hand: sort by views (most first); a group of answers with
-   equal views at positions [start] to [stop - 1] of [n] has percentile
-   (start + stop) / (2n); then Sand < 0.20 <= Breeze < 0.40 <= Updraft < 0.60
-   <= JetStream < 0.80 <= OneInACamillion < 0.95 <= Interstellar. *)
+   equal views at positions [start] to [stop - 1] of [n] has percentile (start +
+   stop) / (2n); then Sand < 0.20 <= Breeze < 0.40 <= Updraft < 0.60 <=
+   JetStream < 0.80 <= OneInACamillion < 0.95 <= Interstellar. *)
 let tier_tests =
   let open Camillion.Tier in
   [

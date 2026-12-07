@@ -45,13 +45,13 @@ val round_scene_miles : prompts:int -> int -> int
 (** [round_scene_miles ~prompts total] is the height on the single-answer scale
     (0 to 100 miles) that a whole round worth [total] miles deserves, so the
     final scene, its zone and its camel are judged by the round and not by the
-    last answer. It goes by the average per prompt: the same up to 8 miles,
-    8 to 20 stretches to 8 to 32, 20 to 40 stretches to 32 to 100, and 40 or
-    more is 100. So a round of all Sand answers is Desert and all Breezes is Open
-    sky, as for a single answer, but the higher zones are a little easier to
-    reach than a plain average of the tiers. With [prompts = 3] a round is Open
-    sky from 24 miles, Jet stream from 60 and Space from 120, for example three
-    Jet Streams (96, Jet stream) or a One in a Camillion, a Jet Stream and an
+    last answer. It goes by the average per prompt: the same up to 8 miles, 8 to
+    20 stretches to 8 to 32, 20 to 40 stretches to 32 to 100, and 40 or more is
+    100. So a round of all Sand answers is Desert and all Breezes is Open sky,
+    as for a single answer, but the higher zones are a little easier to reach
+    than a plain average of the tiers. With [prompts = 3] a round is Open sky
+    from 24 miles, Jet stream from 60 and Space from 120, for example three Jet
+    Streams (96, Jet stream) or a One in a Camillion, a Jet Stream and an
     Updraft (112, Jet stream) or two One in a Camillions and a Sand (132,
     Space). Requires: [prompts > 0]. *)
 

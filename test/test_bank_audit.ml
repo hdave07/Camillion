@@ -50,8 +50,8 @@ let self_match_failures (p : Bank.prompt) =
         (e.name :: e.aliases))
     entries
 
-(* [key_collisions p] lists each pair of different answers of [p] with a name
-   or alias that normalizes to the same text. *)
+(* [key_collisions p] lists each pair of different answers of [p] with a name or
+   alias that normalizes to the same text. *)
 let key_collisions (p : Bank.prompt) =
   let seen = Hashtbl.create 64 in
   List.concat_map
@@ -83,8 +83,8 @@ let prompt_test (file, (p : Bank.prompt)) =
            (List.length failures)
            (String.concat "\n  " failures))
 
-(* Every prompt needs enough answers that it isn't a short fixed list
-   ("a color of the rainbow"), where guessing is too easy. *)
+(* Every prompt needs enough answers that it isn't a short fixed list ("a color
+   of the rainbow"), where guessing is too easy. *)
 let min_answers = 15
 
 let size_test (file, (p : Bank.prompt)) =
@@ -96,8 +96,8 @@ let size_test (file, (p : Bank.prompt)) =
          n min_answers)
 
 (* Real rounds for many seeds: always seven prompts, never two on the same
-   topic. The seeds are every day of 2026 and 2027 plus 500 nine-digit
-   challenge seeds, the two kinds the browser sends. *)
+   topic. The seeds are every day of 2026 and 2027 plus 500 nine-digit challenge
+   seeds, the two kinds the browser sends. *)
 let round_size = 7
 
 let rounds_test prompts =
@@ -110,7 +110,8 @@ let rounds_test prompts =
       (fun year ->
         List.concat_map
           (fun month ->
-            List.init 31 (fun d -> Engine.seed_of_date ~year ~month ~day:(d + 1)))
+            List.init 31 (fun d ->
+                Engine.seed_of_date ~year ~month ~day:(d + 1)))
           (List.init 12 (fun m -> m + 1)))
       [ 2026; 2027 ]
   in

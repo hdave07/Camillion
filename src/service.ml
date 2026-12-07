@@ -42,11 +42,20 @@ let topic_groups =
   [
     ( "countries",
       [
-        "wiki-africa"; "wiki-europe"; "wiki-asia"; "wiki-north-america";
-        "wiki-south-america"; "world-capitals";
+        "wiki-africa";
+        "wiki-europe";
+        "wiki-asia";
+        "wiki-north-america";
+        "wiki-south-america";
+        "world-capitals";
       ] );
     ( "us-states",
-      [ "wiki-us-states"; "wiki-us-capitals"; "wiki-state-birds"; "wiki-state-flowers" ] );
+      [
+        "wiki-us-states";
+        "wiki-us-capitals";
+        "wiki-state-birds";
+        "wiki-state-flowers";
+      ] );
     ("cities", [ "world-capitals"; "wiki-us-capitals"; "wiki-cities" ]);
     ("disney", [ "disney"; "wiki-pixar"; "disney-princesses" ]);
     ("cornell", [ "cornell"; "cornell-colleges" ]);

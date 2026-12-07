@@ -25,14 +25,14 @@ val match_answer : entry list -> string -> entry option
     some entry, that entry wins. 2. Fuzzy: otherwise, each name/alias [k]
     accepts inputs within [max_typos k] edits ({!edit_distance}). The entry with
     the smallest distance wins. If two different entries tie for the smallest
-    distance, the input is ambiguous and the result is [None]. 3. End of a
-    name: if nothing matched so far, an input of 3+ characters may be the last
-    word(s) of a longer name or alias, with the same typo allowance ("robin" is
-    American robin, "fillmore" is Millard Fillmore). If one entry ends that
-    way it wins; if two do, the one with the more common tier wins
-    ("roosevelt" is Franklin D. Roosevelt); if they share a tier, or three or
-    more end that way ("adams", "hall"), the result is [None]. Empty input (or
-    input with no letters or digits) is [None]. *)
+    distance, the input is ambiguous and the result is [None]. 3. End of a name:
+    if nothing matched so far, an input of 3+ characters may be the last word(s)
+    of a longer name or alias, with the same typo allowance ("robin" is American
+    robin, "fillmore" is Millard Fillmore). If one entry ends that way it wins;
+    if two do, the one with the more common tier wins ("roosevelt" is Franklin
+    D. Roosevelt); if they share a tier, or three or more end that way ("adams",
+    "hall"), the result is [None]. Empty input (or input with no letters or
+    digits) is [None]. *)
 
 val max_typos : string -> int
 (** [max_typos key] is how many edits a normalized name or alias of this length

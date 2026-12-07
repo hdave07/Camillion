@@ -37,11 +37,7 @@ let answer_json canonical aliases =
 
 let prompt_json ?(id = "prompt_test") ?(text = "Test question") answers =
   `Assoc
-    [
-      ("id", `String id);
-      ("text", `String text);
-      ("answers", `List answers);
-    ]
+    [ ("id", `String id); ("text", `String text); ("answers", `List answers) ]
 
 let test_parse_valid_answer _ =
   match Bank.parse_answer valid_answer with
@@ -153,7 +149,11 @@ let test_load_skips_prompt_with_no_valid_answers _ =
 
 let test_load_skips_prompt_missing_id _ =
   let prompt =
-    `Assoc [ ("text", `String "Name a programming language"); ("answers", `List [ valid_answer ]) ]
+    `Assoc
+      [
+        ("text", `String "Name a programming language");
+        ("answers", `List [ valid_answer ]);
+      ]
   in
   let prompts, errors = Bank.load (`List [ prompt ]) in
   assert_equal 0 (List.length prompts);
@@ -179,7 +179,9 @@ let test_load_skips_prompt_with_empty_answers _ =
 
 let test_load_banks_reports_duplicate_ids_across_files _ =
   let handwritten = `List [ prompt_json ~id:"shared_id" [ valid_answer ] ] in
-  let scraped = `List [ prompt_json ~id:"shared_id" [ answer_json "Java" [] ] ] in
+  let scraped =
+    `List [ prompt_json ~id:"shared_id" [ answer_json "Java" [] ] ]
+  in
   let prompts, errors =
     Bank.load_banks
       [ ("handwritten.json", handwritten); ("scraped.json", scraped) ]
@@ -189,7 +191,8 @@ let test_load_banks_reports_duplicate_ids_across_files _ =
   let error = List.hd errors in
   assert_equal "scraped.json" error.Bank.location;
   assert_equal
-    "Duplicate prompt id \"shared_id\" found in handwritten.json and scraped.json"
+    "Duplicate prompt id \"shared_id\" found in handwritten.json and \
+     scraped.json"
     error.Bank.message
 
 let test_load_banks_allows_different_ids_across_files _ =
@@ -223,8 +226,12 @@ let test_load_banks_reports_all_duplicate_ids _ =
   in
   assert_equal 2 (List.length errors);
   assert_equal
-    [ "Duplicate prompt id \"shared_one\" found in handwritten.json and scraped.json";
-      "Duplicate prompt id \"shared_two\" found in handwritten.json and scraped.json" ]
+    [
+      "Duplicate prompt id \"shared_one\" found in handwritten.json and \
+       scraped.json";
+      "Duplicate prompt id \"shared_two\" found in handwritten.json and \
+       scraped.json";
+    ]
     (List.map (fun error -> error.Bank.message) errors)
 
 let test_load_banks_ignores_duplicate_ids_within_one_file _ =
@@ -240,8 +247,12 @@ let test_load_banks_ignores_duplicate_ids_within_one_file _ =
   assert_equal 0 (List.length errors)
 
 let test_load_banks_does_not_confuse_duplicate_answer_names_with_ids _ =
-  let handwritten = `List [ prompt_json ~id:"fruit" [ answer_json "Apple" [] ] ] in
-  let scraped = `List [ prompt_json ~id:"fruit_scraped" [ answer_json "Apple" [] ] ] in
+  let handwritten =
+    `List [ prompt_json ~id:"fruit" [ answer_json "Apple" [] ] ]
+  in
+  let scraped =
+    `List [ prompt_json ~id:"fruit_scraped" [ answer_json "Apple" [] ] ]
+  in
   let _, errors =
     Bank.load_banks
       [ ("handwritten.json", handwritten); ("scraped.json", scraped) ]
@@ -273,10 +284,7 @@ let test_load_actual_bank_files _ =
     (handwritten_prompts <> [] && scraped_prompts <> []);
   let _, combined_errors =
     Bank.load_banks
-      [
-        ("handwritten.json", handwritten_json);
-        ("scraped.json", scraped_json);
-      ]
+      [ ("handwritten.json", handwritten_json); ("scraped.json", scraped_json) ]
   in
   let parsing_failures =
     describe_errors "handwritten.json" handwritten_errors
@@ -292,8 +300,7 @@ let test_load_actual_bank_files _ =
   in
   let failures = parsing_failures @ duplicate_id_failures in
   assert_equal ~printer:(String.concat "\n")
-    ~msg:
-      "both banks should have no parsing errors or duplicate prompt IDs" []
+    ~msg:"both banks should have no parsing errors or duplicate prompt IDs" []
     failures
 
 let suite =

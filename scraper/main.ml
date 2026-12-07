@@ -90,8 +90,8 @@ let fetch_redirect_info (source : Config.source)
       print_endline (source.id ^ ": no redirects, " ^ msg);
       Lwt.return Wiki_api.empty_info
 
-(** [with_aliases info answers] is [answers] paired with their aliases, from
-    the redirects in [info] filtered by [Alias]. *)
+(** [with_aliases info answers] is [answers] paired with their aliases, from the
+    redirects in [info] filtered by [Alias]. *)
 let with_aliases (info : Wiki_api.redirect_info)
     (answers : Parse.candidate list) : (string * string list) list =
   let pairs =
@@ -122,7 +122,8 @@ let starting_tiers (source : Config.source) (info : Wiki_api.redirect_info)
       (* pair each answer's name with its total views *)
       let name_views =
         List.map2
-          (fun (c : Parse.candidate) title -> (c.name, Views.views_of views title))
+          (fun (c : Parse.candidate) title ->
+            (c.name, Views.views_of views title))
           answers titles
       in
       Lwt.return (Views.tiers_from_views name_views)

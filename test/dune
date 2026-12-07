@@ -1,5 +1,9 @@
 (test
  (name main)
  (libraries camillion scraper ounit2)
+ ; Run tests one at a time: the scraper tests use Lwt, whose worker threads
+ ; break when OUnit forks parallel test processes (tests can hang forever).
+ (action
+  (run %{test} -runner sequential))
  (deps
   (glob_files %{project_root}/data/bank/*.json)))
