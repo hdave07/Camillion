@@ -186,8 +186,7 @@ already committed.
 
 ## Installation check
 
-A teammate (Teju Vijay) other than the author (Harini Dave) followed these instructions on a fresh clone
-and a fresh opam switch:
+A teammate (Teju Vijay) other than the instructions’ author (Harini Dave) followed these instructions on a fresh clone and a fresh opam switch:
 
 - **Tester:** Teju Vijay
 - **Operating system:** macOS 26.6.2 on Apple Silicon (arm64)
