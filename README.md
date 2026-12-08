@@ -73,7 +73,8 @@ This downloads the Wikipedia list pages in `scraper/config.ml` (cached in
 - Every answer accepted in time is counted and saved in `data/answers.json`
   (not committed). Once a day, each prompt with at least 20 recorded answers
   gets new tiers from those counts, so answers many players give become
-  common and score less.
+  common and score less. The counts belong to the server they were recorded
+  on, so each copy of the game learns only from its own players.
 - After a round, the results screen shows your total miles, a copyable emoji
   share row, and a "New challenge" button that starts a different round.
 

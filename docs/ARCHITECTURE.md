@@ -51,7 +51,7 @@ RUNTIME (one round on localhost, one answer at a time)                      ▼
 4. `Service` runs `Normalizer` and then `Matcher` against that prompt's answers and aliases. The match gives a `Tier`.
 5. `Scoring` applies the 25-second limit and turns the tier into balloons and miles. The server returns the answer, tier, balloons and miles.
 6. If the answer matched in time, the server counts it in `Answer_store` and saves the counts. On the first request of each new day, `Service.retier` recomputes every prompt's tiers from the counts with `Rarity`, so tiers change at most once a day.
-7. The browser uses `Present` to pick the camel's height, sky colour and zone, animates the camel, and after the last prompt shows the results screen.
+7. The browser uses `Present` to pick the camel's height, sky color and zone, animates the camel, and after the last prompt shows the results screen.
 
 ---
 
@@ -106,7 +106,7 @@ Inside the library, modules refer to each other directly (`Tier`, `Bank`, …). 
 | `Engine` | Saranya / Teju | Pick a round's prompts from the bank with a seed; game state; countdown rule | service, web | `test/test_engine.ml` |
 | `Scoring` | Saranya / Teju | Tier → balloons and miles; a timeout adds 0 | service, engine, present, web | `test/test_engine.ml`, `test/test_service.ml` |
 | `Rarity` | Roma / Harini | Blend player answer counts with a starting estimate (Wikipedia page views or bank tiers) and rank answers into tiers | service, scraper | `test/test_rarity.ml` |
-| `Present` | Meira / Saranya | Display logic for the browser: tier labels, emoji share row, camel height, sky colour, zone names | web | `test/test_present.ml` |
+| `Present` | Meira / Saranya | Display logic for the browser: tier labels, emoji share row, camel height, sky color, zone names | web | `test/test_present.ml` |
 
 Every `.ml` has a matching `.mli`. **Write the `.mli` first**, with comments on each function, so whoever uses your module knows what to call.
 
@@ -125,7 +125,7 @@ These are the agreements that let people work in parallel. **Before changing any
 | Updraft | 16 | 3 | Uncommon |
 | Jet Stream | 32 | 4 | Obscure |
 | One in a Camillion | 64 | 5 | A super rare answer |
-| Interstellar | 100 | 6 | THE single rarest answer for the prompt |
+| Interstellar | 100 | 6 | The very rarest answers for the prompt (the rarest 5%) |
 
 A wrong or timed-out answer adds 0 miles and 0 balloons.
 
