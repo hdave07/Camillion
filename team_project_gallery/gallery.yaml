@@ -23,9 +23,8 @@ desc: >
   Each day everyone gets the same seven prompts, like "name a chemical
   element" or "name a Beatles song," and has 25 seconds to answer each one.
   Common answers earn a single balloon, while rare ones add more balloons and
-  lift your camel higher into the sky. The prompts come from Wikipedia lists 
-  and handwritten files, typos and missing accents still count, and the game keeps 
-  track of what players answer, so an answer that gets popular slowly becomes worth less.
+  lift your camel higher into the sky. The prompts come from Wikipedia lists
+  and handwritten files. Minor and missing accents are still accepted.
   Each part of the game had its own challenges like scraping Wikipedia lists
   into prompts, building and validating the question bank, matching answers
   despite typos and accents, picking each day's round and scoring, and

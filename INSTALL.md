@@ -24,6 +24,9 @@ installed before you start.
 
 ## 1. Get the code
 
+Unzip `source.zip` and open a terminal in the folder it creates (the one that
+holds `Makefile` and `dune-project`). Or clone the repository:
+
 ```sh
 git clone https://github.com/hdave07/Camillion.git
 cd Camillion
@@ -51,8 +54,14 @@ The web server library (Dream) needs some C libraries.
 **macOS** (with [Homebrew](https://brew.sh)):
 
 ```sh
-brew install gmp libev pkgconf openssl
+brew install gmp libev pkgconf openssl@3
+export PKG_CONFIG_PATH="$(brew --prefix openssl@3)/lib/pkgconfig"
 ```
+
+Install `openssl@3` by name, and run the `export` line in the same terminal
+before moving to step 4. Homebrew's plain `openssl` is now version 4, which the OCaml
+`ssl` package doesn't support. With version 4, the tests stop with
+`Invalid_argument("Failed to set protocol version")`.
 
 **Ubuntu / Debian / WSL2:**
 
@@ -172,4 +181,15 @@ already committed.
 | `opam install` fails on `conf-gmp`, `conf-libev`, `conf-libssl` or `conf-pkg-config` | A system library is missing. Redo step 3. |
 | `Cannot open data/bank (run from the repo root)` | `cd` into the `Camillion` folder and run `make serve` again. |
 | macOS: `make` or `opam install` crashes with `Segmentation fault` | This can happen when Xcode is newer than macOS. Delete the switch and create it again with `opam switch remove camillion`, then `ac_cv_func_pipe2=no opam switch create camillion 5.3.0`. Then redo steps 4 to 6. |
+| `make test` stops with `Invalid_argument("Failed to set protocol version")` | `ssl` was built against OpenSSL 4. Run the two macOS commands in step 3, then `opam reinstall ssl -y` and `make test` again. |
 | `Address already in use` | Something else is on port 8080. Stop it (maybe an earlier `make serve`) and try again. |
+
+## Installation check
+
+A teammate (Teju Vijay) other than the author (Harini Dave) followed these instructions on a fresh clone
+and a fresh opam switch:
+
+- **Tester:** Teju Vijay
+- **Operating system:** macOS 26.6.2 on Apple Silicon (arm64)
+- **OCaml version:** 5.3.0
+- **Date:** December 7, 2026
