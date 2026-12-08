@@ -99,7 +99,7 @@ make test
 You should see a line of dots, one per test, ending with something like:
 
 ```
-Ran: 498 tests in: 3.70 seconds.
+Ran: 509 tests in: 3.70 seconds.
 OK
 ```
 
